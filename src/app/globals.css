@@ -180,9 +180,6 @@ code {
 }
 
 .tooltip-custom {
-  /* margin: 10px; */
-  /* border-radius: 5px; */
-  /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); */
   min-width: 200px;
   max-width: 400px;
   white-space: nowrap;
@@ -209,9 +206,6 @@ code {
   margin: 0;
   padding: 0;
   width: 100%;
-  /* height:100%;
-  overflow-y: auto;
-  overflow-x: auto; */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -220,7 +214,6 @@ code {
 
 .teamBuilder li {
   list-style-type: none;
-  /* width: 256px; */
 }
 
 .elementExpandHeight {
