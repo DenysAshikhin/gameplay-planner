@@ -139,7 +139,8 @@ export default function Guides() {
                                 alt={`farming production tab`}
                                 src={exp_team_loadout_image}
                                 fill
-                                priority
+                                sizes="368px"
+                                preload
                             />
                         </div>
 
@@ -159,7 +160,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
 
@@ -200,7 +201,7 @@ export default function Guides() {
                                 alt={`farming production tab`}
                                 src={expedition_overview_image}
                                 fill
-                                priority
+                                sizes="720px"
                             />
                         </div>
 
@@ -220,7 +221,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
 

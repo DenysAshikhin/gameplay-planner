@@ -103,6 +103,7 @@ const TimeToClear = function ({
                         <Image
                             alt='on hover I in a cirlce icon, shows more information on hover'
                             fill
+                            sizes="24px"
                             src={infoIcon}
                         />
                     </div>
@@ -136,6 +137,7 @@ const TimeToClear = function ({
                                 <Image
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
+                                    sizes="600px"
                                     src={zone_data[zoneToClear.ID].img}
                                 />
                             </div>

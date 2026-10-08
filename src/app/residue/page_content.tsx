@@ -104,7 +104,7 @@ const ResidueCard = ({
               <Image
                 src={residueMap["locked"].sweetlocked}
                 fill
-                priority
+                sizes="144px"
                 alt="sweet potatoe lock"
               />
           </div>
@@ -120,7 +120,7 @@ const ResidueCard = ({
             <Image
               src={residueMap["locked"].skulllocked}
               fill
-              priority
+              sizes="144px"
               alt="sweet potatoe lock"
             />
           </div>
@@ -151,7 +151,7 @@ const ResidueCard = ({
                 }
               >
                 <div style={{ position: "relative", width: "30px", height: "30px" }}>
-                  <Image src={infoIcon} fill priority alt="letter i in a circle" />
+                  <Image src={infoIcon} fill sizes="30px" alt="letter i in a circle" />
                 </div>
               </MouseOverPopover>
             </div>
@@ -219,7 +219,7 @@ const ResidueCard = ({
                     <Image
                       src={RefreshIcon}
                       fill
-                      priority
+                      sizes="18px"
                       alt="reset, 2 arrows in a circle"
                     />
                   </div>
@@ -231,7 +231,6 @@ const ResidueCard = ({
               <Image
                 className="noPointerEvent"
                 src={residueMap["locked"].img}
-                priority
                 alt={`locked bonus image from in game`}
               />
             )}
@@ -239,7 +238,6 @@ const ResidueCard = ({
               <Image
                 className="noPointerEvent"
                 src={params.img}
-                priority
                 alt={`${params.key} bonus from in game`}
               />
             )}
@@ -247,7 +245,6 @@ const ResidueCard = ({
               <Image
                 className="noPointerEvent"
                 src={greenBorder}
-                priority
                 alt={`Green border to indicate an upgrade should be purchased`}
               />
             )}
@@ -255,7 +252,6 @@ const ResidueCard = ({
               <Image
                 className="noPointerEvent"
                 src={StillBuying}
-                priority
                 alt={`Yellow border to indicate an upgrade is still autobuying`}
               />
             )}
@@ -314,6 +310,7 @@ const ResideOrderCard = ({ data }) => {
                 alt="arrow point to the left"
                 src={rightArrow}
                 fill
+                sizes="32px"
                 loading="lazy"
               />
             </div>

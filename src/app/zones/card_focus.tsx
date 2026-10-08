@@ -223,7 +223,6 @@ const CardCard = ({
                                                                     alt={`picture of the in game ${cardIDMap[found_card]?.label ? cardIDMap[found_card].label : "unknown"} card`}
                                                                     // fill
                                                                     src={cardLabelImg[found_card].img}
-                                                                    priority
                                                                 />
                                                             </div>
                                                         )
@@ -255,7 +254,6 @@ const CardCard = ({
                             alt={`picture of the in game ${cardIDMap[ID].label} card`}
                             // fill
                             src={cardLabelImg[ID].img}
-                            priority
                         />
                     </div>
                     <div
@@ -548,7 +546,6 @@ export default function CardFocus({
                                         alt={`picture of the in game ${cardIDMap[found_card].label} card`}
                                         // fill
                                         src={cardLabelImg[found_card].img}
-                                        priority
                                     />
                                 </div>
                             )
@@ -639,7 +636,6 @@ export default function CardFocus({
                                             alt={`picture of the in game ${cardIDMap[found_card].label} card`}
                                             // fill
                                             src={cardLabelImg[found_card].img}
-                                            priority
                                         />
                                     </div>
                                 )
@@ -695,6 +691,7 @@ export default function CardFocus({
                                 <Image
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
+                                    sizes="24px"
                                     src={infoIcon}
                                 />
                             </div>
@@ -770,6 +767,7 @@ export default function CardFocus({
                                 <Image
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
+                                    sizes="24px"
                                     src={infoIcon}
                                 />
                             </div>
@@ -848,6 +846,7 @@ export default function CardFocus({
                                 <Image
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
+                                    sizes="24px"
                                     src={infoIcon}
                                 />
                             </div>

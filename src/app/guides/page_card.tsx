@@ -131,7 +131,7 @@ const PageCard = ({ page, setTab, redBorder, url_force }: PageCardProps) => {
               alt={`navigation item, picture of ${imgString}`}
               src={imgSrc ? imgSrc : `/images/icons/${imgString}.svg`}
               fill
-              priority
+              sizes="122px"
             />
           </div>
         </div>

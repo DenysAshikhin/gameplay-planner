@@ -38,6 +38,7 @@ export default function TradeRangeSingle({ deal, borderBottom }) {
                 <Image
                     alt={`in game representation of ${cost_label}`}
                     fill
+                    sizes="44px"
                     src={cost_img}
                 />
             </div>

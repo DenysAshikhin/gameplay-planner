@@ -51,6 +51,7 @@ const NavBar = ({ }) => {
             <Image
               alt="file uploade icon page navigation to cards page"
               fill
+              sizes="38px"
               src={file_upload}
             />
           </div>
@@ -79,6 +80,7 @@ const NavBar = ({ }) => {
             <Image
               alt="signpost icon page navigation to expeditions page"
               fill
+              sizes="42px"
               src={signpost}
             />
           </div>
@@ -107,6 +109,7 @@ const NavBar = ({ }) => {
             <Image
               alt="shield through a sword icon page navigation to expeditions 2 page"
               fill
+              sizes="42px"
               src={sword_shield}
             />
           </div>
@@ -139,6 +142,7 @@ const NavBar = ({ }) => {
             <Image
               alt="dog paw icon page navigation to pet page"
               fill
+              sizes="42px"
               src={paw_plus}
             />
           </div>
@@ -168,6 +172,7 @@ const NavBar = ({ }) => {
             <Image
               alt="personal badge icon page navigation to cards page"
               fill
+              sizes="42px"
               src={badge}
             />
 
@@ -198,6 +203,7 @@ const NavBar = ({ }) => {
             <Image
               alt="farming icon page navigation to farming"
               fill
+              sizes="42px"
               src={farming}
             />
           </div>
@@ -226,6 +232,7 @@ const NavBar = ({ }) => {
             <Image
               alt="navigation to contagion (grasshopper) page"
               fill
+              sizes="42px"
               src={contagion}
             />
           </div>
@@ -254,6 +261,7 @@ const NavBar = ({ }) => {
             <Image
               alt="mechanical gear icon page navigation to protein page"
               fill
+              sizes="42px"
               src={gear_lightgray}
             />
           </div>
@@ -283,6 +291,7 @@ const NavBar = ({ }) => {
             <Image
               alt="milk carton navigation to residue page"
               fill
+              sizes="50px"
               src={milk}
             />
           </div>
@@ -311,6 +320,7 @@ const NavBar = ({ }) => {
             <Image
               alt="star shape navigation to infinity corner page"
               fill
+              sizes="42px"
               src={star}
             />
           </div>
@@ -339,6 +349,7 @@ const NavBar = ({ }) => {
             <Image
               alt="star shape navigation to outposts page"
               fill
+              sizes="42px"
               src={pickaxe}
             />
           </div>
@@ -367,6 +378,7 @@ const NavBar = ({ }) => {
             <Image
               alt="vertical paper scroll navigation to guides page"
               fill
+              sizes="42px"
               src={paper_scroll}
             />
           </div>
@@ -395,6 +407,7 @@ const NavBar = ({ }) => {
             <Image
               alt="light gray heart icon navigation to gratiuity and discord link"
               fill
+              sizes="42px"
               src={heart}
             />
           </div>

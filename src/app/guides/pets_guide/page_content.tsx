@@ -139,7 +139,8 @@ export default function Guides() {
                                 alt={`farming production tab`}
                                 src={pets_general_image}
                                 fill
-                                priority
+                                sizes="368px"
+                                preload
                             />
                         </div>
 
@@ -159,7 +160,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
 
@@ -198,7 +199,7 @@ export default function Guides() {
                                 alt={`farming production tab`}
                                 src={pet_team_list_image}
                                 fill
-                                priority
+                                sizes="256px"
                             />
                         </div>
 
@@ -221,7 +222,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
 

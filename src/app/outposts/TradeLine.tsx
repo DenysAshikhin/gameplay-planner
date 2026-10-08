@@ -70,6 +70,7 @@ export default function Outposts({ deal, borderBottom }) {
                 <Image
                     alt='on hover I in a cirlce icon, shows more information on hover'
                     fill
+                    sizes="44px"
                     src={cost_img}
                 />
                 <div style={{ position: 'absolute', left: '44px', top: '0px', width: '64px' }}>
@@ -85,6 +86,7 @@ export default function Outposts({ deal, borderBottom }) {
                     alt='arrow point to the left'
                     src={rightArrow}
                     fill
+                    sizes="32px"
                 />
             </div>
 
@@ -93,6 +95,7 @@ export default function Outposts({ deal, borderBottom }) {
                 <Image
                     alt='on hover I in a cirlce icon, shows more information on hover'
                     fill
+                    sizes="44px"
                     src={reward_img}
                 />
                 <div style={{ position: 'absolute', left: '44px', top: '0px', width: '64px' }}>

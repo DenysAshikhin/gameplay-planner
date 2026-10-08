@@ -20,6 +20,7 @@ export const test = base.extend<Fixtures>({
     page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
     page.on("console", (msg) => {
       if (msg.type() === "error") errors.push(`console: ${msg.text()}`);
+      if (msg.type() === "warning") errors.push(`console warning: ${msg.text()}`);
     });
     page.on("response", (res) => {
       if (res.url().startsWith("http://localhost") && res.status() >= 400) errors.push(`http ${res.status()}: ${res.url()}`);
@@ -42,13 +43,21 @@ export const test = base.extend<Fixtures>({
       { save: saveMode === "latest" ? LATEST_SAVE : null },
     );
     await use(errors);
-    expect(errors.filter((e) => !isBlockedThirdPartyNoise(e))).toEqual([]);
+    expect(errors.filter((e) => !isBlockedThirdPartyNoise(e) && !isKnownMainThreadTimingWarning(e))).toEqual([]);
   }, { auto: true }],
 });
 
 /** Console noise caused only by the third-party requests aborted above. */
 function isBlockedThirdPartyNoise(error: string): boolean {
   return error.startsWith("console: Failed to load resource: net::ERR_FAILED");
+}
+
+/**
+ * Known issue: heavy synchronous calculations (expeditions, farming) block the main thread after load, so
+ * Chrome reports preloaded CSS chunks as unused. Follow-up: move those calculations to web workers.
+ */
+function isKnownMainThreadTimingWarning(error: string): boolean {
+  return /^console warning: The resource http:\/\/localhost:\d+\/_next\/static\/chunks\/\S+\.css was preloaded using link preload but not used/.test(error);
 }
 
 /** Waits until the page's visible text stops changing (default-save render → real-save render → settled). */

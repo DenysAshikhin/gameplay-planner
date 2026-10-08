@@ -144,7 +144,8 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`farming production tab`}
                             src={preset_dropdown_image}
                             fill
-                            priority
+                            sizes="256px"
+                            preload
                         />
                     </div>
 
@@ -164,7 +165,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
 
@@ -206,7 +207,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`farming production tab`}
                             src={priority_list_image}
                             fill
-                            priority
+                            sizes="220px"
                         />
                     </div>
 
@@ -229,7 +230,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
 
@@ -281,7 +282,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`French Fry Corner Tab Marked Up`}
                             src={stat_list_image}
                             fill
-                            priority
+                            sizes="220px"
                         />
                     </div>
 
@@ -302,7 +303,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
                         </div>
@@ -376,7 +377,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`Unique French Fry Corner Tab Marked Up`}
                             src={manual_pet_selection}
                             fill
-                            priority
+                            sizes="450px"
                         />
                     </div>
 
@@ -399,7 +400,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
 
@@ -430,7 +431,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`Contagion Sample Image from in game`}
                             src={custom_presets_image}
                             fill
-                            priority
+                            sizes="368px"
                         />
                     </div>
 
@@ -453,7 +454,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
                         </div>
@@ -499,7 +500,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`Contagion Sample Image from in game`}
                             src={miscellaneous_settings_image2}
                             fill
-                            priority
+                            sizes="256px"
                         />
                     </div>
 
@@ -522,7 +523,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
                         </div>
@@ -566,7 +567,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`Contagion Sample Image from in game`}
                             src={missing_expedition_pet_image}
                             fill
-                            priority
+                            sizes="256px"
                         />
                     </div>
 
@@ -589,7 +590,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
                         </div>

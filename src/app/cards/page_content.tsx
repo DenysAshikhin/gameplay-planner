@@ -306,24 +306,24 @@ const CardCard = ({
                                 <Image
                                     alt={`picture of the in game ${cardIDMap[ID].label} card`}
                                     fill
+                                    sizes="140px"
                                     src={cardMapImg[ID].img}
-                                    priority
                                 />
 
                                 {isPositiveChargeRatio && (
                                     <Image
                                         alt={`picture of the in game ${cardIDMap[ID].label} card`}
                                         fill
+                                        sizes="140px"
                                         src={greenBorder as any}
-                                        priority
                                     />
                                 )}
                                 {!isPositiveChargeRatio && (
                                     <Image
                                         alt={`picture of the in game ${cardIDMap[ID].label} card`}
                                         fill
+                                        sizes="140px"
                                         src={redBorder as any}
-                                        priority
                                     />
                                 )}
 
@@ -392,6 +392,7 @@ const CardCard = ({
                                 <Image
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
+                                    sizes="16px"
                                     src={infoIcon}
                                 />
                             </div>
@@ -437,7 +438,6 @@ const CardCard = ({
                                     alt={`picture of the in game ${cardIDMap[ID].label} card`}
                                     // fill
                                     src={cardLabelImg[ID].img}
-                                    priority
                                 />
                             </div>
                             <div className="importantText card-list-name">
@@ -1005,6 +1005,7 @@ export default function Cards() {
                                         <Image
                                             alt='on hover I in a cirlce icon, shows more information on hover'
                                             fill
+                                            sizes="24px"
                                             src={infoIcon}
                                         />
                                     </div>
@@ -1092,6 +1093,7 @@ export default function Cards() {
                                                     <Image
                                                         alt='on hover I in a cirlce icon, shows more information on hover'
                                                         fill
+                                                        sizes="16px"
                                                         src={infoIcon as any}
                                                     />
                                                 </div>
@@ -1103,6 +1105,7 @@ export default function Cards() {
                                             alt='arrow point to the left'
                                             src={rightArrow as any}
                                             fill
+                                            sizes="36px"
                                         />
                                     </div>
                                     <div className="reinc-diff">

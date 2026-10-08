@@ -803,6 +803,7 @@ export default function Expeditions() {
                   >
                     <Image
                       fill
+                      sizes="18px"
                       src={infoIcon}
                       alt={`letter "I" in a circle, shows more information on hover`}
                     />
@@ -1083,7 +1084,7 @@ export default function Expeditions() {
                                 zIndex: "2",
                               }}
                             >
-                              <Image fill src={pinIcon} alt="push pin" />
+                              <Image fill sizes="20px" src={pinIcon} alt="push pin" />
                             </div>
                             {/* <img
                                                         alt='push pin'
@@ -1132,7 +1133,7 @@ export default function Expeditions() {
                                 zIndex: "2",
                               }}
                             >
-                              <Image src={trashIcon} alt="trash can" fill />
+                              <Image src={trashIcon} alt="trash can" fill sizes="20px" />
                             </div>
                             {/* <img alt='trash can'
                                                         style={{ width: '20px' }}
@@ -1189,6 +1190,7 @@ export default function Expeditions() {
                         >
                           <Image
                             fill
+                            sizes="18px"
                             src={infoIcon}
                             alt={`letter "I" in a circle, shows more information on hover`}
                           />
@@ -1286,6 +1288,7 @@ export default function Expeditions() {
                   alt='Letter "I" inside a circle, shows more information on hover'
                   src={infoIconAmber}
                   fill
+                  sizes="30px"
                 />
               </div>
               {/* <img alt='Letter "I" inside a circle, shows more information on hover' src={infoIconAmber} style={{ height: '30px' }} /> */}
@@ -2280,6 +2283,7 @@ export default function Expeditions() {
                           alt="on hover I in a cirlce icon, shows more information on hover"
                           src={infoIcon}
                           fill
+                          sizes="18px"
                         />
                       </div>
                       {/* <img alt='on hover I in a cirlce icon, shows more information on hover' style={{ height: '16px', marginLeft: '6px' }} src={infoIcon} /> */}
@@ -2330,6 +2334,7 @@ export default function Expeditions() {
                           alt="on hover I in a cirlce icon, shows more information on hover"
                           src={infoIcon}
                           fill
+                          sizes="18px"
                         />
                       </div>
                       {/* <img alt='on hover I in a cirlce icon, shows more information on hover' style={{ height: '16px', marginLeft: '6px' }} src={infoIcon} /> */}
@@ -2550,7 +2555,7 @@ export default function Expeditions() {
                                 return temp;
                               });                            }}
                           >
-                            <Image alt="X (cross to remove)" src={xIcon} fill />
+                            <Image alt="X (cross to remove)" src={xIcon} fill sizes="12px" />
                           </div>
                         </div>
                         {/* Pet Placement */}
@@ -2738,6 +2743,7 @@ export default function Expeditions() {
                                         : infoIconRedThick
                                     }
                                     fill
+                                    sizes="20px"
                                   />
                                 </div>
 
@@ -2838,6 +2844,7 @@ export default function Expeditions() {
                           alt="on hover I in a cirlce icon, shows more information on hover"
                           src={infoIcon}
                           fill
+                          sizes="18px"
                         />
                       </div>
                       {/* <img alt='on hover I in a cirlce icon, shows more information on hover' style={{ height: '16px', marginLeft: '6px' }} src={infoIcon} /> */}
@@ -2888,6 +2895,7 @@ export default function Expeditions() {
                           alt="on hover I in a cirlce icon, shows more information on hover"
                           src={infoIcon}
                           fill
+                          sizes="18px"
                         />
                       </div>
                       {/* <img alt='on hover I in a cirlce icon, shows more information on hover' style={{ height: '16px', marginLeft: '6px' }} src={infoIcon} /> */}
@@ -3108,7 +3116,7 @@ export default function Expeditions() {
                                 return temp;
                               });                            }}
                           >
-                            <Image alt="X (cross to remove)" src={xIcon} fill />
+                            <Image alt="X (cross to remove)" src={xIcon} fill sizes="12px" />
                           </div>
                         </div>
                         {/* Pet Placement */}
@@ -3296,6 +3304,7 @@ export default function Expeditions() {
                                         : infoIconRedThick
                                     }
                                     fill
+                                    sizes="20px"
                                   />
                                 </div>
 
@@ -3591,7 +3600,7 @@ export default function Expeditions() {
                                     return;
                                   }}
                                 >
-                                  <Image fill src={pinIcon} alt="push pin" />
+                                  <Image fill sizes="20px" src={pinIcon} alt="push pin" />
                                 </div>
                                 {/* <img alt='push pin'
                                                                     style={{
@@ -3801,7 +3810,7 @@ export default function Expeditions() {
                       category: "expedition_pets",
                       action: "toggle_hide_locked",
                       label: hideLocked ? "show_locked" : "hide_locked",
-                      value: hideLocked as any,
+                      value: Number(hideLocked),
                     });
                     setHideLocked(!hideLocked);
                   }}

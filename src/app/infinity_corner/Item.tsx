@@ -112,7 +112,7 @@ export default function Item({
                         alt={`${label} upgrade image`}
                         src={ic_mapping['locked'].sweet_lock}
                         fill
-                        priority
+                        sizes="154px"
                     />
                 </div>
             )}
@@ -122,7 +122,7 @@ export default function Item({
                         alt={`${label} upgrade image`}
                         src={ic_mapping['locked'].skull_lock}
                         fill
-                        priority
+                        sizes="154px"
                     />
                 </div>
             )}
@@ -150,7 +150,7 @@ export default function Item({
                         alt={`upgrade all star image`}
                         src={itemObj.img}
                         fill
-                        priority
+                        sizes="1230px"
                     />
                     <div
                         style={{
@@ -183,7 +183,7 @@ export default function Item({
                                             alt={`locked symbol`}
                                             src={ic_mapping['locked'].img}
                                             fill
-                                            priority
+                                            sizes="154px"
                                         />
                                     </div>
                                 )}
@@ -229,7 +229,7 @@ export default function Item({
                             // src={!isLocked || forceShow ? itemObj.img : ic_mapping['locked'].img}
                             src={itemObj.img}
                             fill
-                            priority
+                            sizes="154px"
                         />
                         {!(!isLocked || forceShow) && (
                             <div
@@ -245,7 +245,7 @@ export default function Item({
                                     alt={`locked symbol`}
                                     src={ic_mapping['locked'].img}
                                     fill
-                                    priority
+                                    sizes="154px"
                                 />
                             </div>
                         )}
@@ -273,7 +273,7 @@ export default function Item({
                             // src={greenWreathIcon}
                             src={!futureBuyMode ? greenWreathIconNoHaze : yellowWreathIconNoHaze}
                             fill
-                            priority
+                            sizes="170px"
                         />
                     </div>
                 </MouseOverPopover>
@@ -303,7 +303,7 @@ export default function Item({
                             // src={greenWreathIcon}
                             src={!futureBuyMode ? greenWreathIconNoHaze : yellowWreathIconNoHaze}
                             fill
-                            priority
+                            sizes="175px"
                         />
                     </div>
                 </MouseOverPopover>
@@ -404,6 +404,7 @@ export default function Item({
                                     <Image
                                         alt='on hover I in a cirlce icon, shows more information on hover'
                                         fill
+                                        sizes="16px"
                                         src={infoIcon}
                                     />
                                 </div>
@@ -418,7 +419,7 @@ export default function Item({
                                         setUpgradeWeight(-1);
                                     }}
                                 >
-                                    <Image src={RefreshIcon} fill alt='reset, 2 arrows in a circle' />
+                                    <Image src={RefreshIcon} fill sizes="18px" alt='reset, 2 arrows in a circle' />
                                 </div>
                             )}
 

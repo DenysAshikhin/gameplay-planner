@@ -33,6 +33,7 @@ export default function Outposts({ deal, borderBottom }) {
                 <Image
                     alt='on hover I in a cirlce icon, shows more information on hover'
                     fill
+                    sizes="44px"
                     src={cost_img}
                 />
                 <div style={{ position: 'absolute', left: '44px', top: '0px', width: '66px' }}>

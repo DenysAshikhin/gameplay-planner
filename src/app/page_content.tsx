@@ -233,7 +233,7 @@ export default function Home() {
         }}
         alt='fullscreen picture of a Farmer Against Potatoes Idle game'
         src={backgroundImage}
-        priority={true}
+        preload={true}
       />
       <div
         style={{
@@ -329,7 +329,7 @@ export default function Home() {
             style={{ display: 'flex', alignItems: 'center' }}>
             <div className='elementToFadeInAndOut' style={{ position: 'relative', height: '36px', width: '36px', marginLeft: '6px', marginTop: '6px' }}>
               <Image alt='on hover I in a cirlce icon, shows more information on hover' src={infoIcon}
-                fill />
+                fill sizes="36px" />
             </div>
           </div>
         </MouseOverPopover>

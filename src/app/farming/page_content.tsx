@@ -2587,6 +2587,7 @@ const FarmingLanding = () => {
                                                                                 <Image
                                                                                     alt='prestige star, yellow star in a red/orange circle'
                                                                                     fill
+                                                                                    sizes="24px"
                                                                                     src={PrestigeStar}
                                                                                 />
                                                                             </div>
@@ -2730,6 +2731,7 @@ const FarmingLanding = () => {
                                                                                 <Image
                                                                                     alt='prestige star, yellow star in a red/orange circle'
                                                                                     fill
+                                                                                    sizes="24px"
                                                                                     src={PrestigeStar}
                                                                                 />
                                                                             </div>
@@ -2881,6 +2883,7 @@ const FarmingLanding = () => {
                                                                             <Image
                                                                                 alt='prestige star, yellow star in a red/orange circle'
                                                                                 fill
+                                                                                sizes="24px"
                                                                                 src={PrestigeStar}
                                                                             />
                                                                         </div>
@@ -2981,6 +2984,7 @@ const FarmingLanding = () => {
                                                                                 <Image
                                                                                     alt='prestige star, yellow star in a red/orange circle'
                                                                                     fill
+                                                                                    sizes="24px"
                                                                                     src={PrestigeStar}
                                                                                 />
                                                                             </div>

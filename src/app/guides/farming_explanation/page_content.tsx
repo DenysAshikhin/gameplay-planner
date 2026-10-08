@@ -140,7 +140,8 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`farming production tab`}
                             src={best_auto_placements_image}
                             fill
-                            priority
+                            sizes="256px"
+                            preload
                         />
                     </div>
 
@@ -160,7 +161,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
 
@@ -246,7 +247,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`farming production tab`}
                             src={afk_marked_up_image}
                             fill
-                            priority
+                            sizes="512px"
                         />
                     </div>
 
@@ -269,7 +270,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
 
@@ -349,7 +350,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`French Fry Corner Tab Marked Up`}
                             src={step_marked_up_image}
                             fill
-                            priority
+                            sizes="512px"
                         />
                     </div>
 
@@ -370,7 +371,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
                         </div>
@@ -401,7 +402,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`Unique French Fry Corner Tab Marked Up`}
                             src={top_plant_settings_markedup_image}
                             fill
-                            priority
+                            sizes="450px"
                         />
                     </div>
 
@@ -424,7 +425,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
 
@@ -487,7 +488,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`Contagion Sample Image from in game`}
                             src={graph_base_image}
                             fill
-                            priority
+                            sizes="720px"
                         />
                     </div>
 
@@ -510,7 +511,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
                         </div>

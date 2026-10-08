@@ -114,7 +114,8 @@ export default function Priority_List({
                                                         backgroundColor: '#f3f0f5'
                                                     }}
                                                     type='number'
-                                                    value={ leader.bonus_id === item.id ? '----' : helper.roundInt(zoneRatios[item.id] * 100)}
+                                                    // Empty for the leader and for bonuses without a ratio (excluded from the priority calc).
+                                                    value={leader.bonus_id === item.id || zoneRatios[item.id] === undefined ? '' : helper.roundInt(zoneRatios[item.id] * 100)}
                                                     onChange={
                                                         (inner_e) => {
                                                             try {
@@ -153,7 +154,7 @@ export default function Priority_List({
                                                             });
                                                         }}
                                                     >
-                                                        <Image src={RefreshIcon} fill alt='reset, 2 arrows in a circle' />
+                                                        <Image src={RefreshIcon} fill sizes="18px" alt='reset, 2 arrows in a circle' />
                                                     </div>
                                                 )
                                                 }

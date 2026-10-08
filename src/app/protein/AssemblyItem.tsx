@@ -42,7 +42,7 @@ const AssemblyItem = ({ e, currentWeights, setCurrentWeights }) => {
                             alt={`in game ${e.label} bonus icon`}
                             src={e.img}
                             fill
-                            priority
+                            sizes="335px"
                         />
                     </div>
                 )}

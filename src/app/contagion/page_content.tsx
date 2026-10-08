@@ -130,6 +130,7 @@ export default function Contagion() {
                             <Image
                                 alt="on hover I in a cirlce icon, shows more information on hover"
                                 fill
+                                sizes="24px"
                                 src={infoIcon}
                             />
                         </div>
@@ -216,6 +217,7 @@ export default function Contagion() {
                             <Image
                                 alt="on hover I in a cirlce icon, shows more information on hover"
                                 fill
+                                sizes="24px"
                                 src={infoIcon}
                             />
                         </div>

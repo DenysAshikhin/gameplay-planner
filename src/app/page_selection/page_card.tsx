@@ -111,7 +111,6 @@ const PageCard = ({ page, highlightClass }: { page: string, highlightClass?: str
             src={imgSrc ? imgSrc : `/images/icons/${imgString}.svg`}
             width="120"
             height="100"
-            priority
           />
       </div>
 

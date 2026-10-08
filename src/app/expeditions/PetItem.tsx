@@ -257,6 +257,7 @@ const PetItem = ({ petData,
                                         //   height: 'auto' 
                                     }}
                                     fill
+                                    sizes="70px"
                                     alt={`in game image of ${name}`} src={img}
                                 />
                             </div>

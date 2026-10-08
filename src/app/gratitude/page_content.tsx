@@ -135,7 +135,7 @@ export default function Expeditions() {
                                                 alt={`navigation item, picture of a donation jar`}
                                                 src={donation_cropped}
                                                 fill
-                                                priority
+                                                sizes="142px"
                                             />
                                         </div>
                                     </div>
@@ -224,7 +224,7 @@ export default function Expeditions() {
                                                 alt={`navigation item, picture of a donation jar`}
                                                 src={paypal_image}
                                                 fill
-                                                priority
+                                                sizes="142px"
                                             />
                                         </div>
                                     </div>
@@ -334,7 +334,7 @@ export default function Expeditions() {
                                             alt={`navigation item, discord logo`}
                                             src={discord_image}
                                             fill
-                                            priority
+                                            sizes="142px"
                                         />
                                     </div>
                                 </div>
@@ -430,7 +430,7 @@ export default function Expeditions() {
                                                 alt={`navigation item, picture of a donation jar`}
                                                 src={scroll_image}
                                                 fill
-                                                priority
+                                                sizes="142px"
                                             />
                                         </div>
                                     </div>
@@ -500,7 +500,7 @@ export default function Expeditions() {
                                                 alt={`navigation item, picture of a donation jar`}
                                                 src={scroll_image}
                                                 fill
-                                                priority
+                                                sizes="142px"
                                             />
                                         </div>
                                     </div>
@@ -571,7 +571,7 @@ export default function Expeditions() {
                                                 alt={`navigation item, picture of a donation jar`}
                                                 src={scroll_image}
                                                 fill
-                                                priority
+                                                sizes="142px"
                                             />
                                         </div>
                                     </div>
@@ -641,7 +641,7 @@ export default function Expeditions() {
                                                 alt={`navigation item, picture of a donation jar`}
                                                 src={scroll_image}
                                                 fill
-                                                priority
+                                                sizes="142px"
                                             />
                                         </div>
                                     </div>
@@ -712,7 +712,7 @@ export default function Expeditions() {
                                                 alt={`navigation item, picture of a donation jar`}
                                                 src={scroll_image}
                                                 fill
-                                                priority
+                                                sizes="142px"
                                             />
                                         </div>
                                     </div>

@@ -362,6 +362,7 @@ export default function Infinity_Corner() {
                             <Image
                                 alt='on hover I in a cirlce icon, shows more information on hover'
                                 fill
+                                sizes="24px"
                                 src={infoIcon}
                             />
                         </div>
@@ -390,7 +391,8 @@ export default function Infinity_Corner() {
                             alt={`panelbackground for the infinity corner`}
                             src={panel_background}
                             fill
-                            priority
+                            sizes="1230px"
+                            preload
                         />
 
                         <div style={{
@@ -404,7 +406,7 @@ export default function Infinity_Corner() {
                                 alt={`panelbackground for the infinity corner`}
                                 src={star_normal}
                                 fill
-                                priority
+                                sizes="1230px"
                             />
                             {Object.keys(ic_mapping).map((inner_val) => {
 

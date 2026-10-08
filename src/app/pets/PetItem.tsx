@@ -613,6 +613,7 @@ export function StaticPetItem({
             alt='Letter "I" inside a circle, shows more information on hover'
             src={showBlue ? infoIconBlue : infoIconAmber}
             fill
+            sizes="32px"
           />
         </MouseOverPopover>
       </div>
@@ -667,7 +668,6 @@ export function StaticPetItem({
                 width: "auto",
                 height: "auto",
               }}
-              priority
             />
           </>
 

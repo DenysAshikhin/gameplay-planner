@@ -144,7 +144,8 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`farming production tab`}
                             src={exp_teams_overview_image}
                             fill
-                            priority
+                            sizes="480px"
+                            preload
                         />
                     </div>
 
@@ -164,7 +165,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
                         </div>
@@ -237,7 +238,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`farming production tab`}
                             src={top_configuration_image}
                             fill
-                            priority
+                            sizes="368px"
                         />
                     </div>
 
@@ -260,7 +261,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
 
@@ -336,7 +337,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`French Fry Corner Tab Marked Up`}
                             src={pet_whitelist_image}
                             fill
-                            priority
+                            sizes="368px"
                         />
                     </div>
 
@@ -357,7 +358,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
                         </div>
@@ -429,7 +430,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`Unique French Fry Corner Tab Marked Up`}
                             src={pet_bonus_finder_image}
                             fill
-                            priority
+                            sizes="450px"
                         />
                     </div>
 
@@ -452,7 +453,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
 
@@ -507,7 +508,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             alt={`Contagion Sample Image from in game`}
                             src={pets_selection_image}
                             fill
-                            priority
+                            sizes="400px"
                         />
                     </div>
 
@@ -530,7 +531,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     alt={`clipboard with a dash to copy link reference`}
                                     src={copyLinkSvg}
                                     fill
-                                    priority
+                                    sizes="32px"
                                 />
                             </div>
                         </div>

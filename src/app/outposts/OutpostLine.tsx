@@ -358,6 +358,7 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                     <Image
                         alt='in game representation of an outpost'
                         fill
+                        sizes="71px"
                         src={outpost_img}
                     />
                     <div
@@ -375,6 +376,7 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                     <Image
                         alt='in game representation of outpost density'
                         fill
+                        sizes="40px"
                         src={dense_img}
                     />
                 </div>
@@ -383,6 +385,7 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                     <Image
                         alt='in game representation of outpost hardness'
                         fill
+                        sizes="240px"
                         src={hardness_img}
                     />
                 </div>
@@ -393,6 +396,7 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                             <Image
                                 alt='in game representation of outpost mineral'
                                 fill
+                                sizes="40px"
                                 src={inner_img}
                             />
                         </div>
@@ -459,6 +463,7 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                             <Image
                                 alt={`in game representation of outpost a miner# ${index + 1}`}
                                 fill
+                                sizes="85px"
                                 src={inner_miner.miner_img}
                             />
                             <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.3)' }}>

@@ -183,7 +183,7 @@ const FarmingPlant = ({ data }) => {
           // src={`/images/farming/plants/P${index + 1}.png`}
           src={img}
           fill
-          priority
+          sizes="185px"
         />
         <div />
 
@@ -283,6 +283,7 @@ const FarmingPlant = ({ data }) => {
             >
               <Image
                 fill
+                sizes="28px"
                 alt="Letter i in a circle, hover for more information"
                 src={InfoIcon}
               />
@@ -441,6 +442,7 @@ const FarmingPlant = ({ data }) => {
                 >
                   <Image
                     fill
+                    sizes="16px"
                     alt="yellow star in an red/orange filled circle, in game prestige icon"
                     src={PrestigeStar}
                   />
@@ -470,6 +472,7 @@ const FarmingPlant = ({ data }) => {
                     alt="yellow filled arrow point up with a red trim"
                     src={UpArrowYellow}
                     fill
+                    sizes="16px"
                   />
                 </div>
               </div>
@@ -508,6 +511,7 @@ const FarmingPlant = ({ data }) => {
                     alt="yellow star in an red/orange filled circle, in game prestige icon"
                     src={PrestigeStar}
                     fill
+                    sizes="16px"
                   />
                 </div>
 
@@ -547,6 +551,7 @@ const FarmingPlant = ({ data }) => {
                       alt="yellow filled arrow point up with a red trim"
                       src={UpArrowYellow}
                       fill
+                      sizes="16px"
                     />
                   </div>
 

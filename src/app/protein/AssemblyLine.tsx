@@ -61,7 +61,6 @@ const AssemblyInnerBonus = ({ line, al_level, key_inner, futureLevel }) => {
                     src={!locked || showLocked ? data.img : lockedAssembly}
                     style={{ height: 'auto', width: '95%' }}
                     // fill
-                    priority
                 />
             )}
             {(!locked || showLocked) && (
@@ -97,6 +96,7 @@ const AssemblyInnerBonus = ({ line, al_level, key_inner, futureLevel }) => {
                             alt='arrow point to the right'
                             src={rightArrow}
                             fill
+                            sizes="32px"
                         />
                     </div>
 

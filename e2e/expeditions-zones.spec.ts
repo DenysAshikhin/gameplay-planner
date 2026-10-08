@@ -28,6 +28,13 @@ async function expectNoNaN(page: Page): Promise<void> {
   await expect(page.locator("body")).not.toContainText("NaN");
 }
 
+/** Number inputs hold "" or a finite number; reads the React-synced attribute since `.value` is sanitized to "". */
+async function expectValidNumberInputs(page: Page): Promise<void> {
+  const values = await page.locator("input[type=number]").evaluateAll((inputs) => inputs.map((input) => input.getAttribute("value") ?? ""));
+  expect(values.length).toBeGreaterThan(0);
+  expect(values.filter((value) => value !== "" && !Number.isFinite(Number(value)))).toEqual([]);
+}
+
 /** Seeds localStorage once per test session (before the first page load), like support.ts seeds the save. */
 async function seedStorage(page: Page, entries: Record<string, string>): Promise<void> {
   await page.addInitScript((items) => {
@@ -69,9 +76,14 @@ test.describe("/zones (A<14, default save: ExpeditionFocus)", () => {
   // zones/expedition_focus.tsx:L41 L48 L55, zones/priority_list.tsx:L29, zones/page_content.tsx:L290 L291
   test("bonus ratio inputs: boundaries, per-row reset, persistence", async ({ page }) => {
     await open(page, "/zones", "zones-default-ratios-initial");
+    await expectValidNumberInputs(page);
     const reinc = priorityItem(page, "Reincarnation Exp").getByLabel("Select how the bonus will be rewarded");
     const leader = priorityItem(page, "Item Rating").getByLabel("Select how the bonus will be rewarded");
     await expect(leader).toBeDisabled();
+    // The leader and bonuses without a default ratio (e.g. Card Power) show an empty input.
+    await expect(leader).toHaveAttribute("value", "");
+    await expect(priorityItem(page, "Card Power").getByLabel("Select how the bonus will be rewarded")).toHaveAttribute("value", "");
+    await expect(reinc).toHaveAttribute("value", "100");
 
     await reinc.fill("50");
     await snap(page, "zones-default-ratios-reinc-50");
@@ -88,6 +100,7 @@ test.describe("/zones (A<14, default save: ExpeditionFocus)", () => {
     await attHp.fill("35");
     await snap(page, "zones-default-ratios-atthp-35");
     await reload(page, "zones-default-ratios-reloaded");
+    await expectValidNumberInputs(page);
 
     await priorityItem(page, "Attack/Hp").getByAltText("reset, 2 arrows in a circle").click();
     await snap(page, "zones-default-ratios-atthp-reset");
@@ -108,6 +121,7 @@ test.describe("/zones (A<14, default save: ExpeditionFocus)", () => {
     await page.mouse.up();
     await snap(page, "zones-default-priority-reinc-dragged-top");
     await expect(priorityItem(page, "Reincarnation Exp").getByLabel("Select how the bonus will be rewarded")).toBeDisabled();
+    await expectValidNumberInputs(page);
     await reload(page, "zones-default-priority-dragged-reloaded");
 
     await page.getByAltText("reset, 2 arrows in a circle").first().click();
@@ -118,6 +132,7 @@ test.describe("/zones (A<14, default save: ExpeditionFocus)", () => {
   // zones/page_content.tsx:L290 L291 (targetWave reset on save load), zones/expedition_focus.tsx:L41
   test("time to clear: zone, wave boundaries, team; reload resets", async ({ page }) => {
     await open(page, "/zones", "zones-default-ttc-initial");
+    await expectValidNumberInputs(page);
     const wave = page.getByLabel("What wave we want to get to");
     await wave.fill("50");
     await snap(page, "zones-default-ttc-wave-50");
@@ -195,6 +210,7 @@ test.describe("/zones (A>=14, latest save: CardFocus)", () => {
   // zones/page_content.tsx:L290 L291 (targetWave reset when the save loads), zones/expedition_focus.tsx:L41
   test("time to clear: zone, wave boundaries, team; reload resets", async ({ page }) => {
     await open(page, "/zones", "zones-latest-ttc-initial");
+    await expectValidNumberInputs(page);
     const wave = page.getByLabel("What wave we want to get to");
     await wave.fill("300");
     await snap(page, "zones-latest-ttc-wave-300");
@@ -380,12 +396,18 @@ test.describe("/expeditions (latest save)", () => {
 
   // expeditions/page_content.tsx:L252 (hideLocked)
   test("hide locked toggle and persistence", async ({ page }) => {
+    // react-ga4 v3 rejects non-numeric event values with a console warning.
+    const gaValueWarnings: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.text().includes("args.value")) gaValueWarnings.push(msg.text());
+    });
     await open(page, "/expeditions", "expeditions-latest-locked-initial");
     await page.getByText("Hide Locked", { exact: true }).click();
     await snap(page, "expeditions-latest-locked-hidden");
     await reload(page, "expeditions-latest-locked-hidden-reloaded");
     await page.getByText("Show Locked", { exact: true }).click();
     await snap(page, "expeditions-latest-locked-shown");
+    expect(gaValueWarnings).toEqual([]);
   });
 
   // expeditions/page_content.tsx:L243 (leftOverBonus1)

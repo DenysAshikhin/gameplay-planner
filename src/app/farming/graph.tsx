@@ -61,6 +61,7 @@ function Graph({
               <Image
                 alt='prestige star, yellow star in a red/orange circle'
                 fill
+                sizes="24px"
                 src={redIcon}
               />
             </div>

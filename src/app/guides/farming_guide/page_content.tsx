@@ -146,7 +146,8 @@ export default function Guides() {
                                 alt={`farming production tab`}
                                 src={ProductionTabLetteredImage}
                                 fill
-                                priority
+                                sizes="256px"
+                                preload
                             />
                         </div>
 
@@ -166,7 +167,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
 
@@ -285,7 +286,7 @@ export default function Guides() {
                                 alt={`farming production tab`}
                                 src={PIC_ExplanationImage}
                                 fill
-                                priority
+                                sizes="256px"
                             />
                         </div>
 
@@ -308,7 +309,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
 
@@ -362,7 +363,7 @@ export default function Guides() {
                                 alt={`French Fry Corner Tab Marked Up`}
                                 src={FrenchFryCornerImage}
                                 fill
-                                priority
+                                sizes="512px"
                             />
                         </div>
 
@@ -383,7 +384,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
                             </div>
@@ -412,7 +413,7 @@ export default function Guides() {
                                 alt={`Unique French Fry Corner Tab Marked Up`}
                                 src={UniqueFrenchFryCornerImage}
                                 fill
-                                priority
+                                sizes="450px"
                             />
                         </div>
 
@@ -435,7 +436,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
 
@@ -464,7 +465,7 @@ export default function Guides() {
                                 alt={`Contagion Sample Image from in game`}
                                 src={contagionImage}
                                 fill
-                                priority
+                                sizes="450px"
                             />
                         </div>
 
@@ -487,7 +488,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
                             </div>
@@ -515,7 +516,7 @@ export default function Guides() {
                                 alt={`Contagion Sample Image from in game`}
                                 src={farm_landingImage}
                                 fill
-                                priority
+                                sizes="450px"
                             />
                         </div>
 
@@ -538,7 +539,7 @@ export default function Guides() {
                                         alt={`clipboard with a dash to copy link reference`}
                                         src={copyLinkSvg}
                                         fill
-                                        priority
+                                        sizes="32px"
                                     />
                                 </div>
                             </div>

@@ -34,6 +34,7 @@ export default function TradeRewardSingle({ deal, borderBottom }) {
                 <Image
                     alt={`in game representation of ${reward_label}`}
                     fill
+                    sizes="44px"
                     src={reward_img}
                 />
             </div>
