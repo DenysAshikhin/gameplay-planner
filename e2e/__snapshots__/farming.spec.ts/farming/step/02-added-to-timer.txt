@@ -794,7 +794,13 @@ body
                           div
                             ul
                               li
+                                span "Best Production HP"
+                              li
+                                span "Best Production Fries"
+                              li
                                 span "Currently selected production HP"
+                              li
+                                span "Currently selected production Fries"
                           div
                             div
                               p "00h:0s (10/1/2026, 8:00:00 AM)"
@@ -816,3 +822,9 @@ body
 00h:59m
 1.41e+90647
 Total HP Made
+1.39e+2526
+1.39e+2526
+1.39e+2526
+1.39e+2526
+1.39e+2526
+Total Fries Made

@@ -689,6 +689,8 @@ body
                             ul
                               li
                                 span "Currently selected production HP"
+                              li
+                                span "Currently selected production Fries"
                           div
                             div
                               p
@@ -696,4 +698,4 @@ body
                       div
                         div
   next-route-announcer
-  span "1.41e+90647"
+  span "1.39e+2526"

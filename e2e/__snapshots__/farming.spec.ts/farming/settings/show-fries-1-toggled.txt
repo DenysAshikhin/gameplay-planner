@@ -696,7 +696,7 @@ body
                       div
                         div
   next-route-announcer
-  span "1.41e+90647"
+  span "1.39e+2526"
 --- graph text ---
 00h:0s
 00h:0s

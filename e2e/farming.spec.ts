@@ -56,22 +56,19 @@ test.describe("farming", () => {
       });
 
       // Default save branches: some plants grow slower than the simulated window, so every locked-in AFK combo is
-      // skipped by the worker. farmingWorker.js:6,242,250,256 (worker messaging), page_content.tsx:209 (lock).
-      // KNOWN APP BUG (current behavior): page_content.tsx:999 reads bestPic.result.result before the :1020 guard,
-      // so the no-valid message branch (:1068) is never reached and the page crashes. Asserted, then consumed.
+      // skipped by the worker. farmingWorker.js:6,242,250,256 (worker messaging), page_content.tsx:209 (lock),
+      // findBest no-result branch (no-valid message). Page errors fail the test via the pageErrors fixture.
       if (saveMode === "default") {
-        test("AFK with no valid runs crashes (known bug)", async ({ page, pageErrors }) => {
+        test("AFK with no valid runs shows the no-valid message", async ({ page }) => {
           test.setTimeout(300_000);
           await open(page);
           await page.getByLabel("Specify minimum number of autos per plant").click();
           expect(await snap(page)).toMatchSnapshot(["farming", saveMode, "afk-novalid-1-locked.txt"]);
-          const crash = page.waitForEvent("pageerror", { timeout: 240_000 });
           await page.getByRole("button", { name: "Calculate AFK" }).click();
-          expect((await crash).message).toBe("Cannot read properties of undefined (reading 'result')");
-          expect(await snap(page)).toMatchSnapshot(["farming", saveMode, "afk-novalid-2-crashed.txt"]);
-          const known = "pageerror: Cannot read properties of undefined (reading 'result')";
-          expect(pageErrors).toContain(known);
-          pageErrors.splice(pageErrors.indexOf(known), 1);
+          await expect(page.getByText(/^No valid AFK runs fit the selected hours\./)).toBeVisible({ timeout: 240_000 });
+          // Close the button's hover popover, which hides the rest of the page from the accessibility tree.
+          await page.mouse.move(0, 0);
+          await expect(page.getByRole("button", { name: "Calculate AFK" })).toBeEnabled();
         });
       }
     });
@@ -149,6 +146,25 @@ test.describe("farming", () => {
     });
   }
 
+  // graph.tsx: fries axis/line must be direct LineChart children for recharts to render them; HP tooltip keeps working.
+  test("show fries renders the fries line and legend, hover shows tooltip", async ({ page }) => {
+    await open(page);
+    const legend = page.locator(".recharts-legend-wrapper");
+    const lines = page.locator(".recharts-line");
+    const friesLegend = "Currently selected production Fries";
+    await expect(legend).toContainText("Currently selected production HP");
+    await expect(legend).toContainText(friesLegend);
+    await expect(lines).toHaveCount(2);
+    // The chart surface; legend icons are also .recharts-surface.
+    await page.locator(".recharts-wrapper > .recharts-surface").hover();
+    const tooltipLabel = page.locator(".recharts-tooltip-label");
+    await expect(tooltipLabel).toBeVisible();
+    await expect(tooltipLabel).toHaveText(/^\d.* \(.+\)$/);
+    await page.getByLabel("Specify if fries should be displayed on the graph").click();
+    await expect(legend).not.toContainText(friesLegend);
+    await expect(lines).toHaveCount(1);
+  });
+
   // page_content.tsx:164 (yScale effect): 'log' -> 'auto' -> 'Log', persisted.
   test("y-axis scale button cycles and persists", async ({ page }) => {
     await open(page);
@@ -198,6 +214,21 @@ test.describe("farming", () => {
     expect(await reload(page)).toMatchSnapshot(["farming", "time-step", "10-disabled-reloaded.txt"]);
   });
 
+  // page_content.tsx finalPlants: plant copies start at elapsedTime 0, so time to rank is a real, positive duration.
+  // With zero plant hours the step result has no plants, so the cards show finalPlants' timeToLevel directly.
+  test("time step mode plant cards show real time to rank", async ({ page }) => {
+    await open(page);
+    await page.getByLabel("Specify if time step mode should be used instead of num auto").click();
+    // Rank row: [ranks, arrow, time to rank]; the arrow image sits two levels below the row.
+    const rankTimes = page.locator('div:has(> div:nth-child(2) > div > img[alt="arrow pointing up"]) > div:nth-child(3)');
+    await expect(rankTimes).not.toHaveCount(0);
+    for (const text of await rankTimes.allTextContents()) {
+      expect(text).toMatch(/^\d/);
+      // NaN/undefined durations are formatted as "0s".
+      expect(text).not.toMatch(/NaN|Infinity|^0s$/);
+    }
+  });
+
   // page_content.tsx:157 (openedInstructions effect -> blink highlight), :786 (instructions border on show).
   test("instructions toggle, border and opened flag persistence", async ({ page }) => {
     await open(page);
@@ -216,14 +247,19 @@ test.describe("farming", () => {
     await expect(toggle.locator("..")).not.toHaveClass(/blink-red/);
   });
 
-  // Timer.tsx:20: the effect re-sets loopAlarmClient to itself, so the checkbox never reflects the stored value.
-  test("timer loop alarm checkbox stays unchecked, also after reload", async ({ page }) => {
+  // Timer.tsx: the loop alarm checkbox reflects the stored loopAlarm setting after hydration.
+  test("timer loop alarm checkbox toggles and persists", async ({ page }) => {
     await open(page);
     const loopAlarm = page.getByLabel("Specify if the alarm should loop");
-    await loopAlarm.click();
     await expect(loopAlarm).not.toBeChecked();
+    await loopAlarm.click();
+    await expect(loopAlarm).toBeChecked();
     expect(await snap(page)).toMatchSnapshot(["farming", "timer", "01-loop-clicked.txt"]);
     expect(await reload(page)).toMatchSnapshot(["farming", "timer", "02-reloaded.txt"]);
+    await expect(loopAlarm).toBeChecked();
+    await loopAlarm.click();
+    await expect(loopAlarm).not.toBeChecked();
+    await reload(page);
     await expect(loopAlarm).not.toBeChecked();
   });
 

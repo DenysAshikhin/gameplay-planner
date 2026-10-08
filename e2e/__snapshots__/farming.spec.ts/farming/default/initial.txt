@@ -580,6 +580,8 @@ body
                             ul
                               li
                                 span "Currently selected production HP"
+                              li
+                                span "Currently selected production Fries"
                           div
                             div
                               p
@@ -587,7 +589,7 @@ body
                       div
                         div
   next-route-announcer
-  span "1.59e+230"
+  span "5.95e+22"
 --- graph text ---
 00h:0s
 00h:0s
@@ -607,3 +609,9 @@ body
 1.59e+230
 1.59e+230
 Total HP Made
+5.95e+22
+5.95e+22
+5.95e+22
+5.95e+22
+5.95e+22
+Total Fries Made

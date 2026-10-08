@@ -97,9 +97,6 @@ function splitArrayIndices(arr, x) {
 
 const DEFAULT_PLANT_AUTOS = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 
-// Stored plants were previously mutated in place, so only a plant's first pass read its own elapsedTime.
-const processedPlants = new WeakSet<object>();
-
 /** Shifts a decimal down by `diff` orders of magnitude so graph values stay within JS number range. */
 function reduceExponent(value: { toString(): string }, diff: number): number {
     const reduced = mathHelper.createDecimal(value.toString());
@@ -372,10 +369,9 @@ const FarmingLanding = () => {
 
         //
         for (let i = 0; i < plants.length; i++) {
-            let source = plants[i];
-            if (source.Locked === 0) continue;
-            let plant = { ...source, elapsedTime: processedPlants.has(source) ? 0 : source.elapsedTime };
-            processedPlants.add(source);
+            if (plants[i].Locked === 0) continue;
+            // Save data has no elapsedTime; each copy starts a fresh growth cycle.
+            let plant = { ...plants[i], elapsedTime: 0 };
 
             plant.prestige = picPlants[i];
 
@@ -394,7 +390,6 @@ const FarmingLanding = () => {
             plant.production = prod;
             plant.timeToLevel = farmingHelper.calcTimeTillLevel(plant, { ...modifiers, numAuto: plantAutosClient[i] });
 
-            plant.elapsedTime = 0;
             plant.originalRank = plant.Rank;
             tempArr.push(plant);
         }
@@ -924,28 +919,28 @@ const FarmingLanding = () => {
                         }
                     }
 
-                    for (let i = 0; i < bestPic.result.result.dataPointsPotatoes.length; i++) {
-                        let cur = bestPic.result.result.dataPointsPotatoes[i];
-                        cur.time = helper.roundInt(cur.time);
-                        cur.originalProduction = mathHelper.createDecimal(cur.production.toString());
-                    }
-                    for (let i = 0; i < bestPic.result.result.dataPointsFries.length; i++) {
-                        let cur = bestPic.result.result.dataPointsFries[i];
-                        cur.time = helper.roundInt(cur.time);
-                        cur.originalFry = mathHelper.createDecimal(cur.fries.toString());
-                    }
-                    for (let i = 0; i < bestPicPerc.result.result.dataPointsPotatoes.length; i++) {
-                        let cur = bestPicPerc.result.result.dataPointsPotatoes[i];
-                        cur.time = helper.roundInt(cur.time);
-                        cur.originalProduction = mathHelper.createDecimal(cur.production.toString());
-                    }
-                    for (let i = 0; i < bestPicPerc.result.result.dataPointsFries.length; i++) {
-                        let cur = bestPicPerc.result.result.dataPointsFries[i];
-                        cur.time = helper.roundInt(cur.time);
-                        cur.originalFry = mathHelper.createDecimal(cur.fries.toString());
-                    }
-
                     if (bestProd.result) {
+                        for (let i = 0; i < bestPic.result.result.dataPointsPotatoes.length; i++) {
+                            let cur = bestPic.result.result.dataPointsPotatoes[i];
+                            cur.time = helper.roundInt(cur.time);
+                            cur.originalProduction = mathHelper.createDecimal(cur.production.toString());
+                        }
+                        for (let i = 0; i < bestPic.result.result.dataPointsFries.length; i++) {
+                            let cur = bestPic.result.result.dataPointsFries[i];
+                            cur.time = helper.roundInt(cur.time);
+                            cur.originalFry = mathHelper.createDecimal(cur.fries.toString());
+                        }
+                        for (let i = 0; i < bestPicPerc.result.result.dataPointsPotatoes.length; i++) {
+                            let cur = bestPicPerc.result.result.dataPointsPotatoes[i];
+                            cur.time = helper.roundInt(cur.time);
+                            cur.originalProduction = mathHelper.createDecimal(cur.production.toString());
+                        }
+                        for (let i = 0; i < bestPicPerc.result.result.dataPointsFries.length; i++) {
+                            let cur = bestPicPerc.result.result.dataPointsFries[i];
+                            cur.time = helper.roundInt(cur.time);
+                            cur.originalFry = mathHelper.createDecimal(cur.fries.toString());
+                        }
+
                         bestProd.finalFry = farmingHelper.calcFryOutput(bestProd.result.result.totalPotatoes, bestProd.result.result.finalModifiers);
                         bestPot.finalFry = farmingHelper.calcFryOutput(bestPot.result.result.totalPotatoes, bestPot.result.result.finalModifiers);
                         bestPic.finalFry = farmingHelper.calcFryOutput(bestPic.result.result.totalPotatoes, bestPic.result.result.finalModifiers);

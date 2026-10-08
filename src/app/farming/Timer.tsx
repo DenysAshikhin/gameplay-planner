@@ -1,9 +1,10 @@
 "use client";
 
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { useTimer } from "react-timer-hook";
 import { useAudioPlayer } from "react-use-audio-player";
 import useLocalStorage from "use-local-storage";
+import { useHydrated } from "@util/useHydrated";
 
 /**
  * Provides a configurable countdown timer with audible and notification
@@ -14,10 +15,10 @@ import useLocalStorage from "use-local-storage";
  * @returns {JSX.Element} Interactive timer controls and countdown display.
  */
 const Timer = ({ duration, setDuration }) => {
-  const [, setLoopAlarm] = useLocalStorage("loopAlarm", false);
-  // The checkbox never reflects the stored value (existing behavior, locked by e2e).
-  const loopAlarmClient = false;
-
+  // Server snapshot keeps the hydration render unchecked; the stored value applies right after.
+  const hydrated = useHydrated();
+  const [loopAlarmClient, setLoopAlarm] = useLocalStorage("loopAlarm", false);
+  const loopAlarm = hydrated ? loopAlarmClient : false;
 
   const [initialStart, setInitialStart] = useState(true);
   const [finished, setFinished] = useState(false);
@@ -32,7 +33,14 @@ const Timer = ({ duration, setDuration }) => {
   time = new Date(time.getTime() + timeIncrease);
   //
 
-  const { play, loopOn, loopOff } = useAudioPlayer("/sounds/alarm.mp3", { autoplay: false });
+  const { play, loopOn, loopOff, isLooping } = useAudioPlayer("/sounds/alarm.mp3", { autoplay: false });
+
+  // The player follows the setting; it is a no-op until the audio has loaded.
+  useEffect(() => {
+    if (loopAlarm === isLooping) return;
+    if (loopAlarm) loopOn();
+    else loopOff();
+  }, [loopAlarm, isLooping, loopOn, loopOff]);
 
   const {
     totalSeconds,
@@ -201,12 +209,8 @@ const Timer = ({ duration, setDuration }) => {
           <input
             aria-label='Specify if the alarm should loop'
             type="checkbox"
-            checked={loopAlarmClient}
-            onChange={(e) => {
-              setLoopAlarm(e.target.checked);
-              if (e.target.checked) loopOn();
-              else loopOff();
-            }}
+            checked={loopAlarm}
+            onChange={(e) => setLoopAlarm(e.target.checked)}
           />
         </div>
         {/* start */}

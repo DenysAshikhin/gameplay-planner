@@ -160,159 +160,146 @@ function Graph({
           />
           <Legend />
 
-          {showCalc && (
-            <>
-              {/* {calcStep && ( */}
-              <>
-                {bestPic > 0 && showHP && (
-                  <>
-                    <XAxis
-                      dataKey="time"
-                      hide={true}
-                      xAxisId={"bestPIC"}
-                      name="time in seconds"
-                      key="pic_x_axis"
-                    />
-                    <Line
-                      type="monotone"
-                      xAxisId={"bestPIC"}
-                      yAxisId="potatoes"
-                      data={graphObjects.bestPic}
-                      dataKey="production"
-                      // dataKey="value2"
-                      name={`Most PIC HP`}
-                      stroke="orange"
-                      activeDot={{ r: 8 }}
-                      key="pic_line"
-                    />
-                  </>
-                )}
-                {displayPicPerc && (
-                  <>
-                    <XAxis
-                      dataKey="time"
-                      hide={true}
-                      xAxisId={"bestPICPerc"}
-                      name="time in seconds"
-                    />
-                    <Line
-                      type="monotone"
-                      xAxisId={"bestPICPerc"}
-                      yAxisId="potatoes"
-                      data={graphObjects.bestPicPerc}
-                      dataKey="production"
-                      // dataKey="value2"
-                      name={`Most PIC %`}
-                      // stroke="#8884d8"
-                      stroke="cyan"
-                      activeDot={{ r: 8 }}
-                    />
-                  </>
-                )}
-              </>
+          {/* recharts 2 only sees direct children (arrays are flattened, fragments are not), so groups are keyed arrays */}
+          {showCalc && bestPic > 0 && showHP && [
+            <XAxis
+              dataKey="time"
+              hide={true}
+              xAxisId={"bestPIC"}
+              name="time in seconds"
+              key="pic_x_axis"
+            />,
+            <Line
+              type="monotone"
+              xAxisId={"bestPIC"}
+              yAxisId="potatoes"
+              data={graphObjects.bestPic}
+              dataKey="production"
+              // dataKey="value2"
+              name={`Most PIC HP`}
+              stroke="orange"
+              activeDot={{ r: 8 }}
+              key="pic_line"
+            />,
+          ]}
+          {showCalc && displayPicPerc && [
+            <XAxis
+              dataKey="time"
+              hide={true}
+              xAxisId={"bestPICPerc"}
+              name="time in seconds"
+              key="pic_perc_x_axis"
+            />,
+            <Line
+              type="monotone"
+              xAxisId={"bestPICPerc"}
+              yAxisId="potatoes"
+              data={graphObjects.bestPicPerc}
+              dataKey="production"
+              // dataKey="value2"
+              name={`Most PIC %`}
+              // stroke="#8884d8"
+              stroke="cyan"
+              activeDot={{ r: 8 }}
+              key="pic_perc_line"
+            />,
+          ]}
 
-              {showHP && (
-                <>
-                  {graphObjects.top10Potatoes.map((val, index) => {
-                    if (index > 0) return <></>;
-                    return (
-                      <XAxis
-                        key={`xAxis_best_pot${index}`}
-                        dataKey="time"
-                        hide={true}
-                        xAxisId={"potatoXAxis" + index}
-                        name="time in secondss"
-                      />
-                    );
-                  })}
+          {showCalc && showHP &&
+            graphObjects.top10Potatoes.map((val, index) => {
+              if (index > 0) return null;
+              return (
+                <XAxis
+                  key={`xAxis_best_pot${index}`}
+                  dataKey="time"
+                  hide={true}
+                  xAxisId={"potatoXAxis" + index}
+                  name="time in secondss"
+                />
+              );
+            })}
 
-                  {graphObjects.top10Potatoes.map((val, index) => {
-                    if (index > 0) return <></>;
-                    return (
-                      <Line
-                        key={`line${index}`}
-                        type="monotone"
-                        xAxisId={"potatoXAxis" + index}
-                        yAxisId="potatoes"
-                        data={val.data}
-                        dataKey="production"
-                        // dataKey="value2"
-                        name={`Best Production HP`}
-                        stroke="#8884d8"
-                        activeDot={{ r: 8 }}
-                      />
-                    );
-                  })}
-                </>
-              )}
-            </>
-          )}
+          {showCalc && showHP &&
+            graphObjects.top10Potatoes.map((val, index) => {
+              if (index > 0) return null;
+              return (
+                <Line
+                  key={`line${index}`}
+                  type="monotone"
+                  xAxisId={"potatoXAxis" + index}
+                  yAxisId="potatoes"
+                  data={val.data}
+                  dataKey="production"
+                  // dataKey="value2"
+                  name={`Best Production HP`}
+                  stroke="#8884d8"
+                  activeDot={{ r: 8 }}
+                />
+              );
+            })}
 
 
           {showCalc && showFries &&
-            (
-              <>
-                {graphObjects.top10Fries.map((val, index) => {
-                  if (index > 0) return <></>;
-                  return (
-                    <XAxis
-                      key={`xAxis${index}_fries1`}
-                      dataKey="time"
-                      hide={true}
-                      xAxisId={"fryXAxis1" + index}
-                      name="time in seconds"
-                    />
-                  );
-                })}
+            graphObjects.top10Fries.map((val, index) => {
+              if (index > 0) return null;
+              return (
+                <XAxis
+                  key={`xAxis${index}_fries1`}
+                  dataKey="time"
+                  hide={true}
+                  xAxisId={"fryXAxis1" + index}
+                  name="time in seconds"
+                />
+              );
+            })}
 
-                {graphObjects.top10Fries.map((val, index) => {
-                  if (index > 0) return <></>;
-                  return (
-                    <Line
-                      key={`line_top_fry_${index}`}
-                      type="monotone"
-                      xAxisId={"fryXAxis1" + index}
-                      yAxisId="originalFry"
-                      data={val.data}
-                      // data={graphObjects.customProduction.dataPointsFries}
-                      // dataKey={graphObjects.customProduction.dataPointsFries.originalFry ? "originalFry" : 'fries'}
-                      dataKey={val.data[0]?.fries ? "fries" : 'originalFry'}
-                      // dataKey="originalFry"
-                      // dataKey="value2"
-                      name={`Best Production Fries`}
-                      stroke="#524f82"
-                      // stroke="red"
-                      activeDot={{ r: 8 }}
-                    />
-                  );
-                })}
-              </>
-            )}
+          {showCalc && showFries &&
+            graphObjects.top10Fries.map((val, index) => {
+              if (index > 0) return null;
+              return (
+                <Line
+                  key={`line_top_fry_${index}`}
+                  type="monotone"
+                  xAxisId={"fryXAxis1" + index}
+                  yAxisId="originalFry"
+                  data={val.data}
+                  // data={graphObjects.customProduction.dataPointsFries}
+                  // dataKey={graphObjects.customProduction.dataPointsFries.originalFry ? "originalFry" : 'fries'}
+                  dataKey={val.data[0]?.fries ? "fries" : 'originalFry'}
+                  // dataKey="originalFry"
+                  // dataKey="value2"
+                  name={`Best Production Fries`}
+                  stroke="#524f82"
+                  // stroke="red"
+                  activeDot={{ r: 8 }}
+                />
+              );
+            })}
 
-          {showRunning && false && (
-            <>
-              <XAxis
-                dataKey="time"
-                hide={true}
-                xAxisId={"runningProd"}
-                name="time in seconds"
-              />
-              <Line
-                type="monotone"
-                xAxisId={"runningProd"}
-                yAxisId="potatoes"
-                data={
-                  runningGraphObjects.runningProd.result.result.dataPointsPotatoes
-                }
-                dataKey="production"
-                // dataKey="value2"
-                name={`Best Current Production`}
-                // stroke="#8884d8"
-                stroke="cyan"
-                activeDot={{ r: 8 }}
-              />
-            </>
-          )}
+          {showRunning && false && [
+            <XAxis
+              dataKey="time"
+              hide={true}
+              xAxisId={"runningProd"}
+              name="time in seconds"
+              key="running_x_axis"
+            />,
+            <Line
+              type="monotone"
+              xAxisId={"runningProd"}
+              yAxisId="potatoes"
+              data={
+                runningGraphObjects.runningProd.result.result.dataPointsPotatoes
+              }
+              dataKey="production"
+              // dataKey="value2"
+              name={`Best Current Production`}
+              // stroke="#8884d8"
+              stroke="cyan"
+              activeDot={{ r: 8 }}
+              key="running_line"
+            />,
+          ]}
 
 
           {/* custom selection */}
@@ -332,33 +319,32 @@ function Graph({
           )}
 
           {/* custom selection */}
-          {showFries && (
-            <>
-              <XAxis
-                dataKey="time"
-                xAxisId="fry_axis_current"
-                name="time in seconds"
-                hide={showHP ? true : false}
-                minTickGap={7}
-                tickFormatter={(e, index) => {
-                  return helper.secondsToString(e);
-                }}
-              />
-
-              <Line
-                type="monotone"
-                xAxisId="fry_axis_current"
-                yAxisId="originalFry"
-                data={graphObjects.customProduction.dataPointsFries}
-                dataKey={graphObjects.customProduction.dataPointsFries.originalFry ? "originalFry" : 'fries'}
-                // dataKey="custom"
-                name="Currently selected production Fries"
-                stroke="#4e795e"
-                strokeWidth={2}
-                activeDot={{ r: 8 }}
-              />
-            </>
-          )}
+          {showFries && [
+            <XAxis
+              dataKey="time"
+              xAxisId="fry_axis_current"
+              name="time in seconds"
+              hide={showHP ? true : false}
+              minTickGap={7}
+              tickFormatter={(e, index) => {
+                return helper.secondsToString(e);
+              }}
+              key="fry_x_axis_current"
+            />,
+            <Line
+              type="monotone"
+              xAxisId="fry_axis_current"
+              yAxisId="originalFry"
+              data={graphObjects.customProduction.dataPointsFries}
+              dataKey={graphObjects.customProduction.dataPointsFries.originalFry ? "originalFry" : 'fries'}
+              // dataKey="custom"
+              name="Currently selected production Fries"
+              stroke="#4e795e"
+              strokeWidth={2}
+              activeDot={{ r: 8 }}
+              key="fry_line_current"
+            />,
+          ]}
         </LineChart>
       </ResponsiveContainer>
     </>

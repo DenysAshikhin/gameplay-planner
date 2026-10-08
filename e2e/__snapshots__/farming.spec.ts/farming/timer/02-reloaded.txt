@@ -655,7 +655,7 @@ body
                         div
                           div
                             div "Loop Alarm"
-                            input [aria-label="Specify if the alarm should loop" type="checkbox" checked=false]
+                            input [aria-label="Specify if the alarm should loop" type="checkbox" checked=true]
                           button "Start"
                           button "Pause"
                           button "Restart"
@@ -689,6 +689,8 @@ body
                             ul
                               li
                                 span "Currently selected production HP"
+                              li
+                                span "Currently selected production Fries"
                           div
                             div
                               p
@@ -696,7 +698,7 @@ body
                       div
                         div
   next-route-announcer
-  span "1.41e+90647"
+  span "1.39e+2526"
 --- graph text ---
 00h:0s
 00h:0s
@@ -712,3 +714,9 @@ body
 00h:01m
 1.41e+90647
 Total HP Made
+1.39e+2526
+1.39e+2526
+1.39e+2526
+1.39e+2526
+1.39e+2526
+Total Fries Made
