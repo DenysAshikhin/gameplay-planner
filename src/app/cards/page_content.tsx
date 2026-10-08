@@ -625,11 +625,11 @@ export default function Cards() {
     const [skipAscensions, setSkipAscensions] = useState(0);
 
     const [newCardWeightsClient, setNewCardWeights] = useLocalStorage('newCardWeights', defaultWeights)
-    //Fixes issues with outdated caches
-    const newCardWeights = hydrated && newCardWeightsClient[40] ? newCardWeightsClient : defaultWeights;
+    //Fixes issues with outdated caches; cards missing from storage keep their default weight
+    const newCardWeights = hydrated && newCardWeightsClient[40] !== undefined ? { ...defaultWeights, ...newCardWeightsClient } : defaultWeights;
 
     useEffect(() => {
-        if (!newCardWeightsClient[40]) {
+        if (newCardWeightsClient[40] === undefined) {
             setNewCardWeights(defaultWeights);
         }
     }, [newCardWeightsClient, setNewCardWeights])

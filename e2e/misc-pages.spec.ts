@@ -265,11 +265,31 @@ test.describe("cards", () => {
 
   // cards/page_content.tsx:687 branch of the :684 effect — complete stored weights are used as-is.
   test("complete stored card weights are applied", async ({ page }) => {
-    // Complete id set 1..49 (mirrors cardMapping.ts defaultWeights); a sparse object crashes the page.
+    // Complete id set 1..49 (mirrors cardMapping.ts defaultWeights).
     const weights: Record<string, number> = Object.fromEntries(Array.from({ length: 49 }, (_, i) => [String(i + 1), i + 1 === 17 ? 7 : -1]));
     await seedStorage(page, { newCardWeights: JSON.stringify(weights) });
     await open(page, "/cards", "cards-complete-weights");
     await expect(page.getByLabel("Specify the weight/importance for this card").first()).toHaveValue("7");
+  });
+
+  // cards/page_content.tsx:629 — sparse stored weights (card 40 present, others missing) fall back to defaults per card.
+  test("sparse stored card weights fall back to defaults", async ({ page }) => {
+    await seedStorage(page, { newCardWeights: JSON.stringify({ 17: 7, 40: -1 }) });
+    // Same render as the complete set {17: 7, rest -1}: missing cards use their default weight.
+    await open(page, "/cards", "cards-complete-weights");
+    const weight = page.getByLabel("Specify the weight/importance for this card");
+    await expect(weight.first()).toHaveValue("7");
+    await expect(weight.first()).toHaveCSS("color", "rgb(0, 0, 0)");
+    await expect(weight.nth(1)).toHaveCSS("color", "rgb(128, 128, 128)");
+    await expect(page.locator("body")).not.toContainText("NaN");
+  });
+
+  // A stored weight of 0 for card 40 is a valid weight, not an outdated cache.
+  test("zero weight for card 40 keeps stored weights", async ({ page }) => {
+    await seedStorage(page, { newCardWeights: JSON.stringify({ 17: 7, 40: 0 }) });
+    await open(page, "/cards", "cards-card40-zero");
+    await expect(page.getByLabel("Specify the weight/importance for this card").first()).toHaveValue("7");
+    expect(await page.evaluate(() => localStorage.getItem("newCardWeights"))).toBe(JSON.stringify({ 17: 7, 40: 0 }));
   });
 
   test.describe("default save", () => {
