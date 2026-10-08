@@ -34,7 +34,6 @@ export default function Outposts({ deal, borderBottom }) {
                     alt='on hover I in a cirlce icon, shows more information on hover'
                     fill
                     src={cost_img}
-                    unoptimized={true}
                 />
                 <div style={{ position: 'absolute', left: '44px', top: '0px', width: '66px' }}>
                     {cost_label}

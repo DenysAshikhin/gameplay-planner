@@ -111,7 +111,6 @@ export default function Item({
                         src={ic_mapping['locked'].sweet_lock}
                         fill
                         priority
-                        unoptimized
                     />
                 </div>
             )}
@@ -122,7 +121,6 @@ export default function Item({
                         src={ic_mapping['locked'].skull_lock}
                         fill
                         priority
-                        unoptimized
                     />
                 </div>
             )}
@@ -151,7 +149,6 @@ export default function Item({
                         src={itemObj.img}
                         fill
                         priority
-                        unoptimized
                     />
                     <div
                         style={{
@@ -185,7 +182,6 @@ export default function Item({
                                             src={ic_mapping['locked'].img}
                                             fill
                                             priority
-                                            unoptimized
                                         />
                                     </div>
                                 )}
@@ -232,7 +228,6 @@ export default function Item({
                             src={itemObj.img}
                             fill
                             priority
-                            unoptimized
                         />
                         {!(!isLocked || forceShow) && (
                             <div
@@ -249,7 +244,6 @@ export default function Item({
                                     src={ic_mapping['locked'].img}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
                         )}
@@ -278,7 +272,6 @@ export default function Item({
                             src={!futureBuyMode ? greenWreathIconNoHaze : yellowWreathIconNoHaze}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
                 </MouseOverPopover>
@@ -309,7 +302,6 @@ export default function Item({
                             src={!futureBuyMode ? greenWreathIconNoHaze : yellowWreathIconNoHaze}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
                 </MouseOverPopover>
@@ -411,7 +403,6 @@ export default function Item({
                                         alt='on hover I in a cirlce icon, shows more information on hover'
                                         fill
                                         src={infoIcon}
-                                        unoptimized={true}
                                     />
                                 </div>
                                 {/* <img alt='on hover I in a cirlce icon, shows more information on hover' style={{ height: '16px', marginLeft: '6px' }} src={infoIcon} /> */}
@@ -425,7 +416,7 @@ export default function Item({
                                         setUpgradeWeight(-1);
                                     }}
                                 >
-                                    <Image src={RefreshIcon} fill unoptimized alt='reset, 2 arrows in a circle' />
+                                    <Image src={RefreshIcon} fill alt='reset, 2 arrows in a circle' />
                                 </div>
                             )}
 

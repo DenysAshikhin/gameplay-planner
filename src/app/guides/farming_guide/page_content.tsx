@@ -11,7 +11,7 @@ import ScrollComponent from '../../util/ScrollComponent';
 
 import PIC_ExplanationImage from '@images/guides/farm/pic_explanation.png';
 import ProductionTabLetteredImage from '@images/guides/farm/production_tab_lettered.png';
-import FrenchFryCornerImage from '@images/guides/farm/french_Fry_corner.png';
+import FrenchFryCornerImage from '@images/guides/farm/french_fry_corner.png';
 import UniqueFrenchFryCornerImage from '@images/guides/farm/unique_french_fries_corner.png';
 import contagionImage from '@images/guides/farm/contagion.png';
 import farm_landingImage from '@images/guides/farm/farm_landing.png';
@@ -149,7 +149,6 @@ export default function Guides() {
                                 src={ProductionTabLetteredImage}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -170,7 +169,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 
@@ -290,7 +288,6 @@ export default function Guides() {
                                 src={PIC_ExplanationImage}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -314,7 +311,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 
@@ -369,7 +365,6 @@ export default function Guides() {
                                 src={FrenchFryCornerImage}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -391,7 +386,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
                             </div>
@@ -421,7 +415,6 @@ export default function Guides() {
                                 src={UniqueFrenchFryCornerImage}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -445,7 +438,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 
@@ -475,7 +467,6 @@ export default function Guides() {
                                 src={contagionImage}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -499,7 +490,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
                             </div>
@@ -528,7 +518,6 @@ export default function Guides() {
                                 src={farm_landingImage}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -552,7 +541,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
                             </div>

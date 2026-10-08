@@ -142,7 +142,6 @@ export default function Guides() {
                                 src={exp_team_loadout_image}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -163,7 +162,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 
@@ -205,7 +203,6 @@ export default function Guides() {
                                 src={expedition_overview_image}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -226,7 +223,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 

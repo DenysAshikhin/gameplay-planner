@@ -103,7 +103,6 @@ const TimeToClear = function ({
                             alt='on hover I in a cirlce icon, shows more information on hover'
                             fill
                             src={infoIcon}
-                            unoptimized={true}
                         />
                     </div>
                 </MouseOverPopover>
@@ -137,7 +136,6 @@ const TimeToClear = function ({
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
                                     src={zone_data[zoneToClear.ID].img}
-                                    unoptimized={true}
                                 />
                             </div>
                             {/* Center title */}

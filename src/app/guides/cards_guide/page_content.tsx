@@ -141,7 +141,6 @@ export default function Guides() {
                                 src={cards_charge_image}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -162,7 +161,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 

@@ -1,9 +1,0 @@
-{
-  "compilerOptions": {
-    "paths": {
-      "@app/*": ["./src/app/*"],
-      "@images/*": ["public/images/*"],
-      "@util/*": ["./src/app/util/*"]
-    }
-  }
-}

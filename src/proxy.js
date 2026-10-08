@@ -1,15 +1,15 @@
-// src/middleware.js
+// src/proxy.js
 import { NextResponse } from 'next/server';
 
 /**
  * Redirects requests for the site's ads.txt file to the hosted Monu delivery
  * location while letting all other requests continue through the default Next
- * middleware flow.
+ * proxy flow.
  *
  * @param {import('next/server').NextRequest} request - Incoming request object.
  * @returns {import('next/server').NextResponse} Redirect response or continuation token.
  */
-export function middleware(request) {
+export function proxy(request) {
   const hostname = request.nextUrl.hostname;
   if (hostname === 'gameplayplanner.com') {
     const url = new URL(request.nextUrl.pathname + request.nextUrl.search, 'https://www.gameplayplanner.com');

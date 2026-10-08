@@ -147,7 +147,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={exp_teams_overview_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -168,7 +167,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
                         </div>
@@ -242,7 +240,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={top_configuration_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -266,7 +263,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
 
@@ -343,7 +339,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={pet_whitelist_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -365,7 +360,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
                         </div>
@@ -438,7 +432,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={pet_bonus_finder_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -462,7 +455,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
 
@@ -518,7 +510,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={pets_selection_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -542,7 +533,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
                         </div>

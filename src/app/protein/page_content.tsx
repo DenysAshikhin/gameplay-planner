@@ -452,7 +452,6 @@ export default function Protein() {
                                                 alt='info icon popup additional information'
                                                 src={infoIcon}
                                                 fill
-                                                unoptimized
                                             />
                                         </div>
                                         {/* <img alt='info icon popup additional information' src={infoIcon} style={{ height: '24px' }} /> */}

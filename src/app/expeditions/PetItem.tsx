@@ -258,7 +258,6 @@ const PetItem = ({ petData,
                                     }}
                                     fill
                                     alt={`in game image of ${name}`} src={img}
-                                    unoptimized={true}
                                 />
                             </div>
 

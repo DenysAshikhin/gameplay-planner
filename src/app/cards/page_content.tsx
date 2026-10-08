@@ -348,7 +348,6 @@ const CardCard = ({
                                     alt={`picture of the in game ${cardIDMap[ID].label} card`}
                                     fill
                                     src={cardMapImg[ID].img}
-                                    unoptimized={true}
                                     priority
                                 />
 
@@ -357,7 +356,6 @@ const CardCard = ({
                                         alt={`picture of the in game ${cardIDMap[ID].label} card`}
                                         fill
                                         src={greenBorder as any}
-                                        unoptimized={true}
                                         priority
                                     />
                                 )}
@@ -366,7 +364,6 @@ const CardCard = ({
                                         alt={`picture of the in game ${cardIDMap[ID].label} card`}
                                         fill
                                         src={redBorder as any}
-                                        unoptimized={true}
                                         priority
                                     />
                                 )}
@@ -438,7 +435,6 @@ const CardCard = ({
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
                                     src={infoIcon}
-                                    unoptimized={true}
                                 />
                             </div>
                         </MouseOverPopover>
@@ -483,7 +479,6 @@ const CardCard = ({
                                     alt={`picture of the in game ${cardIDMap[ID].label} card`}
                                     // fill
                                     src={cardLabelImg[ID].img}
-                                    unoptimized={true}
                                     priority
                                 />
                             </div>
@@ -1080,7 +1075,6 @@ export default function Cards() {
                                             alt='on hover I in a cirlce icon, shows more information on hover'
                                             fill
                                             src={infoIcon}
-                                            unoptimized={true}
                                         />
                                     </div>
                                 </MouseOverPopover>
@@ -1168,7 +1162,6 @@ export default function Cards() {
                                                         alt='on hover I in a cirlce icon, shows more information on hover'
                                                         fill
                                                         src={infoIcon as any}
-                                                        unoptimized={true}
                                                     />
                                                 </div>
                                             </MouseOverPopover>
@@ -1179,7 +1172,6 @@ export default function Cards() {
                                             alt='arrow point to the left'
                                             src={rightArrow as any}
                                             fill
-                                            unoptimized
                                         />
                                     </div>
                                     <div className="reinc-diff">

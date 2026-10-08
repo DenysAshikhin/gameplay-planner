@@ -39,7 +39,6 @@ export default function TradeRangeSingle({ deal, borderBottom }) {
                     alt={`in game representation of ${cost_label}`}
                     fill
                     src={cost_img}
-                    unoptimized={true}
                 />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', marginLeft: '12px', width: '100%' }}>

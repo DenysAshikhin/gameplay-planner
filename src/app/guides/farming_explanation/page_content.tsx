@@ -143,7 +143,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={best_auto_placements_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -164,7 +163,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
 
@@ -251,7 +249,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={afk_marked_up_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -275,7 +272,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
 
@@ -356,7 +352,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={step_marked_up_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -378,7 +373,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
                         </div>
@@ -410,7 +404,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={top_plant_settings_markedup_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -434,7 +427,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
 
@@ -498,7 +490,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                             src={graph_base_image}
                             fill
                             priority
-                            unoptimized
                         />
                     </div>
 
@@ -522,7 +513,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                     src={copyLinkSvg}
                                     fill
                                     priority
-                                    unoptimized
                                 />
                             </div>
                         </div>

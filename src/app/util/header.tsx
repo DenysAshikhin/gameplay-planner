@@ -38,7 +38,6 @@ const Header = ({ }) => {
           alt='in game font spelling "Farmer"'
           src={farmerImg}
           fill
-          unoptimized={true}
         />
       </div>
 
@@ -61,7 +60,6 @@ const Header = ({ }) => {
           alt='in game font spelling "Potatoes"'
           src={potatoesImg}
           fill
-          unoptimized={true}
         />
       </div>
       <div

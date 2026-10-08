@@ -152,7 +152,7 @@ export default function Priority_List({
                                                             });
                                                         }}
                                                     >
-                                                        <Image src={RefreshIcon} fill unoptimized alt='reset, 2 arrows in a circle' />
+                                                        <Image src={RefreshIcon} fill alt='reset, 2 arrows in a circle' />
                                                     </div>
                                                 )
                                                 }

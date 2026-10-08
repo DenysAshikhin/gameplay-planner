@@ -8,10 +8,10 @@
     ],
     "allowJs": true,
     "checkJs": false,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "noEmit": true,
     "strict": false,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
@@ -26,11 +26,16 @@
         "name": "next"
       }
     ],
-    "baseUrl": ".",
     "paths": {
-      "@app/*": ["./src/app/*"],
-      "@images/*": ["public/images/*"],
-      "@util/*": ["./src/app/util/*"]
+      "@app/*": [
+        "./src/app/*"
+      ],
+      "@images/*": [
+        "./public/images/*"
+      ],
+      "@util/*": [
+        "./src/app/util/*"
+      ]
     }
   },
   "exclude": [
@@ -42,7 +47,8 @@
     "**/*.ts",
     "**/*.js",
     "**/*.tsx",
-    "new_build/.next/types/**/*.ts"
+    "new_build/.next/types/**/*.ts",
+    "new_build/.next/dev/types/**/*.ts"
   ],
   "types": [
     "webpack-env"

@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 
 import Image from 'next/image'
 import rightArrow from '@images/icons/right_arrow_white.svg';
-import outpost_img from '@images/outposts/Outposticon1.png'
+import outpost_img from '@images/outposts/OutpostIcon1.png'
 
 import dense1_img from '@images/outposts/Outpostdensity1.png'
 import dense2_img from '@images/outposts/Outpostdensity2.png';
@@ -357,7 +357,6 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                         alt='in game representation of an outpost'
                         fill
                         src={outpost_img}
-                        unoptimized={true}
                     />
                     <div
                         style={{
@@ -375,7 +374,6 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                         alt='in game representation of outpost density'
                         fill
                         src={dense_img}
-                        unoptimized={true}
                     />
                 </div>
                 {/* hardness */}
@@ -384,7 +382,6 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                         alt='in game representation of outpost hardness'
                         fill
                         src={hardness_img}
-                        unoptimized={true}
                     />
                 </div>
                 {/* ores */}
@@ -395,7 +392,6 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                                 alt='in game representation of outpost mineral'
                                 fill
                                 src={inner_img}
-                                unoptimized={true}
                             />
                         </div>
                     )
@@ -462,7 +458,6 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                                 alt={`in game representation of outpost a miner# ${index + 1}`}
                                 fill
                                 src={inner_miner.miner_img}
-                                unoptimized={true}
                             />
                             <div style={{ position: 'absolute', top: '0', left: '0', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.3)' }}>
                                 {`${helper.roundTwoDecimal(inner_miner.hour_tick * 100)}% /h`}

@@ -140,7 +140,6 @@ export default function Outposts() {
                 alt="on hover I in a cirlce icon, shows more information on hover"
                 fill
                 src={infoIcon}
-                unoptimized={true}
               />
             </div>
           </MouseOverPopover>
@@ -207,7 +206,6 @@ export default function Outposts() {
                       alt="on hover I in a cirlce icon, shows more information on hover"
                       fill
                       src={infoIcon}
-                      unoptimized={true}
                     />
                   </div>
                 </MouseOverPopover>
@@ -327,7 +325,6 @@ export default function Outposts() {
                 alt="on hover I in a cirlce icon, shows more information on hover"
                 fill
                 src={infoIcon}
-                unoptimized={true}
               />
             </div>
           </MouseOverPopover>

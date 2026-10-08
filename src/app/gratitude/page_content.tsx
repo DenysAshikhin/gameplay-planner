@@ -12,7 +12,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import discord_image from '@images/icons/discord_gray.svg';
-import paypal_image from "@images/icons/paypal.svg";
+import paypal_image from "@images/icons/PayPal.svg";
 import scroll_image from '@images/icons/paper_scroll.svg';
 import donation_cropped from '@images/icons/paper_scroll.svg';
 
@@ -227,7 +227,6 @@ export default function Expeditions() {
                                                 src={paypal_image}
                                                 fill
                                                 priority
-                                                unoptimized
                                             />
                                         </div>
                                     </div>
@@ -338,7 +337,6 @@ export default function Expeditions() {
                                             src={discord_image}
                                             fill
                                             priority
-                                            unoptimized
                                         />
                                     </div>
                                 </div>
@@ -717,7 +715,6 @@ export default function Expeditions() {
                                                 src={scroll_image}
                                                 fill
                                                 priority
-                                                unoptimized
                                             />
                                         </div>
                                     </div>

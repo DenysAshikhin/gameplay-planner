@@ -148,7 +148,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                 src={cards_list_image}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -169,7 +168,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
                             </div>
@@ -228,7 +226,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                 src={current_future_charges_image}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -252,7 +249,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 
@@ -297,7 +293,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                 src={card_suggestions_image}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -319,7 +314,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
                             </div>
@@ -352,7 +346,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                 src={future_reinc_image}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -376,7 +369,6 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 

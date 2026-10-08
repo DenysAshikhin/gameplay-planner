@@ -62,7 +62,6 @@ function Graph({
                 alt='prestige star, yellow star in a red/orange circle'
                 fill
                 src={redIcon}
-                unoptimized={true}
               />
             </div>
           </MouseOverPopover>
@@ -151,7 +150,7 @@ function Graph({
             }}
             labelFormatter={(label, payload) => {
               const today = new Date();
-              let answer = today.getTime() + label * 1000;
+              let answer = today.getTime() + Number(label) * 1000;
 
               const answer2 = new Date(answer);
 

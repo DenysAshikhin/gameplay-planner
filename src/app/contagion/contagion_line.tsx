@@ -167,7 +167,6 @@ export default function ContagionLine({ data, contagion, setContagionWeights, gh
                             alt="in game representation of this contagion"
                             fill
                             src={img}
-                            unoptimized={true}
                         />
                     </div>
                     <div style={{
@@ -269,7 +268,6 @@ export default function ContagionLine({ data, contagion, setContagionWeights, gh
                                         alt="on hover I in a cirlce icon, shows more information on hover"
                                         fill
                                         src={infoIcon}
-                                        unoptimized={true}
                                     />
                                 </div>
                                 {/* <img alt='on hover I in a circle icon, shows more information on hover' style={{ height: '16px', marginLeft: '6px' }} src={infoIcon} /> */}
@@ -287,7 +285,7 @@ export default function ContagionLine({ data, contagion, setContagionWeights, gh
                                     setContagionWeight(-1);
                                 }}
                             >
-                                <Image src={RefreshIcon} fill unoptimized alt="reset, 2 arrows in a circle" />
+                                <Image src={RefreshIcon} fill alt="reset, 2 arrows in a circle" />
                             </div>
                         </div>
                     </div>
@@ -302,7 +300,6 @@ export default function ContagionLine({ data, contagion, setContagionWeights, gh
                         alt="in game representation of a locked contagion"
                         fill
                         src={locked_img as any}
-                        unoptimized={true}
                     />
                 </div>
             )}

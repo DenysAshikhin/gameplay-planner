@@ -191,7 +191,6 @@ const CardCard = ({
                                                                     alt={`picture of the in game ${cardIDMap[found_card]?.label ? cardIDMap[found_card].label : "unknown"} card`}
                                                                     // fill
                                                                     src={cardLabelImg[found_card].img}
-                                                                    unoptimized={true}
                                                                     priority
                                                                 />
                                                             </div>
@@ -224,7 +223,6 @@ const CardCard = ({
                             alt={`picture of the in game ${cardIDMap[ID].label} card`}
                             // fill
                             src={cardLabelImg[ID].img}
-                            unoptimized={true}
                             priority
                         />
                     </div>
@@ -536,7 +534,6 @@ export default function CardFocus({
                                         alt={`picture of the in game ${cardIDMap[found_card].label} card`}
                                         // fill
                                         src={cardLabelImg[found_card].img}
-                                        unoptimized={true}
                                         priority
                                     />
                                 </div>
@@ -628,7 +625,6 @@ export default function CardFocus({
                                             alt={`picture of the in game ${cardIDMap[found_card].label} card`}
                                             // fill
                                             src={cardLabelImg[found_card].img}
-                                            unoptimized={true}
                                             priority
                                         />
                                     </div>
@@ -686,7 +682,6 @@ export default function CardFocus({
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
                                     src={infoIcon}
-                                    unoptimized={true}
                                 />
                             </div>
                         </MouseOverPopover>
@@ -762,7 +757,6 @@ export default function CardFocus({
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
                                     src={infoIcon}
-                                    unoptimized={true}
                                 />
                             </div>
                         </MouseOverPopover>
@@ -841,7 +835,6 @@ export default function CardFocus({
                                     alt='on hover I in a cirlce icon, shows more information on hover'
                                     fill
                                     src={infoIcon}
-                                    unoptimized={true}
                                 />
                             </div>
                         </MouseOverPopover>

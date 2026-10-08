@@ -2662,7 +2662,6 @@ const FarmingLanding = () => {
                                                                                     alt='prestige star, yellow star in a red/orange circle'
                                                                                     fill
                                                                                     src={PrestigeStar}
-                                                                                    unoptimized={true}
                                                                                 />
                                                                             </div>
                                                                         </div>
@@ -2806,7 +2805,6 @@ const FarmingLanding = () => {
                                                                                     alt='prestige star, yellow star in a red/orange circle'
                                                                                     fill
                                                                                     src={PrestigeStar}
-                                                                                    unoptimized={true}
                                                                                 />
                                                                             </div>
                                                                         </div>
@@ -2958,7 +2956,6 @@ const FarmingLanding = () => {
                                                                                 alt='prestige star, yellow star in a red/orange circle'
                                                                                 fill
                                                                                 src={PrestigeStar}
-                                                                                unoptimized={true}
                                                                             />
                                                                         </div>
                                                                     </div>
@@ -3059,7 +3056,6 @@ const FarmingLanding = () => {
                                                                                     alt='prestige star, yellow star in a red/orange circle'
                                                                                     fill
                                                                                     src={PrestigeStar}
-                                                                                    unoptimized={true}
                                                                                 />
                                                                             </div>
                                                                         </div>

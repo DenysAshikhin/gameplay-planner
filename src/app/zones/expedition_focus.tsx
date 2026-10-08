@@ -432,7 +432,6 @@ export default function Zones({
                             alt='on hover I in a cirlce icon, shows more information on hover'
                             fill
                             src={infoIcon}
-                            unoptimized={true}
                         />
                     </div>
 
@@ -451,7 +450,7 @@ export default function Zones({
                             setZonePriority(JSON.parse(JSON.stringify(zone_priority)));
                         }}
                     >
-                        <Image src={RefreshIcon} fill unoptimized alt='reset, 2 arrows in a circle' />
+                        <Image src={RefreshIcon} fill alt='reset, 2 arrows in a circle' />
                     </div>
 
                 </MouseOverPopover>
@@ -516,7 +515,6 @@ export default function Zones({
                             alt='on hover I in a cirlce icon, shows more information on hover'
                             fill
                             src={infoIcon}
-                            unoptimized={true}
                         />
                     </div>
                 </MouseOverPopover>
@@ -565,7 +563,6 @@ export default function Zones({
                                         alt='on hover I in a cirlce icon, shows more information on hover'
                                         fill
                                         src={zone_data[cur_exp.ID].img}
-                                        unoptimized={true}
                                     />
                                 </div>
 

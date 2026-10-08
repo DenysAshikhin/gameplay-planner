@@ -7,7 +7,16 @@ import PetItem from '../expeditions/PetItem';
  * Lists available pets for selection, toggling their inclusion in the current
  * expedition configuration while respecting lock and manual enablement flags.
  *
- * @param {object} props - Pet selection configuration and callbacks.
+ * @param {{
+ *  selectedItems: number[],
+ *  onItemSelected: (ids: number[]) => void,
+ *  data: object,
+ *  weightMap: Object<string, object>,
+ *  defaultRank: number,
+ *  showLocked: boolean,
+ *  manualEnabledPets: Object<string, boolean>,
+ *  originalPets: object[],
+ * }} props - Pet selection configuration and callbacks.
  * @returns {JSX.Element} Selection grid used by expedition planning tools.
  */
 const ItemSelection = ({ selectedItems, onItemSelected, data, weightMap, defaultRank, showLocked, manualEnabledPets, originalPets }) => {

@@ -205,7 +205,6 @@ const FarmingPlant = ({ data }) => {
           // src={`/images/farming/plants/P${index + 1}.png`}
           src={img}
           fill
-          unoptimized={true}
           priority
         />
         <div />
@@ -308,7 +307,6 @@ const FarmingPlant = ({ data }) => {
                 fill
                 alt="Letter i in a circle, hover for more information"
                 src={InfoIcon}
-                unoptimized={true}
               />
             </div>
           </MouseOverPopover>
@@ -355,7 +353,6 @@ const FarmingPlant = ({ data }) => {
                   alt="arrow pointing up"
                   src={UpArrow}
                   style={{ width: '100%', height: '100%' }}
-                  unoptimized={true}
                 />
               </div>
               <div
@@ -397,7 +394,6 @@ const FarmingPlant = ({ data }) => {
                   //   position: "relative",
                   // }}
                   // fill
-                  unoptimized={true}
                 />
               </div>
             </div>
@@ -469,7 +465,6 @@ const FarmingPlant = ({ data }) => {
                     fill
                     alt="yellow star in an red/orange filled circle, in game prestige icon"
                     src={PrestigeStar}
-                    unoptimized={true}
                   />
                 </div>
 
@@ -497,7 +492,6 @@ const FarmingPlant = ({ data }) => {
                     alt="yellow filled arrow point up with a red trim"
                     src={UpArrowYellow}
                     fill
-                    unoptimized={true}
                   />
                 </div>
               </div>
@@ -536,7 +530,6 @@ const FarmingPlant = ({ data }) => {
                     alt="yellow star in an red/orange filled circle, in game prestige icon"
                     src={PrestigeStar}
                     fill
-                    unoptimized={true}
                   />
                 </div>
 
@@ -576,7 +569,6 @@ const FarmingPlant = ({ data }) => {
                       alt="yellow filled arrow point up with a red trim"
                       src={UpArrowYellow}
                       fill
-                      unoptimized={true}
                     />
                   </div>
 

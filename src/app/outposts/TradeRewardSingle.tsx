@@ -35,7 +35,6 @@ export default function TradeRewardSingle({ deal, borderBottom }) {
                     alt={`in game representation of ${reward_label}`}
                     fill
                     src={reward_img}
-                    unoptimized={true}
                 />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', marginLeft: '12px', width: '100%' }}>

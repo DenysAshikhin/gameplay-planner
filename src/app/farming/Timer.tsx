@@ -2,7 +2,7 @@
 
 import { memo, useState, useEffect } from "react";
 import { useTimer } from "react-timer-hook";
-import { useGlobalAudioPlayer } from "react-use-audio-player";
+import { useAudioPlayer } from "react-use-audio-player";
 import useLocalStorage from "use-local-storage";
 
 /**
@@ -34,13 +34,7 @@ const Timer = ({ duration, setDuration }) => {
   time = new Date(time.getTime() + timeIncrease);
   //
 
-  const { load, play, loop } = useGlobalAudioPlayer();
-  useEffect(() => {
-    load("/sounds/alarm.mp3", {
-      autoplay: false,
-    });
-    // setTimeout(() => { loop(loopAlarmClient) }, 1000)
-  }, [load]);
+  const { play, loopOn, loopOff } = useAudioPlayer("/sounds/alarm.mp3", { autoplay: false });
 
   const {
     totalSeconds,
@@ -212,7 +206,8 @@ const Timer = ({ duration, setDuration }) => {
             checked={loopAlarmClient}
             onChange={(e) => {
               setLoopAlarm(e.target.checked);
-              loop(e.target.checked);
+              if (e.target.checked) loopOn();
+              else loopOff();
             }}
           />
         </div>

@@ -142,7 +142,6 @@ export default function Guides() {
                                 src={pets_general_image}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -163,7 +162,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 
@@ -203,7 +201,6 @@ export default function Guides() {
                                 src={pet_team_list_image}
                                 fill
                                 priority
-                                unoptimized
                             />
                         </div>
 
@@ -227,7 +224,6 @@ export default function Guides() {
                                         src={copyLinkSvg}
                                         fill
                                         priority
-                                        unoptimized
                                     />
                                 </div>
 

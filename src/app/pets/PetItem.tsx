@@ -667,7 +667,6 @@ export function StaticPetItem({
                 width: "auto",
                 height: "auto",
               }}
-              unoptimized
               priority
             />
           </>

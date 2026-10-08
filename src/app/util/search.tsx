@@ -113,7 +113,7 @@ const SearchBox = ({ data, onSelect, placeholder, updateBox, margin }: SearchBox
                     />
 
                 }}
-                ListboxProps={{ style: { maxHeight: 550 } }}
+                slotProps={{ listbox: { style: { maxHeight: 550 } } }}
                 value={value}
                 clearOnBlur={true}
                 isOptionEqualToValue={(option, value) => {
