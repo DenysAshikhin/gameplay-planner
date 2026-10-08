@@ -88,7 +88,7 @@ export default function PageSelection() {
                 }}>
                 <div style={{ maxHeight: '100%' }}>
                     {current_pets.map((curr_pet, index) => {
-                        if (curr_pet.ID === 0) return <></>
+                        if (curr_pet.ID === 0) return null;
                         return (
                             <div key={index} className='importantText' style={{ display: 'flex', marginTop: '12px' }}>
                                 <div style={{ marginRight: '24px', minWidth:'150px' }}>
@@ -97,7 +97,7 @@ export default function PageSelection() {
                                 </div>
                                 <div style={{ marginRight: '24px', minWidth: '140px' }}>
                                     {curr_pet.BonusList.map((temp_bonus, index_bonus) => {
-                                        if (temp_bonus.ID >= 1000) return <></>;
+                                        if (temp_bonus.ID >= 1000) return null;
                                         let tempy = BonusMap[temp_bonus.ID];
                                         return (
                                             <div key={index_bonus}>
@@ -108,7 +108,7 @@ export default function PageSelection() {
                                 </div>
                                 <div>
                                     {curr_pet.BonusList.map((temp_bonus, index_bonus) => {
-                                        if (temp_bonus.ID < 1000) return <></>;
+                                        if (temp_bonus.ID < 1000) return null;
                                         let tempy = BonusMap[temp_bonus.ID];
                                         return (
                                             <div key={index_bonus}>

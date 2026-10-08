@@ -1,34 +1,5 @@
 import { test, expect, openSettled, type SaveMode } from "./support";
-
-export const ROUTES = [
-  "/",
-  "/about",
-  "/cards",
-  "/contagion",
-  "/docs",
-  "/expeditions",
-  "/faq",
-  "/farming",
-  "/glossary",
-  "/gratitude",
-  "/guides",
-  "/guides/cards_explanation",
-  "/guides/cards_guide",
-  "/guides/expedition_pets_explanation",
-  "/guides/expedition_pets_guide",
-  "/guides/farming_explanation",
-  "/guides/farming_guide",
-  "/guides/pets_explanation",
-  "/guides/pets_guide",
-  "/infinity_corner",
-  "/outposts",
-  "/page_selection",
-  "/pets",
-  "/private_pets",
-  "/protein",
-  "/residue",
-  "/zones",
-] as const;
+import { ROUTES } from "./routes";
 
 const SAVE_MODES: SaveMode[] = ["default", "latest"];
 

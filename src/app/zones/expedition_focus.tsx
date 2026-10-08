@@ -27,13 +27,12 @@ export default function Zones({
     setZoneToClear,
     hasLocked,
     setHasLocked,
-    setOuterCurrentZones,
-    setOuterUnlockedIDs,
+    zonesInfo,
     targetWave, setTargetWave,
     manualTargetWave, setManualTargetWave,
     setSelectedZone, selectedZone,
     teamToRun, setTeamToRun,
-    TimeToClear, setCardZones
+    TimeToClear
 }) {
 
     // Server snapshot keeps the hydration render on defaults; stored values apply right after.
@@ -83,65 +82,8 @@ export default function Zones({
     }, [data, pets_global]);
 
 
-    let current_zones_stuff = useMemo(() => {
-        console.log(`updating current zone stuff`)
-        let current_zones = [];
-        let all_zones = [];
-        let unlocked_ids = {};
-        let unlocked_zones = {};
-
-
-        data.ExpeditionsCollection.forEach((curr_zone, index) => {
-            if (curr_zone.ID === 0) return;
-            if(!zone_data[curr_zone.ID]) return;
-
-            let zone = JSON.parse(JSON.stringify(curr_zone));
-
-            let curr_hp = mathHelper.createDecimal(zone.CurrentHPBD ? zone.CurrentHPBD : zone.CurrentHP);//s
-            let max_hp = calc_max_hp(curr_zone, data);
-
-            zone.curr_hp = curr_hp;
-            zone.max_hp = max_hp;
-            if(data.AscensionCount < 14) {
-                zone.total_hp = calc_total_hp(zone, data, {});
-            } else { //Don't calc this all the time after reaching card_focus, since it is unnecessary
-                zone.total_hp = curr_hp;
-            }
-            zone.label = zone_data[curr_zone.ID]?.label;
-            zone.order = zone_data[curr_zone.ID].order;
-            zone.bonus_id = zone_data[curr_zone.ID].bonus_id;
-            unlocked_ids[zone_data[curr_zone.ID].bonus_id] = zone;
-            if(data.AscensionCount >= 30) {
-                for(let i = 0; i < zone.CardFound.length; i++) {
-                    if(zone.CardFound[i] == 1)
-                        zone.CardFound[i] = 38;
-                }
-            }
-            if(data.AscensionCount >= 40) {
-                for(let i = 0; i < zone.CardFound.length; i++) {
-                    if(zone.CardFound[i] == 3)
-                        zone.CardFound[i] = 39;
-                }
-            }
-
-            all_zones.push(zone);
-            if (curr_zone.Locked === 0) return;
-            unlocked_zones[curr_zone.ID] = true;
-            current_zones.push(zone);
-        });
-        current_zones.sort((a, b) => a.order - b.order);
-        all_zones.sort((a, b) => a.order - b.order);
-
-        setOuterCurrentZones(current_zones);
-        setOuterUnlockedIDs(unlocked_zones);
-        setCardZones(all_zones);
-
-        return { current_zones, unlocked_ids };
-    }, [setCardZones, setOuterUnlockedIDs, setOuterCurrentZones, data,]);
-
-
-    let unlocked_ids = current_zones_stuff.unlocked_ids;
-    let current_zones = current_zones_stuff.current_zones;
+    let unlocked_ids = zonesInfo.unlocked_ids;
+    let current_zones = zonesInfo.current_zones;
 
     let zone_stuff = useMemo(() => {
         console.log(`updating zone_stuff`)
@@ -561,6 +503,8 @@ export default function Zones({
                                         fill
                                         sizes="600px"
                                         src={zone_data[cur_exp.ID].img}
+                                        // The first suggested zone's banner is the page's LCP image.
+                                        preload={index === 0}
                                     />
                                 </div>
 

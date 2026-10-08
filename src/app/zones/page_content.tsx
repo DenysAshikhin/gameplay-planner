@@ -15,6 +15,7 @@ import infoIcon from '@images/icons/info_thick.svg';
 import MouseOverPopover from "../util/Tooltip";
 import DefaultSave from '../util/tempSave.json';
 import useLocalStorage from "use-local-storage";
+import mathHelper from '../util/math';
 import Image from 'next/image';
 
 import RefreshIcon from '@images/icons/refresh_lightgray.svg';
@@ -290,9 +291,60 @@ export default function Zones() {
 
     const [zoneToClear, setZoneToClear] = useState(null);
     const [hasLocked, setHasLocked] = useState(false);
-    const [outerCurrentZones, setOuterCurrentZones] = useState([]);
-    const [cardZones, setCardZones] = useState([]);
-    const [outerUnlockedIDs, setOuterUnlockedIDs] = useState({});
+
+    // Derived from the save during render and shared by the expedition and card views.
+    const zonesInfo = useMemo(() => {
+        let current_zones = [];
+        let all_zones = [];
+        let unlocked_ids = {};
+        let unlocked_zones = {};
+
+
+        data.ExpeditionsCollection.forEach((curr_zone, index) => {
+            if (curr_zone.ID === 0) return;
+            if(!zone_data[curr_zone.ID]) return;
+
+            let zone = JSON.parse(JSON.stringify(curr_zone));
+
+            let curr_hp = mathHelper.createDecimal(zone.CurrentHPBD ? zone.CurrentHPBD : zone.CurrentHP);//s
+            let max_hp = calc_max_hp(curr_zone, data);
+
+            zone.curr_hp = curr_hp;
+            zone.max_hp = max_hp;
+            if(data.AscensionCount < 14) {
+                zone.total_hp = calc_total_hp(zone, data, {});
+            } else { //Don't calc this all the time after reaching card_focus, since it is unnecessary
+                zone.total_hp = curr_hp;
+            }
+            zone.label = zone_data[curr_zone.ID]?.label;
+            zone.order = zone_data[curr_zone.ID].order;
+            zone.bonus_id = zone_data[curr_zone.ID].bonus_id;
+            unlocked_ids[zone_data[curr_zone.ID].bonus_id] = zone;
+            if(data.AscensionCount >= 30) {
+                for(let i = 0; i < zone.CardFound.length; i++) {
+                    if(zone.CardFound[i] == 1)
+                        zone.CardFound[i] = 38;
+                }
+            }
+            if(data.AscensionCount >= 40) {
+                for(let i = 0; i < zone.CardFound.length; i++) {
+                    if(zone.CardFound[i] == 3)
+                        zone.CardFound[i] = 39;
+                }
+            }
+
+            all_zones.push(zone);
+            if (curr_zone.Locked === 0) return;
+            unlocked_zones[curr_zone.ID] = true;
+            current_zones.push(zone);
+        });
+        current_zones.sort((a, b) => a.order - b.order);
+        all_zones.sort((a, b) => a.order - b.order);
+
+        return { current_zones, all_zones, unlocked_ids, unlocked_zones };
+    }, [data]);
+    const outerCurrentZones = zonesInfo.current_zones;
+
     const [targetWave, setTargetWave] = useState(-1);
     //reset value to default before loading the actual save file
     const [loadedData, setLoadedData] = useState(data);
@@ -328,8 +380,7 @@ export default function Zones() {
                 setZoneToClear={setZoneToClear}
                 hasLocked={hasLocked}
                 setHasLocked={setHasLocked}
-                setOuterCurrentZones={setOuterCurrentZones}
-                setOuterUnlockedIDs={setOuterUnlockedIDs}
+                zonesInfo={zonesInfo}
                 targetWave={targetWave}
                 setTargetWave={setTargetWave}
                 selectedZone={selectedZone}
@@ -338,7 +389,6 @@ export default function Zones() {
                 setManualTargetWave={setManualTargetWave}
                 teamToRun={teamToRun}
                 setTeamToRun={setTeamToRun}
-                setCardZones={setCardZones}
                 TimeToClear={
                     <TimeToClear
                         data={data}
@@ -355,7 +405,7 @@ export default function Zones() {
             />
 
             <div style={{ position: 'relative' }}>
-                <CardFocus outerCurrentZones={cardZones} outerUnlockedIDs={outerUnlockedIDs}
+                <CardFocus outerCurrentZones={zonesInfo.all_zones} outerUnlockedIDs={zonesInfo.unlocked_zones}
                     TimeToClear={
                         <TimeToClear
                             data={data}

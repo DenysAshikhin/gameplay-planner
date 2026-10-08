@@ -178,12 +178,14 @@ const FarmingPlant = ({ data }) => {
             zIndex: "1",
           }}
         />
+        {/* Plants form the page's top row, so their images are the LCP candidates. */}
         <Image
           alt={`in game plant #${index + 1} image`}
           // src={`/images/farming/plants/P${index + 1}.png`}
           src={img}
           fill
           sizes="185px"
+          preload
         />
         <div />
 

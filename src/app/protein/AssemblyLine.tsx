@@ -23,7 +23,7 @@ import Image from 'next/image';
  * @param {{ line: any, al_level: number, key_inner: number, futureLevel: number }} props - Assembly line context and display metadata.
  * @returns {JSX.Element} Visual representation of the bonus row.
  */
-const AssemblyInnerBonus = ({ line, al_level, key_inner, futureLevel }) => {
+const AssemblyInnerBonus = ({ line, al_level, key_inner, futureLevel, preload }) => {
 
     const [showLocked, setShowLocked] = useState(false);
 
@@ -60,6 +60,7 @@ const AssemblyInnerBonus = ({ line, al_level, key_inner, futureLevel }) => {
                     alt={`in game ${data.label} assembly line image`}
                     src={!locked || showLocked ? data.img : lockedAssembly}
                     style={{ height: 'auto', width: '95%' }}
+                    preload={preload}
                     // fill
                 />
             )}
@@ -126,7 +127,8 @@ const AssemblyLine = ({
     key_inner,
     futureLevel,
     simplifiedView,
-    bigTopMargin
+    bigTopMargin,
+    lcpBonusID
 }) => {
 
 
@@ -201,6 +203,7 @@ const AssemblyLine = ({
                                 line={e}
                                 al_level={assembly.Level}
                                 futureLevel={futureLevel}
+                                preload={e.ID === lcpBonusID}
                             />
                         })}
                     </>

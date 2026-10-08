@@ -365,6 +365,8 @@ export default function Outposts() {
                   data={data}
                   outpost={curr_outpost}
                   borderBottom={true}
+                  // The first line's wide hardness banner is the page's LCP image.
+                  preload={index === 0}
                 />
               );
             })}

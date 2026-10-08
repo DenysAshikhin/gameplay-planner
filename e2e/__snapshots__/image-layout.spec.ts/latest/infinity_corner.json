@@ -1,0 +1,492 @@
+[
+ [
+  "in game font spelling \"Farmer\"",
+  3,
+  3,
+  156,
+  31
+ ],
+ [
+  "in game font spelling \"Potatoes\"",
+  252,
+  3,
+  192,
+  31
+ ],
+ [
+  "file uploade icon page navigation to cards page",
+  8,
+  46,
+  38,
+  38
+ ],
+ [
+  "signpost icon page navigation to expeditions page",
+  6,
+  93,
+  42,
+  42
+ ],
+ [
+  "shield through a sword icon page navigation to expeditions 2 page",
+  6,
+  145,
+  42,
+  42
+ ],
+ [
+  "dog paw icon page navigation to pet page",
+  6,
+  196,
+  42,
+  42
+ ],
+ [
+  "personal badge icon page navigation to cards page",
+  6,
+  248,
+  42,
+  42
+ ],
+ [
+  "farming icon page navigation to farming",
+  6,
+  299,
+  42,
+  42
+ ],
+ [
+  "navigation to contagion (grasshopper) page",
+  6,
+  351,
+  42,
+  42
+ ],
+ [
+  "mechanical gear icon page navigation to protein page",
+  6,
+  403,
+  42,
+  42
+ ],
+ [
+  "milk carton navigation to residue page",
+  2,
+  454,
+  50,
+  50
+ ],
+ [
+  "star shape navigation to infinity corner page",
+  6,
+  514,
+  42,
+  42
+ ],
+ [
+  "star shape navigation to outposts page",
+  6,
+  565,
+  42,
+  42
+ ],
+ [
+  "vertical paper scroll navigation to guides page",
+  6,
+  617,
+  42,
+  42
+ ],
+ [
+  "light gray heart icon navigation to gratiuity and discord link",
+  6,
+  668,
+  42,
+  42
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  757,
+  47,
+  24,
+  24
+ ],
+ [
+  "panelbackground for the infinity corner",
+  66,
+  89,
+  1230,
+  750
+ ],
+ [
+  "panelbackground for the infinity corner",
+  66,
+  89,
+  1230,
+  750
+ ],
+ [
+  "Attack upgrade image",
+  95,
+  127,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  88,
+  125,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  162,
+  287,
+  16,
+  16
+ ],
+ [
+  "HP upgrade image",
+  279,
+  127,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  272,
+  125,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  346,
+  287,
+  16,
+  16
+ ],
+ [
+  "Potato upgrade image",
+  464,
+  127,
+  154,
+  161
+ ],
+ [
+  "Class upgrade image",
+  743,
+  127,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  736,
+  125,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  810,
+  287,
+  16,
+  16
+ ],
+ [
+  "Skull upgrade image",
+  927,
+  127,
+  154,
+  161
+ ],
+ [
+  "Conf. upgrade image",
+  1112,
+  127,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  1105,
+  125,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  1179,
+  269,
+  16,
+  16
+ ],
+ [
+  "IR upgrade image",
+  464,
+  337,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  457,
+  335,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  531,
+  479,
+  16,
+  16
+ ],
+ [
+  "Calc. upgrade image",
+  95,
+  547,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  88,
+  545,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  162,
+  689,
+  16,
+  16
+ ],
+ [
+  "Ferm. upgrade image",
+  279,
+  547,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  272,
+  545,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  346,
+  689,
+  16,
+  16
+ ],
+ [
+  "Milk upgrade image",
+  743,
+  337,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  736,
+  335,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  810,
+  479,
+  16,
+  16
+ ],
+ [
+  "Brew upgrade image",
+  927,
+  337,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  920,
+  335,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  994,
+  479,
+  16,
+  16
+ ],
+ [
+  "Poop upgrade image",
+  95,
+  337,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  88,
+  335,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  162,
+  479,
+  16,
+  16
+ ],
+ [
+  "Pet Dmg. upgrade image",
+  464,
+  547,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  457,
+  545,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  531,
+  689,
+  16,
+  16
+ ],
+ [
+  "Pet Exp. upgrade image",
+  743,
+  547,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  736,
+  545,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  810,
+  689,
+  16,
+  16
+ ],
+ [
+  "Card Pow. upgrade image",
+  927,
+  547,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  920,
+  545,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  994,
+  689,
+  16,
+  16
+ ],
+ [
+  "Residue upgrade image",
+  1112,
+  547,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  1105,
+  545,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  1179,
+  689,
+  16,
+  16
+ ],
+ [
+  "Whack upgrade image",
+  279,
+  337,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  272,
+  335,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  346,
+  479,
+  16,
+  16
+ ],
+ [
+  "Larva Eff. upgrade image",
+  1112,
+  337,
+  154,
+  161
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  1105,
+  335,
+  169,
+  166
+ ],
+ [
+  "on hover I in a cirlce icon, shows more information on hover",
+  1179,
+  479,
+  16,
+  16
+ ],
+ [
+  "upgrade all star image",
+  66,
+  89,
+  1230,
+  750
+ ],
+ [
+  "green fire effect to signify this upgrade needs to be purchased",
+  595,
+  674,
+  175,
+  165
+ ]
+]

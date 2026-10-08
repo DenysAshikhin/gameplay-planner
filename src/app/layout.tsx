@@ -4,6 +4,7 @@ import Header from './util/header';
 import NavBar from './util/navBar';
 import Clarity from './Clarity';
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import {
   CONTACT_DISCORD_URL,
   CONTACT_GITHUB_ISSUES_URL,
@@ -15,6 +16,16 @@ import {
   STATUS_STATEMENT,
   TWITTER_IMAGE_PATH,
 } from "./util/seo";
+
+// Header font; exposed as --font-dobra and applied through the `.dobra` class in globals.css.
+const dobra = localFont({
+  src: "./fonts/Dobra-Black.woff2",
+  weight: "900",
+  style: "normal",
+  display: "block",
+  adjustFontFallback: false,
+  variable: "--font-dobra",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -92,7 +103,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={dobra.variable}>
       <head>
         <meta name="google-adsense-account" content="ca-pub-1393057374484862" />
         <meta name="yandex-verification" content="347889c423938e18" />
@@ -106,8 +117,6 @@ export default function RootLayout({ children }) {
         {/* <script async type="text/javascript" src="//monu.delivery/site/a/5/892ed4-6227-41b8-95d2-9c7cb4ffe471.js" data-cfasync="false"></script> */}
 
         {/* <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1393057374484862" crossOrigin="anonymous"></script> */}
-        {/* Preload the header-font */}
-        <link rel="preload" href="/fonts/dobra_black/Dobra-Black.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <div

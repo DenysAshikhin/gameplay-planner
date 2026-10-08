@@ -6,6 +6,7 @@ type MouseOverPopoverProps = {
   tooltip?: any,
   children?: any,
   style?: React.CSSProperties,
+  anchorStyle?: React.CSSProperties,
   extraClasses?: string,
   opacity?: number,
   forceOpen?: boolean,
@@ -25,6 +26,7 @@ function MouseOverPopover({
   tooltip,
   children,
   style,
+  anchorStyle,
   extraClasses,
   opacity,
   forceOpen,
@@ -105,6 +107,7 @@ function MouseOverPopover({
       <Typography
         // aria-owns={open ? 'mouse-over-popover' : undefined}
         component={"span"}
+        style={anchorStyle}
         aria-haspopup="true"
         onMouseEnter={handlePopoverOpen}
         onMouseLeave={handlePopoverClose}

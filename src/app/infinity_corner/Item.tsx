@@ -12,6 +12,9 @@ import greenWreathIcon from '@images/infinity_corner/QoLSelected.png';
 import greenWreathIconNoHaze from '@images/infinity_corner/QoLSelected_nohaze.png';
 import yellowWreathIconNoHaze from '@images/infinity_corner/Era6Selected.png';
 
+// Positioned box covering the whole item, so `fill` images keep sizing to the item.
+const fillItem = { position: 'absolute', inset: 0 } as const;
+
 /**
  * Item provides the core implementation for the Item routine used in this module.
  *
@@ -107,7 +110,7 @@ export default function Item({
         >
 
             {sweet_locked && (
-                <div>
+                <div style={fillItem}>
                     <Image
                         alt={`${label} upgrade image`}
                         src={ic_mapping['locked'].sweet_lock}
@@ -117,7 +120,7 @@ export default function Item({
                 </div>
             )}
             {skull_locked && (
-                <div>
+                <div style={fillItem}>
                     <Image
                         alt={`${label} upgrade image`}
                         src={ic_mapping['locked'].skull_lock}
@@ -220,7 +223,7 @@ export default function Item({
                     forceYPlacement={'top'}
                     forceClose={!forceShow}
                 >
-                    <div>
+                    <div style={fillItem}>
                         <Image
                             onMouseEnter={() => { setForceShow(true); }}
                             onMouseLeave={() => { setForceShow(false); }}

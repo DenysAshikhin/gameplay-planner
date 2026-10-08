@@ -135,7 +135,7 @@ const getMiningTick = function (data, outpost, miner) {
  * Displays an outpost entry with mining details, mineral rewards, and an input
  * for choosing a target resource.
  */
-export default function OutpostLine({ data, outpost, borderBottom }) {
+export default function OutpostLine({ data, outpost, borderBottom, preload }) {
 
     const [miningTarget, setMiningTarget] = useState(0);
 
@@ -387,6 +387,7 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                         fill
                         sizes="240px"
                         src={hardness_img}
+                        preload={preload}
                     />
                 </div>
                 {/* ores */}

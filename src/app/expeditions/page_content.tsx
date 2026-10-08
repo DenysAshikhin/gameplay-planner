@@ -69,6 +69,11 @@ const defaultPetDamageBD = mathHelper.createDecimal(1);
 
 const isLegacyPlacement = (value) => value.placement === "rel";
 const byLabel = (a, b) => a.label.localeCompare(b.label);
+// Expedition-only bonuses (1000-4999) read "Expedition ..." here; BonusMap is shared, so never mutate it.
+const expeditionLabel = (bonus) =>
+  bonus.id >= 1000 && bonus.id < 5000 && !bonus.label.includes(`Expedition`)
+    ? `Expedition ` + bonus.label
+    : bonus.label;
 
 /**
  * Builds the runtime save (Decimal pet damage, pets sorted by ID) and the initial pet selection.
@@ -561,7 +566,7 @@ export default function Expeditions() {
       showAllBonusTally
     )
       totalMessages.push({
-        text: `${BonusMap[key].label}: ${value}/${bonusPets[key] ? bonusPets[key].total : 0} pets`,
+        text: `${expeditionLabel(BonusMap[key])}: ${value}/${bonusPets[key] ? bonusPets[key].total : 0} pets`,
         bonus: key,
       });
   }
@@ -690,13 +695,10 @@ export default function Expeditions() {
 
   let filterableBonuses = Object.values(BonusMap)
     .filter((e) => !!e && !leftOverIgnore[e.id] && !!bonusesWithPets[e.id])
-    .sort((a, b) => a.label.localeCompare(b.label))
+    .sort((a, b) => expeditionLabel(a).localeCompare(expeditionLabel(b)))
     .map((inner_e) => {
       if (inner_e.id < 5000) {
-        if (inner_e.id >= 1000 && !inner_e.label.includes(`Expedition`)) {
-          inner_e.label = `Expedition ` + inner_e.label;
-        }
-        return inner_e;
+        return { ...inner_e, label: expeditionLabel(inner_e) };
       }
     });
 
@@ -3450,7 +3452,7 @@ export default function Expeditions() {
                         borderRight: "1px solid rgba(255,255,255,0.8)",
                       }}
                     >
-                      {`${BonusMap[leftOverBonus1].label} Pets`}
+                      {`${expeditionLabel(BonusMap[leftOverBonus1])} Pets`}
                     </div>
 
                     {/* placement */}

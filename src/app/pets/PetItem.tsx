@@ -608,6 +608,8 @@ export function StaticPetItem({
           tooltip={<span className="toltip-custom">{warning}</span>}
           forceYPlacement={"top"}
           forceXPlacement={"left"}
+          // The anchor span is the `fill` image's parent, so it must be the positioned 32px box.
+          anchorStyle={{ position: "absolute", inset: 0 }}
         >
           <Image
             alt='Letter "I" inside a circle, shows more information on hover'

@@ -105,7 +105,9 @@ const PageCard = ({ page, highlightClass }: { page: string, highlightClass?: str
       className={['card', disabled && 'disabled', highlightClass].filter(Boolean).join(' ')}
       >
       <div className="card__icon">
+          {/* Every card fits above the fold and the equally sized icons compete for LCP. */}
           <Image
+            preload
             className={`${page === 'residue' ? ' inverseX' : ''}`}
             alt={`navigation item, picture of ${imgString}`}
             src={imgSrc ? imgSrc : `/images/icons/${imgString}.svg`}

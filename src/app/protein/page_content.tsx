@@ -325,6 +325,13 @@ export default function Protein() {
 
         futureAssemblies = bestAssemblies.filter((e) => e.purchaseTime > 0);
     }
+
+    // The top purchase's first bonus image is the LCP; Next tracks images by URL, so every copy of it is preloaded.
+    const topLine = cumulativePurchasableAssemblies.length > 0
+        ? { data: cumulativePurchasableAssemblies[0].data, id: cumulativePurchasableAssemblies[0].id }
+        : futureAssemblies.length > 0 ? { data: futureAssemblies[0].data, id: futureAssemblies[0].assembly.ID } : null;
+    const lcpBonusID = topLine?.data.AssemblerCollection[topLine.id]?.BonusList[0]?.ID;
+
     return (
         <div
             style={{
@@ -546,6 +553,7 @@ export default function Protein() {
                                                 futureLevel={e.currentLevel + e.count}
                                                 data={e.data}
                                                 simplifiedView={simplifiedView}
+                                                lcpBonusID={lcpBonusID}
                                             />
                                         })}
                                     </>
@@ -564,6 +572,7 @@ export default function Protein() {
                                                 futureLevel={e.desiredLevel ? e.desiredLevel : e.assembly.Level + 1}
                                                 simplifiedView={simplifiedView}
                                                 bigTopMargin={cumulativePurchasableAssemblies.length > 0}
+                                                lcpBonusID={lcpBonusID}
                                             />
                                         })}
                                     </>

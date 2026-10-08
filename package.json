@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test:e2e": "playwright test",
+    "test:e2e:dev": "playwright test -c playwright.dev.config.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
