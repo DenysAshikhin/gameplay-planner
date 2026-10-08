@@ -259,7 +259,7 @@ body
                     div
                       div
                         div "Straw Barrus"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div
@@ -312,7 +312,7 @@ body
                     div
                       div
                         div "Weapon Angelus"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div

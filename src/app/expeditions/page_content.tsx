@@ -2349,7 +2349,8 @@ export default function Expeditions() {
 
                     let petLabel = pet.label;
                     let petGroup = ``;
-                    if (pet.id in relWhiteListMap) {
+                    // Auto pets that no group took (unavailable or over capacity) have no finalGroup
+                    if (relWhiteListMap[pet.id]?.finalGroup !== undefined) {
                       // petLabel += ` (Group: ${relWhiteListMap[pet.id].finalGroup + 1})`
                       petGroup += `(Group: ${relWhiteListMap[pet.id].finalGroup + 1})`;
                     }
@@ -2906,7 +2907,8 @@ export default function Expeditions() {
 
                     let petLabel = pet.label;
                     let petGroup = ``;
-                    if (pet.id in relWhiteListMap) {
+                    // Auto pets that no group took (unavailable or over capacity) have no finalGroup
+                    if (relWhiteListMap[pet.id]?.finalGroup !== undefined) {
                       // petLabel += ` (Group: ${relWhiteListMap[pet.id].finalGroup + 1})`
                       petGroup += `(Group: ${relWhiteListMap[pet.id].finalGroup + 1})`;
                     }

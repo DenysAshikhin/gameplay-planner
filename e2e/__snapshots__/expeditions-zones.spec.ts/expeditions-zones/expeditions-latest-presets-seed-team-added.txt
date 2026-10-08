@@ -259,7 +259,7 @@ body
                     div
                       div
                         div "Nuts"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div
@@ -274,7 +274,7 @@ body
                     div
                       div
                         div "Primfeet"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div
@@ -289,7 +289,7 @@ body
                     div
                       div
                         div "Rasperus"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div
@@ -304,7 +304,7 @@ body
                     div
                       div
                         div "Water Worm"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div
@@ -357,7 +357,7 @@ body
                     div
                       div
                         div "Nidhogg"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div
@@ -372,7 +372,7 @@ body
                     div
                       div
                         div "Niord"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div
@@ -387,7 +387,7 @@ body
                     div
                       div
                         div "Suijin"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div
@@ -402,7 +402,7 @@ body
                     div
                       div
                         div "Touchy Cloud"
-                        div "(Group: NaN)"
+                        div
                       div
                         img [alt="X (cross to remove)" file=x_icon.svg]
                     div

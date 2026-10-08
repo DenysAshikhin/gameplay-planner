@@ -23,6 +23,11 @@ async function reload(page: Page, name: string): Promise<void> {
   await snap(page, name);
 }
 
+/** Whitelisted pets that no group could take must not render "(Group: NaN)". */
+async function expectNoNaN(page: Page): Promise<void> {
+  await expect(page.locator("body")).not.toContainText("NaN");
+}
+
 /** Seeds localStorage once per test session (before the first page load), like support.ts seeds the save. */
 async function seedStorage(page: Page, entries: Record<string, string>): Promise<void> {
   await page.addInitScript((items) => {
@@ -364,6 +369,7 @@ test.describe("/expeditions (latest save)", () => {
     await open(page, "/expeditions", "expeditions-latest-flags-initial");
     await page.getByLabel("Select a default team preset").selectOption("Gear Team");
     await snap(page, "expeditions-latest-flags-gear-team");
+    await expectNoNaN(page);
   });
 
   // expeditions/page_content.tsx:L209 (ignorePetRanksPets), L218 (clientEqualisePets) feed findBestGroups; set via /pets storage
@@ -448,17 +454,24 @@ test.describe("/expeditions (latest save)", () => {
     await open(page, "/expeditions", "expeditions-latest-presets-initial");
     await page.getByLabel("Select your in game teams to quickly add those pets to whitelist").selectOption({ index: 1 });
     await snap(page, "expeditions-latest-presets-ingame-team");
+    await expectNoNaN(page);
     await page.getByRole("button", { name: "Clear Whitelist" }).click();
     await snap(page, "expeditions-latest-presets-cleared");
 
     const recommended = page.getByLabel("Select a default team preset");
     await recommended.selectOption("Gear Team");
     await snap(page, "expeditions-latest-presets-gear-team");
+    // Placed pets keep their group label; overflow pets (1 team, 3 per type) show none.
+    await expect(page.getByText("(Group: 1)", { exact: true })).toHaveCount(4);
+    await expectNoNaN(page);
     await recommended.selectOption("Seed Team");
     await snap(page, "expeditions-latest-presets-seed-team-added");
+    await expectNoNaN(page);
     await recommended.selectOption("None");
     await snap(page, "expeditions-latest-presets-blank");
+    await expectNoNaN(page);
     await reload(page, "expeditions-latest-presets-reloaded");
+    await expectNoNaN(page);
   });
 
   // expeditions/page_content.tsx:L161-L174 (legacy "rel" whitelist entries dropped and written back on load)
