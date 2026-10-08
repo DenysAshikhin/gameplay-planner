@@ -14,7 +14,7 @@ import {
   DefaultWeightMap,
 } from "../util/itemMapping";
 import PetItemCoin from "./PetItemCoin";
-import ItemSelection from "../util/ItemSelection copy";
+import ItemSelection from "../util/ItemSelection";
 import MouseOverPopover from "../util/Tooltip";
 
 import helper from "../util/helper";

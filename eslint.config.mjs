@@ -8,5 +8,5 @@ export default defineConfig([
       "@next/next/no-img-element": "off",
     },
   },
-  globalIgnores(["new_build/**", "dependency_backup/**", "next-env.d.ts"]),
+  globalIgnores(["new_build/**", "next-env.d.ts"]),
 ]);
