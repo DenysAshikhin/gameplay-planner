@@ -1,0 +1,2037 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div
+                div "Best Teams"
+                div
+                  div "Total Damage: 8.890e+2968"
+                  div "Total tokens/hr: 2.966e+5"
+                    div
+                      span
+                        span
+                          img [alt="letter \"I\" in a circle, shows more information on hover" file=info.svg]
+              div
+                div
+                  div
+                    div
+                      span
+                        div
+                          div "1"
+                          div
+                            img [alt="letter \"I\" in a circle, shows more information on hover" file=info.svg]
+                  div
+                    div
+                      div
+                        div "Rank Dmg: 9.35e+2963"
+                        div
+                          div "Game Dmg: 8.89e+2968"
+                        div
+                          div "Token/hr: 2.966e+5"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                div
+                                  img [alt="in game image of Juba" file=Juba.png]
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                        div
+                          div
+                            img [alt="trash can" file=trash-can-icon.svg]
+                      div
+                        div
+                          span
+                            div
+                              div
+                                div
+                                  img [alt="in game image of Decoy Billy" file=Decoy Billy.png]
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                        div
+                          div
+                            img [alt="trash can" file=trash-can-icon.svg]
+                      div
+                        div
+                          span
+                            div
+                              div
+                                div
+                                  img [alt="in game image of Hiko" file=Hiko.png]
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                        div
+                          div
+                            img [alt="trash can" file=trash-can-icon.svg]
+                      div
+                        div
+                          span
+                            div
+                              div
+                                div
+                                  img [alt="in game image of Air Angelus" file=Air Angelus.png]
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                        div
+                          div
+                            img [alt="trash can" file=trash-can-icon.svg]
+          div
+            div
+              div "Configuration"
+              div
+                div
+                  span
+                    div
+                      img [alt="Letter \"I\" inside a circle, shows more information on hover" file=info_amber.svg]
+            div
+              div
+                div
+                  div
+                    div "Ignore Pets Rank"
+                    input [aria-label="Force pets to rank 1" type="checkbox" checked=true]
+                  div
+                    div "Token Bonuses: 1.977e+5"
+                  div
+                    div
+                      span
+                        div "Exp. Reward Combo"
+                    select [aria-label="Specify desired combo bonus" value="1"]
+                  div
+                    div "Number of teams:"
+                    input [aria-label="Number of teams to calculate" placeholder="1" type="number" value="1"]
+                  div
+                    div "Show all bonus totals"
+                    input [aria-label="Displays bonuses whose backgrounds can be coloured in" type="checkbox" checked=false]
+              div
+                div
+                  div
+                    div
+                      div
+                        button "Clear Whitelist"
+                      h4 "Pet Whitelist"
+                      div
+                        button "Clear Blacklist"
+                    h4 "There are too many air pets!"
+                  div
+                    div
+                      div
+                        div
+                          div
+                            input [placeholder="Enter a pet" type="text" value=""]
+                            div
+                              button [aria-label="Open" title="Open" type="button"]
+                            fieldset
+                              legend
+                                span "​"
+                    div
+                      div
+                        div "Team Presets"
+                        select [aria-label="Select your in game teams to quickly add those pets to whitelist" value=""]
+                      div
+                        div "Recommended Teams"
+                        select [aria-label="Select a default team preset" value="None"]
+                div "Ground Pets (9/2)"
+                div
+                  div "Pet"
+                  div
+                    div
+                      span
+                        div
+                          div "Placement"
+                          div
+                            img [alt="on hover I in a cirlce icon, shows more information on hover" file=info.svg]
+                  div
+                    div
+                      span
+                        div
+                          div "Parameters"
+                          div
+                            img [alt="on hover I in a cirlce icon, shows more information on hover" file=info.svg]
+                div
+                  div
+                    div
+                      div
+                        div "Decoy Billy"
+                        div "(Group: 1)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                  div
+                    div
+                      div
+                        div "Juba"
+                        div "(Group: 1)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                  div
+                    div
+                      div
+                        div "Murphy"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Neptune"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Nuts"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Primfeet"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Rasperus"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Straw Barrus"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Water Worm"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                div "Air Pets (9/2)"
+                div
+                  div "Pet"
+                  div
+                    div
+                      span
+                        div
+                          div "Placement"
+                          div
+                            img [alt="on hover I in a cirlce icon, shows more information on hover" file=info.svg]
+                  div
+                    div
+                      span
+                        div
+                          div "Parameters"
+                          div
+                            img [alt="on hover I in a cirlce icon, shows more information on hover" file=info.svg]
+                div
+                  div
+                    div
+                      div
+                        div "Air Angelus"
+                        div "(Group: 1)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                  div
+                    div
+                      div
+                        div "Hiko"
+                        div "(Group: 1)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                  div
+                    div
+                      div
+                        div "Hyperion"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Nidhogg"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Niord"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Professor Inderwind"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Suijin"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Super Leek"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+                  div
+                    div
+                      div
+                        div "Touchy Cloud"
+                        div "(Group: NaN)"
+                      div
+                        img [alt="X (cross to remove)" file=x_icon.svg]
+                    div
+                      select [aria-label="Select what kind of placement the pet will have" value="auto"]
+                    div "Unavailable"
+                      div
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_green_thick.svg]
+              div
+                div
+                  div
+                    h4
+                      div "Pet Bonus Finder"
+                      div "(9 / 2 Ground)"
+                      div "&"
+                      div "(9 / 2 Air)"
+                  div
+                    div
+                      div
+                        div
+                          div
+                            div
+                              input [placeholder="Enter a bonus" type="text" value=""]
+                              div
+                                button [aria-label="Open" title="Open" type="button"]
+                              fieldset
+                                legend
+                                  span "​"
+                  div
+                    div "Expedition Token Gain Pets"
+                    div
+                      div
+                        span
+                          div
+                            div "Damage"
+                  div
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Ground) Star Flower"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "42"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Pandora Box"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "37.8"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Ground) Brain Bot"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "35.7"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Runic Air"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "34.65"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Ground) Neptune"
+                      div "31.5"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Ground) Australian Emu"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "31.5"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Niord"
+                      div "29.4"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Than"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "29.4"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Drone Mk1"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "29.4"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Cherry"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "25.2"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Ground) Apollo"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "25.2"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Ground) Dangun"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "21"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Ground) Julian"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "16.8"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Odile"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "16.8"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Ground) Olaf"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "16.8"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Professor Inderwind"
+                      div "16.8"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Papyru"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "16.8"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Ground) Nanbozo"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "14.7"
+                    div
+                      div
+                        div
+                          div
+                            div
+                              span
+                                div "(Air) Seth"
+                        div
+                          div
+                            img [alt="push pin" file=pin-line-icon.svg]
+                      div "12.6"
+          div
+            div
+              div
+                div
+                  div "Available Pets"
+                  div "(click to enable/disable)"
+                div
+                  div
+                    div "Enable All"
+                    div "Disable All"
+                    div "Reset"
+                    div "Hide Locked"
+              div
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Strawberry" file=Strawberry.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Blue Cherry" file=Blueberry.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Blue Bloon" file=BlueBloon.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Cocorico" file=Cocorico.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Rico" file=Rico.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Trevor" file=Trevor.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Bingo" file=Bingo.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Vidar" file=Vidar.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Primfeet" file=Primfeet.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Hiko" file=Hiko.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Murphy" file=Murphy.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Aphrodite" file=Aphrodite.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Nidhogg" file=Nidhogg.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Nuts" file=Nuts.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Cid" file=Cid.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Flash" file=Flash.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Tango" file=Tango.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Darti" file=Darti.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Alvin" file=Alvin.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Johny Be Good" file=Johny Be Good.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Arizona" file=Arizona.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Suijin" file=Suijin.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Nucifera" file=Nucifera.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Barney" file=Barney.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Seth" file=Seth.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Plyne" file=Plyne.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Zac" file=Zac.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Tock" file=Tock.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of The Governess" file=The Governess.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Swamp King" file=Swamp King.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Itzamna" file=Itzamna.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Julian" file=Julian.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Yuhuang" file=Yuhuang.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Wako" file=Wako.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Papyru" file=Papyru.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Sigma" file=Sigma.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Louna" file=Louna.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Babou" file=Babou.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Niord" file=Niord.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Mous" file=Mous.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Flafy" file=Flafy.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Nick" file=Nick.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Cherry" file=Cherry.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Leon" file=Leon.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Puff" file=Puff.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Apollo" file=Apollo.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of BigMouth" file=BigMouth.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Neptune" file=Neptune.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Drone Mk1" file=Drone Mk1.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Worm Scout" file=Worm Scout.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Thor" file=Thor.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Australian Emu" file=Australian Emu.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Disco Ball" file=Disco Ball.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Cyber Dog" file=Cyber Dog.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Marty" file=Marty.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Brain Bot" file=Brain Bot.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Hyperion" file=Hyperion.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Drone Scout" file=Drone Scout.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Scan Probe" file=Scan Probe.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Land Mine" file=Land Mine.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Bombing Probe" file=Bombing Probe.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Ground Terraformer" file=Ground Terraformer.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Air Terraformer" file=Air Terraformer.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Walking Artillery" file=Walking Artillery.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Cruiser" file=Crusier.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Breach Opener" file=Breach Opener.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Cornicus" file=Cornicus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Runic Water" file=Runic Water.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Runic Air" file=Runic Air.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Straw Barrus" file=Straw Barrus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Stone Worm" file=Stone Worm.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Weapon Angelus" file=Weapon Angelus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Runic Fire" file=Runic Fire.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Rasperus" file=Rasperus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Pearus" file=Pearus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Air Angelus" file=Air Angelus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Runic Bramble" file=Runic Bramble.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Water Worm" file=Water Worm.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Radus" file=Radus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Runic Weapon" file=Runic Weapon.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Bramble Angelus" file=Bramble Angelus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Lemonous" file=Lemonous.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Fire Worm" file=Fire Worm.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Serket" file=Serket.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Fujin" file=Fujin.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Ulrich" file=Ulrich.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Huginn" file=Huginn.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Esus" file=Esus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Hera" file=Hera.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Asterios" file=Asterios.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Odile" file=Odile.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Froz" file=Froz.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Beelzebub" file=Beelzebub.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Anubis" file=Anubis.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Garuda" file=Garuda.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Tsukuyomi" file=Tsukuyomi.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Nanbozo" file=Nanbozo.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Ra" file=Ra.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Vishnou" file=Vishnou.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Icare" file=Icare.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Olaf" file=Olaf.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Fafnir" file=Fafnir.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Quetzalcoalt" file=Quetzalcoalt.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Nasr" file=Nasr.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Bump" file=Bump.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Professor Inderwind" file=Professor Inderwind.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Dangun" file=Dangun.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Abby" file=Abby.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Noop" file=Noop.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Juba" file=Juba.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of David" file=David.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Viktor" file=Viktor.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Darko" file=Darko.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Ubel" file=Ubel.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Than" file=Than.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Nyx" file=Nyx.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Neith" file=Neith.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Hirma" file=Hirma.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Boletus" file=Boletus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Jack Ballon" file=Jack Ballon.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Zack Canon" file=Zack Canon.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Miss Spook" file=Miss Spook.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Mister Spook" file=Mister Spook.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Touchy Cloud" file=Touchy Cloud.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Clover Worm" file=Clover Worm.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Decoy Billy" file=Decoy Billy.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Pandora Box" file=Pandora Box.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Super Leek" file=Super Leek.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Mister Radish" file=Mister Radish.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Super Star" file=Super Star.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Star Flower" file=Star Flower.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Dionysus" file=Dinoysus.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Persephone" file=Persephone.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Palana" file=Palana.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Exocet" file=Exocet.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Licker" file=Licker.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Khamul" file=Knamul.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Grognak" file=Grognak.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Bargnak" file=Bargnak.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Samovar" file=Samovar.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Chip" file=Chip.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Baba" file=Baba.png]
+                div
+                  div
+                    div
+                      span
+                        div
+                          div
+                            div
+                              div
+                                img [alt="in game image of Bobo" file=Bobo.png]
+          div
+            div
+              div
+  next-route-announcer

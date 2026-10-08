@@ -1,0 +1,716 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            h1 "Cards Guide"
+          div
+            div
+              div
+                div
+                  div
+                    div "Hide unfound cards"
+                    input [aria-label="Hide cards that were never found" type="checkbox" checked=true]
+                h3 "Current Cards"
+                div
+                  button "Reset Weights"
+                div
+                  select [aria-label="Select a default team preset" value="xgain"]
+              div
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Att. + Hp. card" file=card17.png]
+                          img [alt="picture of the in game Att. + Hp. card" file=CardSelectedGreen.png]
+                          div "1.75e+498X"
+                          div "4.19e+1483"
+                          div "Att. + Hp."
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="19"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Sweet Pot. card" file=Card38.png]
+                          img [alt="picture of the in game Sweet Pot. card" file=CardSelectedGreen.png]
+                          div "1.87X"
+                          div "2.64e+1483"
+                          div "Sweet Pot."
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1000"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Class Exp card" file=card2.png]
+                          img [alt="picture of the in game Class Exp card" file=CardSelectedGreen.png]
+                          div "9.41e+727X"
+                          div "2.69e+1483"
+                          div "Class Exp"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="31"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Skull Powder card" file=Card39.png]
+                          img [alt="picture of the in game Skull Powder card" file=CardSelectedGreen.png]
+                          div "1.68X"
+                          div "1.32e+1483"
+                          div "Skull Powder"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1000"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Whack card" file=card9.png]
+                          img [alt="picture of the in game Whack card" file=CardSelectedGreen.png]
+                          div "4.50e+97X"
+                          div "1.46e+285"
+                          div "Whack"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Poop Qty card" file=card7.png]
+                          img [alt="picture of the in game Poop Qty card" file=CardSelectedGreen.png]
+                          div "1.62e+776X"
+                          div "1.76e+1483"
+                          div "Poop Qty"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Confection card" file=card4.png]
+                          img [alt="picture of the in game Confection card" file=CardSelectedGreen.png]
+                          div "1.62e+1011X"
+                          div "2.88e+1483"
+                          div "Confection"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Worm Qty card" file=card14.png]
+                          img [alt="picture of the in game Worm Qty card" file=CardSelectedGreen.png]
+                          div "3.54e+787X"
+                          div "2.28e+1483"
+                          div "Worm Qty"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Larva Qty card" file=card15.png]
+                          img [alt="picture of the in game Larva Qty card" file=CardSelectedGreen.png]
+                          div "2.77e+830X"
+                          div "3.82e+1483"
+                          div "Larva Qty"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Larva Eff. card" file=card16.png]
+                          img [alt="picture of the in game Larva Eff. card" file=CardSelectedGreen.png]
+                          div "6.93e+849X"
+                          div "2.67e+1483"
+                          div "Larva Eff."
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Milk card" file=card8.png]
+                          img [alt="picture of the in game Milk card" file=CardSelectedGreen.png]
+                          div "8.66e+745X"
+                          div "1.91e+1483"
+                          div "Milk"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="135"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Fries card" file=Card27.png]
+                          img [alt="picture of the in game Fries card" file=CardSelectedGreen.png]
+                          div "4.49e+34X"
+                          div "4.69e+917"
+                          div "Fries"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Protein card" file=Card28.png]
+                          img [alt="picture of the in game Protein card" file=CardSelectedGreen.png]
+                          div "4.72e+61X"
+                          div "2.14e+1483"
+                          div "Protein"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="2"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game GH Dmg card" file=Card29.png]
+                          img [alt="picture of the in game GH Dmg card" file=CardSelectedGreen.png]
+                          div "4.09e+32X"
+                          div "4.81e+917"
+                          div "GH Dmg"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="3"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Heal. Pot. card" file=Card23.png]
+                          img [alt="picture of the in game Heal. Pot. card" file=CardSelectedGreen.png]
+                          div "4.78e+43X"
+                          div "6.39e+917"
+                          div "Heal. Pot."
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Brewing card" file=card10.png]
+                          img [alt="picture of the in game Brewing card" file=CardSelectedGreen.png]
+                          div "7.96e+936X"
+                          div "1.59e+1483"
+                          div "Brewing"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="2"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Calcium card" file=card11.png]
+                          img [alt="picture of the in game Calcium card" file=CardSelectedGreen.png]
+                          div "1.80e+774X"
+                          div "4.16e+1483"
+                          div "Calcium"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Ferment. card" file=card12.png]
+                          img [alt="picture of the in game Ferment. card" file=CardSelectedGreen.png]
+                          div "9.50e+623X"
+                          div "3.00e+1483"
+                          div "Ferment."
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Residue card" file=card13.png]
+                          img [alt="picture of the in game Residue card" file=CardSelectedGreen.png]
+                          div "2.33e+310X"
+                          div "2.45e+1483"
+                          div "Residue"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="491"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Item R. card" file=card6.png]
+                          img [alt="picture of the in game Item R. card" file=CardSelectedGreen.png]
+                          div "4.27e+58X"
+                          div "2.41e+1483"
+                          div "Item R."
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="2455"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Reinc. card" file=card5.png]
+                          img [alt="picture of the in game Reinc. card" file=CardSelectedGreen.png]
+                          div "2.19e+56X"
+                          div "1.16e+1483"
+                          div "Reinc."
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="2455"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Pet Level card" file=card19.png]
+                          img [alt="picture of the in game Pet Level card" file=CardSelectedGreen.png]
+                          div "1.75e+78X"
+                          div "4.70e+1483"
+                          div "Pet Level"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="491"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Pet Dmg card" file=card18.png]
+                          img [alt="picture of the in game Pet Dmg card" file=CardSelectedGreen.png]
+                          div "4.36e+58X"
+                          div "2.42e+1483"
+                          div "Pet Dmg"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="2455"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Pet Rank card" file=card20.png]
+                          img [alt="picture of the in game Pet Rank card" file=CardSelectedGreen.png]
+                          div "2.75e+56X"
+                          div "2.07e+1483"
+                          div "Pet Rank"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="491"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Mining Exp card" file=Card34.png]
+                          img [alt="picture of the in game Mining Exp card" file=CardSelectedGreen.png]
+                          div "548.44X"
+                          div "5.81e+279"
+                          div "Mining Exp"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="1"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Mining Pwr card" file=Card35.png]
+                          img [alt="picture of the in game Mining Pwr card" file=CardSelectedGreen.png]
+                          div "1.03X"
+                          div "4.73e+917"
+                          div "Mining Pwr"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="4"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Subclass EXP card" file=Card40.png]
+                          img [alt="picture of the in game Subclass EXP card" file=CardSelectedGreen.png]
+                          div "1.14X"
+                          div "6.39e+917"
+                          div "Subclass EXP"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="800"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    span
+                      div
+                        div
+                          img [alt="picture of the in game Seed Chunk card" file=Card41.png]
+                          img [alt="picture of the in game Seed Chunk card" file=CardSelectedGreen.png]
+                          div "1.00X"
+                          div "4.60e+917"
+                          div "Seed Chunk"
+                  div
+                    input [aria-label="Specify the weight/importance for this card" type="number" value="800"]
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+            div
+              div
+                div
+                  h3
+                    div "Current Charges: 4"
+                div
+                div
+                  h3
+                    div "Remaining Charges: -33"
+              div
+                div
+                  h3
+                    div "Reinc levels required for ascending:"
+                    div "9,890,828"
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                    div
+                      label "Skip"
+                      input [type="number" value="0"]
+                      label "ascension s"
+                div
+                  div
+                    h3
+                      div
+                        div "Reinc levels without charge:"
+                        div "10,080,753 (+273,497, 857.83/hr)"
+                  div
+                    div
+                      div
+                        input [aria-label="How many reinc card charges to simulate being charged" type="number" value="1"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                    div
+                      img [alt="arrow point to the left" file=right_arrow_white.svg]
+                    div "+129,878, 407.37/hr"
+                  div
+                    h3
+                      div
+                        div "Reinc levels after charge:"
+                        div "10,210,631 (+403,375, 1,265.2/hr)"
+              div
+                div
+                  div
+                    div
+                      h3 "Suggested"
+                    div
+                      div "Card"
+                      div "Score"
+                    div
+                      div
+                        div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Residue card" file=card13.png]
+                                div "Residue"
+                                div "1195.12"
+                      div
+                        div "2"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Pet Dmg card" file=card18.png]
+                                div "Pet Dmg"
+                                div "1129.01"
+                      div
+                        div "3"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Item R. card" file=card6.png]
+                                div "Item R."
+                                div "1128.84"
+                      div
+                        div "4"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Milk card" file=card8.png]
+                                div "Milk"
+                                div "789.75"
+                      div
+                        div "5"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Pet Level card" file=card19.png]
+                                div "Pet Level"
+                                div "301.29"
+                  div
+                    div
+                      h3 "Best Gain"
+                    div
+                      div "Card"
+                      div "X Gain"
+                    div
+                      div
+                        div
+                          div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Confection card" file=card4.png]
+                                div "Confection"
+                                div "1.62e+1011X"
+                      div
+                        div
+                          div "2"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Brewing card" file=card10.png]
+                                div "Brewing"
+                                div "7.96e+936X"
+                      div
+                        div
+                          div "3"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Larva Eff. card" file=card16.png]
+                                div "Larva Eff."
+                                div "6.93e+849X"
+                      div
+                        div
+                          div "4"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Larva Qty card" file=card15.png]
+                                div "Larva Qty"
+                                div "2.77e+830X"
+                      div
+                        div
+                          div "5"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Worm Qty card" file=card14.png]
+                                div "Worm Qty"
+                                div "3.54e+787X"
+                div
+                  div
+                    div
+                      div
+  next-route-announcer

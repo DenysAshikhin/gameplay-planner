@@ -43,3 +43,7 @@ next-env.d.ts
 
 .idea
 /backup_node_modules
+
+# playwright
+/test-results/
+/playwright-report/

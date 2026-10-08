@@ -1,0 +1,120 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div "Expedition Pets Guide"
+              div
+                div
+                  img [alt="farming production tab" file=exp_team_loadout.png]
+                div
+                  div
+                    div "General Guide + Tips"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "1) Always try to have a 1.50x Synery Bonus. This is achieved by having 2 Ground and 2 Air pets. This ensure maximum token gain."
+                    div "2) Each rank level increases the bonuses and exp earned (towards pet levels, not ranks) by 2%. This adds up fast! So you should have any core pets in your active teams inside your expeditions as well!"
+                    div "3) Try to utilise every single Token Gain pet."
+              div
+                div
+                  img [alt="farming production tab" file=expeditions_overview.png]
+                div
+                  div
+                    div "Expeditions Guide + Tips"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "1) Always try to be running the expeditions based on the cards they drop. Priority are Pet Damage, Item Rating, Reincarnation, Pet Level, Pet Rank, Milk, Residue."
+                    div "2) Any expedition that has Pet Damage card should be run 24/7."
+                    div "3) If you can't run all Item Rating card expeditions and 1 reincarnation reinc card, rotate 1 team between the two."
+                    div "4) The amount of card power gained is determined at every second by your Card Power bonus, so make sure to have Card Power pets equipped as much as possible."
+                    div "5) You can almost fully ignore all other cards not listed in 1) except for an hour here and there once per Ascencion."
+                    div "6) Pet Rank card expedition can be run towards the end of an Ascencion."
+                    div "7) Until you get splash damage and are above A12, it is recommended to constantly run Butternut Forest, it will be a major driver of progress."
+                    div "8) Zucchini Field expedition should be run almost all the time, or as frequently as possible despite not having Pet Damage or Item Rating cards solely due to it directly boosting Item Rating itself."
+              div
+          div
+            div
+              div
+  next-route-announcer

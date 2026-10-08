@@ -1,0 +1,118 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div "Active Pets Guide"
+              div
+                div
+                  img [alt="farming production tab" file=pets_general.png]
+                div
+                  div
+                    div "General Pets Guide + Tips"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "1) Pet levels reset on each Ascension but pet ranks (from expeditions) are preserved."
+                    div "2) Each rank level increases the bonuses and exp earned (towards pet levels, not ranks) by 2%. This adds up fast! So you should have any core pets in your active teams inside your expeditions as well!"
+                    div "3) When creating pet teams you want to re-use the same pets as much as possible. This lets you avoid wasting time re-leveling pets if not absolutely necessary."
+              div
+                div
+                  img [alt="farming production tab" file=pet_team_list.png]
+                div
+                  div
+                    div "Recommended Teams and When/How To Run Them"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "It is recommended to split your pets into 4 core teams, make sure the pets in these teams are IN YOUR EXPEDITIONS! Create them in the following order as you unlock preset slots (Before A5 you only need the first three):"
+                    div
+                      div "1) Main Team: This is the team you will be running 24/7. It will prioritise Reincarnation, Item Rating, Residue, Milk. As you ascend, the relative priority of each stat will shift and other will be added (like Card Power after A13). Recommend to check the related page for suggestions."
+                      div "2) Gear Team: Any time you want to acquire/upgrade gear make sure to have this team on. Boosting item rating is more powerful than it might seem early on."
+                      div "3) Reinc Team: It is important to run this 5-15 minutes before reincarnating to squeeze out as many Reincarnation levels as possible. This is the main metric by which progress is measured."
+                      div "4) Stat Team: This team is run to capture any stats your other 3 teams might be missing, recommended to run to 5-15 minutes at the start and end of each reincarnation."
+              div
+          div
+            div
+              div
+  next-route-announcer

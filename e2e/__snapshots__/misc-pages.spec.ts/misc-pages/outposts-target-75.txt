@@ -1,0 +1,803 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div "Potential Trades"
+              div
+                span
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+            div
+              div
+                div
+                  div "Potential Trade Costs"
+                    div
+                      span
+                        div
+                          img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                  div
+                    div
+                      img [alt="in game representation of Stone" file=OutpostR1.png]
+                    div
+                      div "Stone"
+                      div "4.10e+283 - 4.45e+283"
+                  div
+                    div
+                      img [alt="in game representation of Brass" file=OutpostR2.png]
+                    div
+                      div "Brass"
+                      div "7.84e+282"
+                  div
+                    div
+                      img [alt="in game representation of Iron" file=OutpostR3.png]
+                    div
+                      div "Iron"
+                      div "9.83e+281 - 1.09e+282"
+                  div
+                    div
+                      img [alt="in game representation of Platinum" file=OutpostR5.png]
+                    div
+                      div "Platinum"
+                      div "2.47e+280 - 3.05e+280"
+                  div
+                    div
+                      img [alt="in game representation of Protein" file=OutpostR14Protein.png]
+                    div
+                      div "Protein"
+                      div "7.01e+846 - 1.13e+847"
+                  div
+                    div
+                      img [alt="in game representation of Souls" file=OutpostR15Soul.png]
+                    div
+                      div "Souls"
+                      div "750"
+                  div
+                    div
+                      img [alt="in game representation of Tier 26" file=26.png]
+                    div
+                      div "Tier 26"
+                      div "3.17e+4 - 3.94e+4"
+                  div
+                    div
+                      img [alt="in game representation of R.P." file=OutpostR12Réincpont.png]
+                    div
+                      div "R.P."
+                      div "6.85e+368"
+                  div
+                    div
+                      img [alt="in game representation of Tokens" file=OutpostR16ExpéditionToken.png]
+                    div
+                      div "Tokens"
+                      div "3.92e+6 - 5.03e+6"
+                div
+                  div "Average Trade Rewards"
+                  div
+                    div
+                      img [alt="in game representation of Stone" file=OutpostR1.png]
+                    div
+                      div "Stone"
+                      div "1.26e+284"
+                  div
+                    div
+                      img [alt="in game representation of Brass" file=OutpostR2.png]
+                    div
+                      div "Brass"
+                      div "1.96e+283"
+                  div
+                    div
+                      img [alt="in game representation of Iron" file=OutpostR3.png]
+                    div
+                      div "Iron"
+                      div "3.20e+282"
+                  div
+                    div
+                      img [alt="in game representation of Gold" file=OutpostR4.png]
+                    div
+                      div "Gold"
+                      div "5.08e+281"
+                  div
+                    div
+                      img [alt="in game representation of Platinum" file=OutpostR5.png]
+                    div
+                      div "Platinum"
+                      div "8.20e+280"
+                  div
+                    div
+                      img [alt="in game representation of Protein" file=OutpostR14Protein.png]
+                    div
+                      div "Protein"
+                      div "2.67e+847"
+                  div
+                    div
+                      img [alt="in game representation of Souls" file=OutpostR15Soul.png]
+                    div
+                      div "Souls"
+                      div "390"
+                  div
+                    div
+                      img [alt="in game representation of Tier 24" file=24.png]
+                    div
+                      div "Tier 24"
+                      div "1.01e+5"
+                  div
+                    div
+                      img [alt="in game representation of Tier 25" file=25.png]
+                    div
+                      div "Tier 25"
+                      div "1.03e+5"
+                  div
+                    div
+                      img [alt="in game representation of Tier 26" file=26.png]
+                    div
+                      div "Tier 26"
+                      div "1.05e+5"
+                  div
+                    div
+                      img [alt="in game representation of R.P." file=OutpostR12Réincpont.png]
+                    div
+                      div "R.P."
+                      div "1.83e+369"
+                  div
+                    div
+                      img [alt="in game representation of Tokens" file=OutpostR16ExpéditionToken.png]
+                    div
+                      div "Tokens"
+                      div "5.25e+7"
+          div
+            div "Time to mine out"
+              div
+                span
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+            div
+              div
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity4.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness5.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR2.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="75"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "114.3% /h"
+                      div "00h:17m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "84.86% /h"
+                      div "00h:29m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "85.11% /h"
+                      div "00h:29m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "114.43% /h"
+                      div "00h:17m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "116% /h"
+                      div "00h:17m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity7.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR2.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "139.28% /h"
+                      div "01h:09m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "103.41% /h"
+                      div "01h:34m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "103.71% /h"
+                      div "01h:33m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "139.43% /h"
+                      div "01h:09m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "141.35% /h"
+                      div "01h:08m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity7.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness7.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR4.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR5.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR2.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR3.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "49.21% /h"
+                      div "03h:22m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "36.53% /h"
+                      div "04h:33m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "36.64% /h"
+                      div "04h:32m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "49.26% /h"
+                      div "03h:21m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "49.94% /h"
+                      div "03h:19m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity7.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR5.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "137.61% /h"
+                      div "01h:10m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "102.17% /h"
+                      div "01h:35m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "102.47% /h"
+                      div "01h:35m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "137.76% /h"
+                      div "01h:10m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "139.65% /h"
+                      div "01h:09m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity8.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness9.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR5.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR2.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "51.65% /h"
+                      div "03h:12m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "38.34% /h"
+                      div "04h:20m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "38.46% /h"
+                      div "04h:19m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "51.7% /h"
+                      div "03h:12m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "52.41% /h"
+                      div "03h:09m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity5.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness8.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR4.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR5.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "51.44% /h"
+                      div "03h:13m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "38.19% /h"
+                      div "04h:21m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "38.3% /h"
+                      div "04h:20m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "51.49% /h"
+                      div "03h:13m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "52.2% /h"
+                      div "03h:10m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity1.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR2.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "86.9% /h"
+                      div "01h:53m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "64.52% /h"
+                      div "02h:33m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "64.71% /h"
+                      div "02h:33m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "86.99% /h"
+                      div "01h:53m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "88.19% /h"
+                      div "01h:51m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity3.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness7.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR4.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "79.83% /h"
+                      div "02h:03m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "59.27% /h"
+                      div "02h:47m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "59.45% /h"
+                      div "02h:46m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "79.92% /h"
+                      div "02h:03m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "81.02% /h"
+                      div "02h:01m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity2.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness6.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR4.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR5.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR2.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "104.6% /h"
+                      div "01h:32m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "77.66% /h"
+                      div "02h:06m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "77.89% /h"
+                      div "02h:06m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "104.71% /h"
+                      div "01h:32m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "106.15% /h"
+                      div "01h:31m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity7.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR2.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR3.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "94.96% /h"
+                      div "01h:43m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "70.5% /h"
+                      div "02h:20m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "70.71% /h"
+                      div "02h:19m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "95.06% /h"
+                      div "01h:43m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "96.37% /h"
+                      div "01h:41m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity6.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness1.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR2.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR3.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "159.11% /h"
+                      div "00h:59m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "118.13% /h"
+                      div "01h:22m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "118.48% /h"
+                      div "01h:22m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "159.28% /h"
+                      div "00h:59m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "161.47% /h"
+                      div "00h:58m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity4.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR2.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "70.18% /h"
+                      div "02h:20m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "52.1% /h"
+                      div "03h:10m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "52.26% /h"
+                      div "03h:10m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "70.25% /h"
+                      div "02h:20m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "71.22% /h"
+                      div "02h:18m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity8.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness1.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR4.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "119.98% /h"
+                      div "01h:21m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "89.08% /h"
+                      div "01h:50m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "89.34% /h"
+                      div "01h:50m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "120.11% /h"
+                      div "01h:21m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "121.76% /h"
+                      div "01h:20m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity1.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness6.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR5.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR4.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "50.01% /h"
+                      div "03h:18m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "37.13% /h"
+                      div "04h:28m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "37.24% /h"
+                      div "04h:27m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "50.06% /h"
+                      div "03h:18m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "50.75% /h"
+                      div "03h:15m"
+                div
+                  div
+                    div
+                      img [alt="in game representation of an outpost" file=OutpostIcon1.png]
+                      div "100%"
+                    div
+                      img [alt="in game representation of outpost density" file=Outpostdensity1.png]
+                    div
+                      img [alt="in game representation of outpost hardness" file=OutpostHardness3.png]
+                    div
+                      img [alt="in game representation of outpost mineral" file=OutpostR1.png]
+                    div
+                      div "Mining Target"
+                      select [aria-label="Select mining target" value="0"]
+                    div
+                      img [alt="in game representation of outpost a miner# 1" file=MinerPortrait1 - Copy.png]
+                      div "124.91% /h"
+                      div "01h:17m"
+                    div
+                      img [alt="in game representation of outpost a miner# 2" file=MinerPortrait2 - Copy.png]
+                      div "92.74% /h"
+                      div "01h:45m"
+                    div
+                      img [alt="in game representation of outpost a miner# 3" file=MinerPortrait3 - Copy.png]
+                      div "93.01% /h"
+                      div "01h:45m"
+                    div
+                      img [alt="in game representation of outpost a miner# 4" file=MinerPortrait4 - Copy.png]
+                      div "125.05% /h"
+                      div "01h:17m"
+                    div
+                      img [alt="in game representation of outpost a miner# 5" file=MinerPortrait5 - Copy.png]
+                      div "126.76% /h"
+                      div "01h:16m"
+          div
+            div
+              div
+  next-route-announcer

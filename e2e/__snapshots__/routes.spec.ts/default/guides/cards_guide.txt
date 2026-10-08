@@ -1,0 +1,113 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div "Cards Guide"
+              div
+                div
+                  img [alt="farming production tab" file=cards_charge.png]
+                div
+                  div
+                    div "General Guide + Tips"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "In general, the priority for which card to charge is: Pet Damage, Item Rating, Pet Rank, Residue, Milk. The notable exception being Reincarnation which you want to charge once at the end of your ascencion to get over the reincarnation requirements. You can easily tell this by visiting the /cards page."
+                    div
+                      div
+                        div "A"
+                        div "This is the current bonus given by the card. It is calculated based on your card level, the card's temporary power and the card's permanent power."
+                      div
+                        div "B"
+                        div
+                          div "This is the card's temporary power and upon ascending it is reset to 0. It is gained whenever an expedition finishes and this card is selected from the pool of possible 3 for the card reward. This can be increased from 1 to 2 and 2 to 3 with later upgrades. Meaning later on, you can get all 3 cards from an expedition upon completion."
+                      div
+                        div "C"
+                        div
+                          div "This is the card's permanent power and it is kept across ascensions. You gain this by using up a charge to convert some of the card's temporary power into the permanent power. When you have low amount of temporary power this can lead to having a decrease in overall benefit until temporary power recovers from the charge - it is recommended you avoid charging if it is negative."
+              div
+          div
+            div
+              div
+  next-route-announcer

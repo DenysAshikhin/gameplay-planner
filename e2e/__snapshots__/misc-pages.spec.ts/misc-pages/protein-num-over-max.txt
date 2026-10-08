@@ -1,0 +1,659 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+          div
+            div
+              div
+                div "Best Purchase Sequence"
+                div
+                  div
+                    div "Use cumulative purchase time:"
+                      input [aria-label="Specify if the time to purchase should be individual or cumlative in order of suggested purchases" type="checkbox" checked=false]
+                    div "Use minified view:"
+                      input [aria-label="Specify if each assembly line should be collapsed to hide the bonuses and only show costs, levels and times" type="checkbox" checked=false]
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="info icon popup additional information" file=info_white.svg]
+                      div "Num purchases"
+                      input [aria-label="Specify how many average protein trade costs to reserver" type="number" value="10"]
+                    div
+                      div "Reserve Trade Costs"
+                      input [aria-label="Specify how many purchases to calculate into the future" type="number" value="0"]
+                div
+                  div
+                    div
+                      div
+                        div "Purchase Assembly 26"
+                        div
+                          div "Level:"
+                          div "286 -> 288"
+                      div
+                        div
+                          img [alt="in game Reincarnation Exp assembly line image" file=Reincarnation_Exp.png]
+                          div
+                            div "Reincarnation Exp"
+                            div "x293.93"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x305.81"
+                        div
+                          img [alt="in game Pet Dmg assembly line image" file=Pet_Damage.png]
+                          div
+                            div "Pet Dmg"
+                            div "x179.16"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x186.40"
+                        div
+                          img [alt="in game Card Power assembly line image" file=Card_Power.png]
+                          div
+                            div "Card Power"
+                            div "x109.20"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x113.62"
+                        div
+                          img [alt="in game Item Rating assembly line image" file=Item_Rating_Bonus.png]
+                          div
+                            div "Item Rating"
+                            div "x526.61"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x558.68"
+                        div
+                          img [alt="in game Reinc Point Bonus assembly line image" file=Reincarnation_Point.png]
+                          div
+                            div "Reinc Point Bonus"
+                            div "x6.41e+14"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x9.23e+14"
+                        div
+                          img [alt="in game Mining Exp assembly line image" file=Mining_Exp.png]
+                          div
+                            div "Mining Exp"
+                            div "x799.71"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x881.68"
+                        div
+                      div
+                        div "Cost: 2.21e+817"
+                        div "Purchases: 2"
+                    div
+                      div
+                        div "Purchase Assembly 29"
+                        div
+                          div "Level:"
+                          div "165 -> 168"
+                      div
+                        div
+                          img [alt="in game Healthy Potato assembly line image" file=Healthy_Potato.png]
+                          div
+                            div "Healthy Potato"
+                            div "x9.35e+49"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x7.48e+50"
+                        div
+                          img [alt="in game Fries Bonus assembly line image" file=Fries_Bonus.png]
+                          div
+                            div "Fries Bonus"
+                            div "x6.86e+5"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x9.13e+5"
+                        div
+                          img [alt="in game Seed Chunks assembly line image" file=43Seed.png]
+                          div
+                            div "Seed Chunks"
+                            div "x1.26"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x1.27"
+                        div
+                          img [alt="in game Protein Bonus assembly line image" file=Protein_Bonus.png]
+                          div
+                            div "Protein Bonus"
+                            div "x3.34e+5"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x5.08e+5"
+                        div
+                          img [alt="in game Building Speed assembly line image" file=Build_Time_Reduction.png]
+                          div
+                            div "Building Speed"
+                            div "/3.69"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "/3.92"
+                        div
+                      div
+                        div "Cost: 3.82e+818"
+                        div "Purchases: 3"
+                    div
+                      div
+                        div "Purchase Assembly 30"
+                        div
+                          div "Level:"
+                          div "131 -> 134"
+                      div
+                        div
+                          img [alt="in game Skull Powder assembly line image" file=Skull_Powder.png]
+                          div
+                            div "Skull Powder"
+                            div "x1.48"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x1.50"
+                        div
+                          img [alt="in game Reincarnation Exp assembly line image" file=Reincarnation_Exp.png]
+                          div
+                            div "Reincarnation Exp"
+                            div "x185.04"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x214.20"
+                        div
+                          img [alt="in game Item Rating assembly line image" file=Item_Rating_Bonus.png]
+                          div
+                            div "Item Rating"
+                            div "x54.64"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x63.25"
+                        div
+                          img [alt="in game Plant Final Prod assembly line image" file=Plant_Final_Production.png]
+                          div
+                            div "Plant Final Prod"
+                            div "x1.09e+10"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x3.68e+10"
+                        div
+                          img [alt="in game Renown Bonus assembly line image" file=Renown.png]
+                          div
+                            div "Renown Bonus"
+                            div "x1.88"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x2.00"
+                        div
+                          img [alt="in game Exp. Token Bonus assembly line image" file=Not_Unlocked.png]
+                        div
+                      div
+                        div "Cost: 6.69e+819"
+                        div "Purchases: 3"
+                    div
+                      div
+                        div "Purchase Assembly 31"
+                        div
+                          div "Level:"
+                          div "96 -> 98"
+                      div
+                        div
+                          img [alt="in game Item Rating assembly line image" file=Item_Rating_Bonus.png]
+                          div
+                            div "Item Rating"
+                            div "x113.60"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x125.24"
+                        div
+                          img [alt="in game Subclass Exp assembly line image" file=42SubExp.png]
+                          div
+                            div "Subclass Exp"
+                            div "x1.15"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x1.16"
+                        div
+                          img [alt="in game Mining Power assembly line image" file=Mining_Power.png]
+                          div
+                            div "Mining Power"
+                            div "x9.91"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x10.92"
+                        div
+                          img [alt="in game Sweet Potatoe assembly line image" file=41SweetPotato.png]
+                          div
+                            div "Sweet Potatoe"
+                            div "x1.24"
+                            div
+                              img [alt="arrow point to the right" file=right_arrow_white.svg]
+                            div "x1.27"
+                        div
+                          img [alt="in game Seed Chunks assembly line image" file=Not_Unlocked.png]
+                        div
+                          img [alt="in game Card Power assembly line image" file=Not_Unlocked.png]
+                        div
+                      div
+                        div "Cost: 8.95e+816"
+                        div "Purchases: 2"
+            div
+              div
+                div "Bonus Weights"
+              div
+                div
+                  div
+                    div
+                      div "Bonus"
+                    div
+                      div "Default"
+                    div
+                      div "Current"
+                  div
+                    div
+                    div
+                      div
+                        div
+                          img [alt="in game Brewing Exp bonus icon" file=Brewing_Exp.png]
+                        div "Brewing Exp"
+                      div
+                        div "25"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="25"]
+                    div
+                      div
+                        div
+                          img [alt="in game Building Speed bonus icon" file=Build_Time_Reduction.png]
+                        div "Building Speed"
+                      div
+                        div "1500"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1500"]
+                    div
+                      div
+                        div
+                          img [alt="in game Calcium Exp bonus icon" file=Calcium_Exp.png]
+                        div "Calcium Exp"
+                      div
+                        div "25"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="25"]
+                    div
+                      div
+                        div
+                          img [alt="in game Card Exp bonus icon" file=Card_Exp.png]
+                        div "Card Exp"
+                      div
+                        div "250"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="250"]
+                    div
+                      div
+                        div
+                          img [alt="in game Card Power bonus icon" file=Card_Power.png]
+                        div "Card Power"
+                      div
+                        div "1000"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1000"]
+                    div
+                      div
+                        div
+                          img [alt="in game Class Exp bonus icon" file=Class_Exp.png]
+                        div "Class Exp"
+                      div
+                        div "40"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="40"]
+                    div
+                      div
+                        div
+                          img [alt="in game Confection Exp bonus icon" file=Confection_Exp.png]
+                        div "Confection Exp"
+                      div
+                        div "10"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="10"]
+                    div
+                      div
+                        div
+                          img [alt="in game Contagion HP bonus icon" file=Contagion_HP.png]
+                        div "Contagion HP"
+                      div
+                        div "100"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="100"]
+                    div
+                      div
+                        div
+                          img [alt="in game Exp. Token Bonus bonus icon" file=Expedition_Token_Bonus.png]
+                        div "Exp. Token Bonus"
+                      div
+                        div "1000"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1000"]
+                    div
+                      div
+                        div
+                          img [alt="in game Fermenting Exp bonus icon" file=Fermentation_Exp.png]
+                        div "Fermenting Exp"
+                      div
+                        div "25"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="25"]
+                    div
+                      div
+                        div
+                          img [alt="in game Fries Bonus bonus icon" file=Fries_Bonus.png]
+                        div "Fries Bonus"
+                      div
+                        div "910"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="910"]
+                    div
+                      div
+                        div
+                          img [alt="in game Grasshopper Dmg bonus icon" file=Grasshopper_Damage.png]
+                        div "Grasshopper Dmg"
+                      div
+                        div "50"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="50"]
+                    div
+                      div
+                        div
+                          img [alt="in game Healthy Potato bonus icon" file=Healthy_Potato.png]
+                        div "Healthy Potato"
+                      div
+                        div "78"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="78"]
+                    div
+                      div
+                        div
+                          img [alt="in game Item Rating bonus icon" file=Item_Rating_Bonus.png]
+                        div "Item Rating"
+                      div
+                        div "1000"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1000"]
+                    div
+                    div
+                    div
+                      div
+                        div
+                          img [alt="in game Milk Bonus bonus icon" file=Milk_Created.png]
+                        div "Milk Bonus"
+                      div
+                        div "75"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="75"]
+                    div
+                      div
+                        div
+                          img [alt="in game Mining Exp bonus icon" file=Mining_Exp.png]
+                        div "Mining Exp"
+                      div
+                        div "1"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1"]
+                    div
+                      div
+                        div
+                          img [alt="in game Mining Power bonus icon" file=Mining_Power.png]
+                        div "Mining Power"
+                      div
+                        div "1"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1"]
+                    div
+                    div
+                    div
+                      div
+                        div
+                          img [alt="in game Pet Dmg bonus icon" file=Pet_Damage.png]
+                        div "Pet Dmg"
+                      div
+                        div "1000"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1000"]
+                    div
+                      div
+                        div
+                          img [alt="in game Pet Level Exp bonus icon" file=Pet_Level_Exp.png]
+                        div "Pet Level Exp"
+                      div
+                        div "250"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="250"]
+                    div
+                      div
+                        div
+                          img [alt="in game Pet Rank Exp bonus icon" file=Pet_Rank_Exp.png]
+                        div "Pet Rank Exp"
+                      div
+                        div "500"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="500"]
+                    div
+                      div
+                        div
+                          img [alt="in game Plant Final Prod bonus icon" file=Plant_Final_Production.png]
+                        div "Plant Final Prod"
+                      div
+                        div "400"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="400"]
+                    div
+                    div
+                      div
+                        div
+                          img [alt="in game Plant Harvest bonus icon" file=Plant_Manual_Harvest.png]
+                        div "Plant Harvest"
+                      div
+                        div "640"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="640"]
+                    div
+                      div
+                        div
+                          img [alt="in game Plant Rank Exp bonus icon" file=Plant_Rank_Exp.png]
+                        div "Plant Rank Exp"
+                      div
+                        div "300"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="300"]
+                    div
+                      div
+                        div
+                          img [alt="in game Poop Bonus bonus icon" file=Poop_Created.png]
+                        div "Poop Bonus"
+                      div
+                        div "10"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="10"]
+                    div
+                    div
+                      div
+                        div
+                          img [alt="in game Protein Bonus bonus icon" file=Protein_Bonus.png]
+                        div "Protein Bonus"
+                      div
+                        div "1500"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1500"]
+                    div
+                      div
+                        div
+                          img [alt="in game Reinc Point Bonus bonus icon" file=Reincarnation_Point.png]
+                        div "Reinc Point Bonus"
+                      div
+                        div "100"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="100"]
+                    div
+                      div
+                        div
+                          img [alt="in game Reincarnation Exp bonus icon" file=Reincarnation_Exp.png]
+                        div "Reincarnation Exp"
+                      div
+                        div "1000"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1000"]
+                    div
+                      div
+                        div
+                          img [alt="in game Renown Bonus bonus icon" file=Renown.png]
+                        div "Renown Bonus"
+                      div
+                        div "1500"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="1500"]
+                    div
+                      div
+                        div
+                          img [alt="in game Residue Bonus bonus icon" file=Residue_Created.png]
+                        div "Residue Bonus"
+                      div
+                        div "200"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="200"]
+                    div
+                      div
+                        div
+                          img [alt="in game Seed Chunks bonus icon" file=43Seed.png]
+                        div "Seed Chunks"
+                      div
+                        div "800"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="800"]
+                    div
+                    div
+                      div
+                        div
+                          img [alt="in game Skull Powder bonus icon" file=Skull_Powder.png]
+                        div "Skull Powder"
+                      div
+                        div "800"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="800"]
+                    div
+                      div
+                        div
+                          img [alt="in game Subclass Exp bonus icon" file=42SubExp.png]
+                        div "Subclass Exp"
+                      div
+                        div "800"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="800"]
+                    div
+                      div
+                        div
+                          img [alt="in game Sweet Potatoe bonus icon" file=41SweetPotato.png]
+                        div "Sweet Potatoe"
+                      div
+                        div "800"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="800"]
+                    div
+                    div
+                      div
+                        div
+                          img [alt="in game Whack Score bonus icon" file=Whack_Score_Bonus.png]
+                        div "Whack Score"
+                      div
+                        div "10"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="10"]
+                    div
+                      div
+                        div
+                          img [alt="in game Worm Qty bonus icon" file=Worms_Quantity.png]
+                        div "Worm Qty"
+                      div
+                        div "10"
+                      div
+                        input [aria-label="Specify custom weight for this bonus" type="number" value="10"]
+          div
+            div
+              div
+                div
+  next-route-announcer

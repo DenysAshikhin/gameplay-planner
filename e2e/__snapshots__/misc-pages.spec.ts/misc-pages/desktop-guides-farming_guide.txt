@@ -1,0 +1,198 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div "Farming Guide"
+              div
+                div
+                  img [alt="farming production tab" file=production_tab_lettered.png]
+                div
+                  div
+                    div "Production Tab Explanation"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "The production tab consists of the production summary of each plant, this summary is composed of 4 numbers:"
+                    div
+                      div
+                        div "A"
+                        div "The total output per second. The first plant produces Healthy Potatoes (HP), while every other plant produces the plant before it. This means that plant 4 produces plant 3, plant 3 produces plant 2, and so on."
+                      div
+                        div "B"
+                        div
+                          div "The production multipler. This number is included in ("
+                          div "A"
+                          div ") and is calculated by the plant harvest ("
+                          div "D"
+                          div ") and "Improve Harvest Formula" ("
+                          div "referred to as the shovel upgrade)"
+                      div
+                        div "C"
+                        div
+                          div "How much you have of this plant. This is increased by either harvesting the plant (clicking on it when it is ready or an auto harvest)"
+                          div "OR"
+                          div "produced by the plant after it. This number together with ("
+                          div "B"
+                          div ") determines"
+                          div "your total production ("
+                          div "A"
+                          div ")"
+                      div
+                        div "D"
+                        div
+                          div "HARVESTED amount of this plant."
+                          div "This value is used for Permanent Improvement Corner (PIC)."
+                          div "This is increased by either harvesting the plant (clicking on it when it is ready or an auto harvest)."
+              div
+                div
+                  img [alt="farming production tab" file=pic_explanation.png]
+                div
+                  div
+                    div "Permanent Improvement Corner (PIC)"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "The Permanent Improvement Corner (PIC) tab allows you to gain permanent upgrades for your plants. In general, it is best to purchase them right before resetting your farm run, and after the first few harvests of unlocking a new plant for the first time."
+                    div
+                      div
+                        div "A"
+                        div "How much harvest this upgrade costs. Harvests are only acquired when a plant fully grows and collected (manually clicked on or by an auto plot)."
+                      div
+                        div "B"
+                        div
+                          div "How much harvest you have of this plant."
+              div
+                div
+                  img [alt="French Fry Corner Tab Marked Up" file=french_fry_corner.png]
+                div
+                  div
+                    div "French Fry Corner"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div "The French Fry Corner upgrades should be bought in the following order (#1 being the most important and first, #8 being the last). The auto plot takes precedence over all others on this page. The extra starting plot should be bought only when it is less than 10% of the fries earned from resetting."
+              div
+                div
+                  img [alt="Unique French Fry Corner Tab Marked Up" file=unique_french_fries_corner.png]
+                div
+                  div
+                    div "Unique French Fry Corner"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div "The Unique French Fry Corner upgrades should be bought when they cost less than 10% of your fry amount after a reset. This can be ignored for major unlocks (extra Ascension point for example)."
+              div
+                div
+                  img [alt="Contagion Sample Image from in game" file=contagion.png]
+                div
+                  div
+                    div "Contagion"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div "Contagion is a bit of a slow burn early on so don't stress over it too hard. You can either distribute your grasshoppers equally, or pump them all into a relevant bonus as needed. For example, if you are close to resetting, pump more FRY bonus. Not strictly necessary, but if min-maxing can give you a nice boost."
+              div
+                div
+                  img [alt="Contagion Sample Image from in game" file=farm_landing.png]
+                div
+                  div
+                    div "General Guide/Tips"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "There are several guidelines/tips to simplify farming:"
+                    div
+                      div "1)"
+                      div "Farm resets (fryscencions) shouldn't be longer that 5 days until later on. As for how to know when to reset, you if you have 10x fry earned or meaningful page 4 upgrades you can consider resetting. If you are approaching 5 days and don't have one of the previous two points, consider pushing as many PIC levels as possible and then resetting"
+                    div
+                      div "2)"
+                      div "If you want a more AFK approach to farming, planting 1 plant of each is perfectly valid, just make sure to get some PICs before resetting."
+                    div
+                      div "3)"
+                      div "If you want a more optimal (active) approach, consider a step process. Here you will plant your highest plant in every plot. Then later switch to your 2nd highest, 3rd, etc. I recommend using the "calc step" option on the farming page of the planner for this one to get optimal timings."
+                    div
+                      div "4)"
+                      div "Only buy PIC levels right before you reset your farm, unless it's the first couple harvests EVER of a plant (i.e. after you unlocked it for the first time) at the start of a run. If it is brand new, then do it as this will let you squeeze out a few extra PIC levels without hurting your farm run too much."
+              div
+          div
+            div
+              div
+  next-route-announcer

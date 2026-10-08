@@ -1,0 +1,676 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div "Current Residue"
+              div
+                div
+                  div
+                    div "Attack: 11478"
+                    div
+                      div "11487"
+                      div "+9"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="9999"]
+                      div
+                        img [alt="reset, 2 arrows in a circle" file=refresh_lightgray.svg]
+                    img [alt="CowShopAttackBonus bonus from in game" file=ShopUpgrade1AtkBonusSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "HP: 11478"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="0"]
+                      div
+                        img [alt="reset, 2 arrows in a circle" file=refresh_lightgray.svg]
+                    img [alt="CowShopHPBonus bonus from in game" file=ShopUpgrade2HPBonusSelected.png]
+                div
+                  div
+                    div
+                    div
+                      img [alt="sweet potatoe lock" file=ShopUpgradeLockSweet.png]
+                div
+                  div
+                    div "Class: 11468"
+                    div
+                      div "11474"
+                      div "+6"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="5"]
+                    img [alt="CowShopClassExpBonus bonus from in game" file=ShopUpgrade4ExpBonusSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Conf.: 11463"
+                    div
+                      div "11468"
+                      div "+5"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="0.5"]
+                    img [alt="CowShopConfectionBonus bonus from in game" file=ShopUpgrade6ConfectionExpBonusSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div
+                    div
+                      img [alt="sweet potatoe lock" file=ShopUpgradeLockPowder.png]
+                div
+                  div
+                    div "Reinc.: 11449"
+                    div
+                      div "11457"
+                      div "+8"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="100"]
+                    img [alt="CowShopReincarnationBonus bonus from in game" file=ShopUpgrade7ReincExpBonusSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "IR: 11440"
+                    div
+                      div "11447"
+                      div "+7"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="50"]
+                    img [alt="CowShopItemRatingBonus bonus from in game" file=ShopUpgrade8ItemRatingBonusSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Milk: 11431"
+                    div
+                      div "11437"
+                      div "+6"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="8"]
+                    img [alt="CowShopMilkBonus bonus from in game" file=ShopUpgrade12MilkSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Worm Qty.: 11422"
+                    div
+                      div "11426"
+                      div "+4"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="0.5"]
+                    img [alt="CowShopWormQtyBonus bonus from in game" file=ShopUpgrade13WormQtySelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Brew: 11413"
+                    div
+                      div "11417"
+                      div "+4"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="0.5"]
+                    img [alt="CowShopBrewExp bonus from in game" file=ShopUpgrade14BrewerySelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Poop: 11404"
+                    div
+                      div "11408"
+                      div "+4"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="0.5"]
+                    img [alt="CowShopPoopBonus bonus from in game" file=ShopUpgrade15PoopSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Pet Exp.: 11394"
+                    div
+                      div "11400"
+                      div "+6"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="10"]
+                    img [alt="CowShopPetLevelExp bonus from in game" file=ShopUpgrade17PetExpSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Calc.: 11385"
+                    div
+                      div "11389"
+                      div "+4"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="0.5"]
+                    img [alt="CowShopCalciumBonus bonus from in game" file=ShopUpgrade9CalciumBonusSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Ferm.: 11340"
+                    div
+                      div "11344"
+                      div "+4"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="0.5"]
+                    img [alt="CowShopFermentingExp bonus from in game" file=ShopUpgrade10FermentingBonusSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Card Pow.: 11295"
+                    div
+                      div "11302"
+                      div "+7"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="100"]
+                    img [alt="CowShopCardPowerBonus bonus from in game" file=ShopUpgrade19CardPowerSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Pet Rank: 11250"
+                    div
+                      div "11256"
+                      div "+6"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="10"]
+                    img [alt="CowShopPetRankExp bonus from in game" file=ShopUpgrade18PetRankSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Card Exp.: 11205"
+                    div
+                      div "11211"
+                      div "+6"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="10"]
+                    img [alt="CowShopCardExp bonus from in game" file=ShopUpgrade20CardExpSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "RP: 11117"
+                    div
+                      div "11122"
+                      div "+5"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="2"]
+                    img [alt="CowShopReincPtsBonus bonus from in game" file=ShopUpgrade11RéincPointBonusSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+                div
+                  div
+                    div "Pet Dmg.: 11031"
+                    div
+                      div "11038"
+                      div "+7"
+                  div
+                    div
+                      div
+                        span
+                          div
+                            img [alt="letter i in a circle" file=info_white_thick.svg]
+                    div
+                      div "Weight:"
+                      div
+                        input [aria-label="Specify how important this bonus is" type="number" value="100"]
+                    img [alt="CowShopPetDamageBonus bonus from in game" file=ShopUpgrade16PetDamageSelected.png]
+                    img [alt="Green border to indicate an upgrade should be purchased" file=ShopUpgradeSelected.png]
+            div
+              div "Suggested Purchase Order"
+              div
+                div
+                  div
+                    div "Attack"
+                    div "Cost: 3.67e+6027"
+                  div
+                    div
+                      img [alt="Attack bonus holder" file=Attack_Exp.png]
+                      div
+                        div "11478"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11487"
+                        div "+9"
+                div
+                  div
+                    div "Potato"
+                    div "Cost: 1.02e+6025"
+                  div
+                    div
+                      img [alt="Potato bonus holder" file=Potatoes_Earned.png]
+                      div
+                        div "11473"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11479"
+                        div "+6"
+                div
+                  div
+                    div "Class"
+                    div "Cost: 6.20e+6024"
+                  div
+                    div
+                      img [alt="Class bonus holder" file=Class_Exp.png]
+                      div
+                        div "11468"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11474"
+                        div "+6"
+                div
+                  div
+                    div "Conf."
+                    div "Cost: 6.26e+6023"
+                  div
+                    div
+                      img [alt="Conf. bonus holder" file=Confection_Exp.png]
+                      div
+                        div "11463"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11468"
+                        div "+5"
+                div
+                  div
+                    div "Skull"
+                    div "Cost: 2.49e+6024"
+                  div
+                    div
+                      img [alt="Skull bonus holder" file=Skull_Earned.png]
+                      div
+                        div "11459"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11464"
+                        div "+5"
+                div
+                  div
+                    div "Reinc."
+                    div "Cost: 1.53e+6026"
+                  div
+                    div
+                      img [alt="Reinc. bonus holder" file=Reincarnation_Exp.png]
+                      div
+                        div "11449"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11457"
+                        div "+8"
+                div
+                  div
+                    div "IR"
+                    div "Cost: 3.49e+6025"
+                  div
+                    div
+                      img [alt="IR bonus holder" file=Item_Rating_Bonus.png]
+                      div
+                        div "11440"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11447"
+                        div "+7"
+                div
+                  div
+                    div "Milk"
+                    div "Cost: 6.90e+6024"
+                  div
+                    div
+                      img [alt="Milk bonus holder" file=Milk_Created.png]
+                      div
+                        div "11431"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11437"
+                        div "+6"
+                div
+                  div
+                    div "Worm Qty."
+                    div "Cost: 2.25e+6023"
+                  div
+                    div
+                      img [alt="Worm Qty. bonus holder" file=Worms_Quantity.png]
+                      div
+                        div "11422"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11426"
+                        div "+4"
+                div
+                  div
+                    div "Brew"
+                    div "Cost: 3.50e+6023"
+                  div
+                    div
+                      img [alt="Brew bonus holder" file=Brewing_Exp.png]
+                      div
+                        div "11413"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11417"
+                        div "+4"
+                div
+                  div
+                    div "Poop"
+                    div "Cost: 3.81e+6023"
+                  div
+                    div
+                      img [alt="Poop bonus holder" file=Poop_Created.png]
+                      div
+                        div "11404"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11408"
+                        div "+4"
+                div
+                  div
+                    div "Pet Exp."
+                    div "Cost: 9.30e+6024"
+                  div
+                    div
+                      img [alt="Pet Exp. bonus holder" file=Pet_Level_Exp.png]
+                      div
+                        div "11394"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11400"
+                        div "+6"
+                div
+                  div
+                    div "Calc."
+                    div "Cost: 3.63e+6023"
+                  div
+                    div
+                      img [alt="Calc. bonus holder" file=Calcium_Exp.png]
+                      div
+                        div "11385"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11389"
+                        div "+4"
+                div
+                  div
+                    div "Ferm."
+                    div "Cost: 2.26e+6023"
+                  div
+                    div
+                      img [alt="Ferm. bonus holder" file=Fermentation_Exp.png]
+                      div
+                        div "11340"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11344"
+                        div "+4"
+                div
+                  div
+                    div "Card Pow."
+                    div "Cost: 1.04e+6026"
+                  div
+                    div
+                      img [alt="Card Pow. bonus holder" file=Card_Power.png]
+                      div
+                        div "11295"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11302"
+                        div "+7"
+                div
+                  div
+                    div "Pet Rank"
+                    div "Cost: 1.27e+6025"
+                  div
+                    div
+                      img [alt="Pet Rank bonus holder" file=Pet_Rank_Exp.png]
+                      div
+                        div "11250"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11256"
+                        div "+6"
+                div
+                  div
+                    div "Card Exp."
+                    div "Cost: 5.26e+6024"
+                  div
+                    div
+                      img [alt="Card Exp. bonus holder" file=Card_Exp.png]
+                      div
+                        div "11205"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11211"
+                        div "+6"
+                div
+                  div
+                    div "RP"
+                    div "Cost: 8.28e+6023"
+                  div
+                    div
+                      img [alt="RP bonus holder" file=Reincarnation_Point.png]
+                      div
+                        div "11117"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11122"
+                        div "+5"
+                div
+                  div
+                    div "Pet Dmg."
+                    div "Cost: 1.19e+6026"
+                  div
+                    div
+                      img [alt="Pet Dmg. bonus holder" file=Pet_Damage.png]
+                      div
+                        div "11031"
+                        div
+                          img [alt="arrow point to the left" file=right_arrow_white.svg]
+                        div "11038"
+                        div "+7"
+          div
+            div
+              div
+                div
+  next-route-announcer

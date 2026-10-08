@@ -1,0 +1,709 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div
+                div
+                  div
+                    div
+                    img [alt="in game plant #9 image" file=P9.png]
+                    div
+                    div "P9"
+                    div "10s"
+                    div
+                      div
+                        span
+                          div
+                            img [alt="Letter i in a circle, hover for more information" file=info_white.svg]
+                    div
+                      div
+                        div
+                          div "4889"
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                          div "4889"
+                        div
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                        div "01d:07h"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                              div "0s"
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div "Num Autos"
+                          input [placeholder="1" type="number" value="1"]
+                div
+                  div
+                    div
+                    img [alt="in game plant #8 image" file=P8.png]
+                    div
+                    div "P8"
+                    div "10s"
+                    div
+                      div
+                        span
+                          div
+                            img [alt="Letter i in a circle, hover for more information" file=info_white.svg]
+                    div
+                      div
+                        div
+                          div "4861"
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                          div "4861"
+                        div
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                        div "12h:44m"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                              div "0s"
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div "Num Autos"
+                          input [placeholder="1" type="number" value="1"]
+                div
+                  div
+                    div
+                    img [alt="in game plant #7 image" file=P7.png]
+                    div
+                    div "P7"
+                    div "10s"
+                    div
+                      div
+                        span
+                          div
+                            img [alt="Letter i in a circle, hover for more information" file=info_white.svg]
+                    div
+                      div
+                        div
+                          div "4861"
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                          div "4861"
+                        div
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                        div "12h:44m"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                              div "0s"
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div "Num Autos"
+                          input [placeholder="1" type="number" value="1"]
+                div
+                  div
+                    div
+                    img [alt="in game plant #6 image" file=P6.png]
+                    div
+                    div "P6"
+                    div "10s"
+                    div
+                      div
+                        span
+                          div
+                            img [alt="Letter i in a circle, hover for more information" file=info_white.svg]
+                    div
+                      div
+                        div
+                          div "4861"
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                          div "4861"
+                        div
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                        div "12h:44m"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                              div "0s"
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div "Num Autos"
+                          input [placeholder="1" type="number" value="1"]
+                div
+                  div
+                    div
+                    img [alt="in game plant #5 image" file=P5.png]
+                    div
+                    div "P5"
+                    div "10s"
+                    div
+                      div
+                        span
+                          div
+                            img [alt="Letter i in a circle, hover for more information" file=info_white.svg]
+                    div
+                      div
+                        div
+                          div "4861"
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                          div "4861"
+                        div
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                        div "12h:44m"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                              div "0s"
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div "Num Autos"
+                          input [placeholder="1" type="number" value="1"]
+                div
+                  div
+                    div
+                    img [alt="in game plant #4 image" file=P4.png]
+                    div
+                    div "P4"
+                    div "10s"
+                    div
+                      div
+                        span
+                          div
+                            img [alt="Letter i in a circle, hover for more information" file=info_white.svg]
+                    div
+                      div
+                        div
+                          div "4861"
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                          div "4861"
+                        div
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                        div "12h:44m"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                              div "0s"
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div "Num Autos"
+                          input [placeholder="1" type="number" value="1"]
+                div
+                  div
+                    div
+                    img [alt="in game plant #3 image" file=P3.png]
+                    div
+                    div "P3"
+                    div "10s"
+                    div
+                      div
+                        span
+                          div
+                            img [alt="Letter i in a circle, hover for more information" file=info_white.svg]
+                    div
+                      div
+                        div
+                          div "4861"
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                          div "4861"
+                        div
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                        div "12h:44m"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                              div "0s"
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div "Num Autos"
+                          input [placeholder="1" type="number" value="1"]
+                div
+                  div
+                    div
+                    img [alt="in game plant #2 image" file=P2.png]
+                    div
+                    div "P2"
+                    div "10s"
+                    div
+                      div
+                        span
+                          div
+                            img [alt="Letter i in a circle, hover for more information" file=info_white.svg]
+                    div
+                      div
+                        div
+                          div "4861"
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                          div "4861"
+                        div
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                        div "12h:44m"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                              div "0s"
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div "Num Autos"
+                          input [placeholder="1" type="number" value="1"]
+                div
+                  div
+                    div
+                    img [alt="in game plant #1 image" file=P1.png]
+                    div
+                    div "P1"
+                    div "10s"
+                    div
+                      div
+                        span
+                          div
+                            img [alt="Letter i in a circle, hover for more information" file=info_white.svg]
+                    div
+                      div
+                        div
+                          div "4861"
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                          div "4861"
+                        div
+                          div
+                            img [alt="arrow pointing up" file=up_arrow.svg]
+                        div "12h:44m"
+                    div
+                      div
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow star in an red/orange filled circle, in game prestige icon" file=prestige_star.png]
+                              div "250"
+                        div
+                          span
+                            div
+                              div
+                                img [alt="yellow filled arrow point up with a red trim" file=up_arrow_yellow.svg]
+                              div "0s"
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div "Num Autos"
+                          input [placeholder="1" type="number" value="1"]
+            div
+              div
+                div
+                  div
+                    div
+                      span
+                        div "Calculate best auto placements"
+                    div
+                      div
+                        div
+                          span
+                            div "Hours to calculate"
+                        input [aria-label="Specify how many hours to simulate/calculate for" placeholder="0.01" type="number" value="0.01"]
+                      div
+                        div
+                          span
+                            div "Unlocked Autos"
+                        input [aria-label="Specify how many auto plots to consider for best placements" placeholder="9" type="number" value="9"]
+                    div
+                      div
+                        div
+                          span
+                            button "Calculate AFK"
+                      div
+                        div
+                          span
+                            button "Calculate Step"
+                        div "Minimum 1 hour!"
+                    div "Last run time: N/A"
+                  div
+                    div
+                      span
+                        div "Top Plant Settings"
+                    div
+                      div
+                        div
+                          span
+                            button "Max Autos"
+                      div
+                        div
+                          span
+                            button "One Auto"
+                      div
+                        div
+                          span
+                            button "Clear Autos"
+                    div
+                      div
+                        span
+                          div "Time Step Mode"
+                      input [aria-label="Specify if time step mode should be used instead of num auto" type="checkbox" checked=false]
+                div
+                  div
+                    div
+                      div
+                        span
+                          div "Num threads to use for calculating"
+                      select [aria-label="Specify how many threads to use for calculations" value="8"]
+                    div
+                      div
+                        div "Show Fries On Graph"
+                        input [aria-label="Specify if fries should be displayed on the graph" type="checkbox" checked=true]
+                      div
+                        div "Show HP On Graph"
+                        input [aria-label="Specify if healthy potatoes should be displayed on the graph" type="checkbox" checked=true]
+                    div
+                      div
+                        span
+                          div "Auto purchase Page 1 (PBC)"
+                      input [aria-label="Specify if page 1 upgrades should be auto bought" type="checkbox" checked=true]
+                    div
+                      div
+                        span
+                          div "Lock in above `Num Autos`"
+                      input [aria-label="Specify minimum number of autos per plant" type="checkbox" checked=false]
+                    div
+                      div
+                        span
+                          div "Plant Rank Potion Force On"
+                      input [aria-label="Specify if a farming potion should be considered for an entire run" type="checkbox" checked=false]
+                    div
+                      div "Y-Axis Scale"
+                      button "Linear"
+                  div
+                    h3 "Timer"
+                    div
+                      div
+                        div
+                          div
+                            input [aria-label="Specify how many days to run for" placeholder="0" type="number" value="0"]
+                            div "d :"
+                          div
+                            input [aria-label="Specify how many hours to run for" placeholder="0" type="number" value="0"]
+                            div "h :"
+                          div
+                            input [aria-label="Specify how many minutes to run for" placeholder="0" type="number" value="0"]
+                            div "m :"
+                          div
+                            input [aria-label="Specify how many seconds to run for" placeholder="0" type="number" value="0"]
+                            div "s"
+                        div
+                          div
+                            div "Loop Alarm"
+                            input [aria-label="Specify if the alarm should loop" type="checkbox" checked=false]
+                          button "Start"
+                          button "Pause"
+                          button "Restart"
+                        div ": : :"
+                          div
+                            span "0d"
+                          div
+                            span "0h"
+                          div
+                            span "0m"
+                          div
+                            span "0s"
+                  div
+                    button "Show Instructions"
+                  div
+                    h1 "Farm Page Explanation / Guide"
+                    div "1. Hover over any text your are unsure of to see a description"
+                    div "2. Visit more information can be found at https://gameplayplanner.com/guides/farming_explanation"
+              div
+                div
+                  div
+                    div
+                      div
+                        div
+                          div
+                            ul
+                              li
+                                span "Currently selected production HP"
+                          div
+                            div
+                              p
+                    div
+                      div
+                        div
+  next-route-announcer
+  span "1.41e+90647"
+--- graph text ---
+00h:0s
+00h:0s
+00h:0s
+00h:0s
+00h:0s
+00h:0s
+00h:0s
+00h:0s
+00h:0s
+00h:0s
+00h:01m
+00h:01m
+1.41e+90647
+Total HP Made

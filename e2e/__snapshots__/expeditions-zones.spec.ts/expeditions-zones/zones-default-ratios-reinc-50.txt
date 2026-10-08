@@ -1,0 +1,418 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div "Bonus Priority"
+              div
+                span
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+              div
+                span
+                  div
+                    img [alt="reset, 2 arrows in a circle" file=refresh_lightgray.svg]
+            div
+              div
+                div
+                  ul
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Card Power"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value=""]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Item Rating"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="" disabled]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Reincarnation Exp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="50"]
+                              div
+                                img [alt="reset, 2 arrows in a circle" file=refresh_lightgray.svg]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Attack/Hp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="10"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Class Exp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="40"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Milk Bonus"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="50"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Pet Level Exp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="60"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Pet Rank Exp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value=""]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Reinc Point Bonus"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value=""]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Residue Bonus"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="30"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Skull"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="25"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Whack Score"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="10"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Calcium Exp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="1"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Fermenting Exp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="1"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Protein Bonus"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="1"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Grasshopper Dmg"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="1"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Healthy Potato"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="1"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Confection Exp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="1"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Worm Qty"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="1"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Card Exp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value="1"]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Mining Power"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value=""]
+                    li
+                      div
+                        div
+                          img [alt="hand in a fist with index poting at a vertical line with arrows on both ends" file=drag_icon.svg]
+                          div "Mining Exp"
+                          div
+                        div
+                          div
+                            div "% of Top"
+                            div
+                              input [aria-label="Select how the bonus will be rewarded" type="number" value=""]
+          div
+            div "Zones To Run"
+              div
+                span
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+            div
+              div
+                div
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=Zucchini Field.png]
+                  div "Zucchini Field (Item Rating)"
+                  div "Hours: infinite"
+                  div "Total HP: 2.28e+6"
+                  div "Goal HP: 2.28e+6"
+                  div "Team to run: Loadout 4"
+                div
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=Cinnamon Station.png]
+                  div "Cinnamon Station (Reincarnation Exp)"
+                  div "Hours: infinite"
+                  div "Total HP: 3.33e+6"
+                  div "Goal HP: 1.14e+6"
+                  div "Team to run: Loadout 3"
+                div
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=Butternut Forest.png]
+                  div "Butternut Forest (Attack/Hp)"
+                  div "Hours: infinite"
+                  div "Total HP: 1.45e+6"
+                  div "Goal HP: 2.28e+5"
+                  div "Team to run: Loadout 2"
+                div
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=Cheddar Plain.png]
+                  div "Cheddar Plain (Class Exp)"
+                  div "Hours: infinite"
+                  div "Total HP: 1.14e+6"
+                  div "Goal HP: 9.13e+5"
+                  div "Team to run: Loadout 5"
+                div
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=Apple Domain.png]
+                  div "Apple Domain (Confection Exp)"
+                  div "Hours: 1"
+                  div "Total HP: 0.00e+0"
+                  div "Goal HP: 2.28e+4"
+                  div "Team to run: Loadout 1"
+          div
+            div
+              div "Time To Clear"
+              div
+                select [aria-label="Select which zone to run to use" value="-1"]
+              div
+                span
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+            div
+              div
+                div
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=Apple Domain.png]
+                  div "Apple Domain (Confection Exp)"
+                  div "Hours: 18879"
+                  div "Team Damage: 5.50e+4"
+                  div "HP Left: 1.04e+9"
+                  div
+                    div
+                      div "Wave:"
+                      input [aria-label="What wave we want to get to" type="number" value="1"]
+                  div
+                    select [aria-label="Select which team to use" value="1"]
+          div
+          div
+            div
+              div
+  next-route-announcer

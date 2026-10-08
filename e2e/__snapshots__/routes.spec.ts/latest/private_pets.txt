@@ -1,0 +1,1651 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div
+                div "area: 2-2 (Ground)"
+                div
+                  div "Potato"
+                div
+                  div "Potato Gain"
+              div
+                div "area: 2-2 (Air)"
+                div
+                  div "Class Exp"
+                div
+                  div "Class Exp gain"
+              div
+                div "area: 2-3 (Ground)"
+                div
+                  div "Skull"
+                div
+                  div "Skull Gain"
+              div
+                div "area: 2-4 (Air)"
+                div
+                  div "Confection Exp"
+                div
+                  div "Worm Qty Gain"
+              div
+                div "area: 2-5 (Ground)"
+                div
+                  div "Potato"
+                  div "Poop Bonus"
+                div
+                  div "Milk Gain"
+                  div "Expedition Damage"
+              div
+                div "area: 2-6 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Healthy Potato"
+                div
+                  div "Residue Gain"
+                  div "Card Exp"
+              div
+                div "area: 2-7 (Air)"
+                div
+                  div "Skull"
+                  div "Milk Bonus"
+                div
+                  div "Larva Qty Gain"
+                  div "Expedition Time Gain"
+              div
+                div "area: 2-8 (Ground)"
+                div
+                  div "Confection Exp"
+                  div "Whack Score"
+                div
+                  div "Whack Gain"
+                  div "Expedition Reward"
+              div
+                div "area: 2-9 (Air)"
+                div
+                  div "Poop Bonus"
+                  div "Residue Bonus"
+                div
+                  div "Skull Gain"
+                  div "Expedition Damage"
+              div
+                div "area: 3-1 (Air)"
+                div
+                  div "Item Rating"
+                  div "Grasshopper Dmg"
+                div
+                  div "Poop Gain"
+                  div "Expedition Reward"
+              div
+                div "area: 3-2 (Ground)"
+                div
+                  div "Item Rating"
+                  div "Calcium Exp"
+                div
+                  div "Poop Gain"
+                  div "Expedition Reward"
+              div
+                div "area: 3-3 (Air)"
+                div
+                  div "Whack Score"
+                  div "Worm Qty"
+                div
+                  div "Class Exp gain"
+                  div "Expedition Time Gain"
+              div
+                div "area: 3-4 (Ground)"
+                div
+                  div "Class Exp"
+                  div "Brewing Exp"
+                div
+                  div "Potato Gain"
+                  div "Card Exp"
+              div
+                div "area: 3-5 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Larva Qty"
+                div
+                  div "Card Power Gain"
+                  div "Card Exp"
+              div
+                div "area: 3-6 (Air)"
+                div
+                  div "Brewing Exp"
+                  div "Larva EFF"
+                div
+                  div "Larva Qty Gain"
+                  div "Expedition Reward"
+              div
+                div "area: 3-7 (Air)"
+                div
+                  div "Poop Bonus"
+                  div "Milk Bonus"
+                div
+                  div "Worm Qty Gain"
+                  div "Expedition Damage"
+              div
+                div "area: 3-8 (Ground)"
+                div
+                  div "Larva Qty"
+                  div "Larva EFF"
+                div
+                  div "Residue Gain"
+                  div "Card Power Gain"
+                  div "Card Exp"
+              div
+                div "area: 3-9 (Ground)"
+                div
+                  div "Calcium Exp"
+                  div "Residue Bonus"
+                  div "Protein Bonus"
+                div
+                  div "Whack Gain"
+                  div "Expedition Time Gain"
+              div
+                div "area: 4-1 (Air)"
+                div
+                  div "Fermenting Exp"
+                  div "Worm Qty"
+                div
+                  div "Milk Gain"
+                  div "Expedition Damage"
+              div
+                div "area: 4-2 (Air)"
+                div
+                  div "Potato"
+                  div "Class Exp"
+                  div "Skull"
+                div
+                  div "Potato Gain"
+                  div "Class Exp gain"
+                  div "Skull Gain"
+              div
+                div "area: 4-3 (Ground)"
+                div
+                  div "Poop Bonus"
+                  div "Whack Score"
+                  div "Larva Qty"
+                div
+                  div "Worm Qty Gain"
+                  div "Card Power Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 4-4 (Air)"
+                div
+                  div "Class Exp"
+                  div "Confection Exp"
+                  div "Fermenting Exp"
+                div
+                  div "Potato Gain"
+                  div "Card Exp"
+                  div "Token Gain"
+              div
+                div "area: 4-5 (Ground)"
+                div
+                  div "Skull"
+                  div "Calcium Exp"
+                  div "Residue Bonus"
+                div
+                  div "Class Exp gain"
+                  div "Milk Gain"
+                  div "Expedition Reward"
+              div
+                div "area: 4-6 (Air)"
+                div
+                  div "Potato"
+                  div "Milk Bonus"
+                  div "Worm Qty"
+                div
+                  div "Potato Gain"
+                  div "Poop Gain"
+                  div "Expedition Damage"
+              div
+                div "area: 4-7 (Ground)"
+                div
+                  div "Class Exp"
+                  div "Item Rating"
+                  div "Fermenting Exp"
+                  div "Grasshopper Dmg"
+                div
+                  div "Skull Gain"
+                  div "Whack Gain"
+                  div "Card Exp"
+              div
+                div "area: 4-8 (Air)"
+                div
+                  div "Poop Bonus"
+                  div "Brewing Exp"
+                  div "Larva Qty"
+                  div "Protein Bonus"
+                div
+                  div "Worm Qty Gain"
+                  div "Larva Qty Gain"
+                  div "Residue Gain"
+              div
+                div "area: 4-9 (Ground)"
+                div
+                  div "Skull"
+                  div "Reincarnation Exp"
+                  div "Residue Bonus"
+                  div "Larva EFF"
+                div
+                  div "Card Power Gain"
+                  div "Expedition Damage"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 5-1 (Air)"
+                div
+                  div "Potato"
+                  div "Confection Exp"
+                  div "Whack Score"
+                  div "Worm Qty"
+                div
+                  div "Class Exp gain"
+                  div "Poop Gain"
+                  div "Expedition Time Gain"
+              div
+                div "area: 5-2 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Item Rating"
+                  div "Fermenting Exp"
+                  div "Residue Bonus"
+                div
+                  div "Expedition Reward"
+                  div "Reinc Pts Gain"
+                  div "Token Gain"
+              div
+                div "area: 5-3 (Air)"
+                div
+                  div "Class Exp"
+                  div "Skull"
+                  div "Milk Bonus"
+                  div "Brewing Exp"
+                div
+                  div "Skull Gain"
+                  div "Residue Gain"
+                  div "Expedition Damage"
+              div
+                div "area: 5-4 (Ground)"
+                div
+                  div "Poop Bonus"
+                  div "Calcium Exp"
+                  div "Fermenting Exp"
+                  div "Larva EFF"
+                div
+                  div "Potato Gain"
+                  div "Whack Gain"
+                  div "Expedition Time Gain"
+              div
+                div "area: 5-5 (Air)"
+                div
+                  div "Whack Score"
+                  div "Residue Bonus"
+                  div "Larva Qty"
+                  div "Card Exp"
+                div
+                  div "Worm Qty Gain"
+                  div "Milk Gain"
+                  div "Token Gain"
+              div
+                div "area: 5-6 (Ground)"
+                div
+                  div "Class Exp"
+                  div "Calcium Exp"
+                  div "Worm Qty"
+                  div "Larva EFF"
+                div
+                  div "Larva Qty Gain"
+                  div "Residue Gain"
+                  div "Card Power Gain"
+              div
+                div "area: 5-7 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Reincarnation Exp"
+                  div "Poop Bonus"
+                  div "Card Power"
+                div
+                  div "Skull Gain"
+                  div "Expedition Reward"
+                  div "Card Exp"
+              div
+                div "area: 5-8 (Ground)"
+                div
+                  div "Potato"
+                  div "Milk Bonus"
+                  div "Fermenting Exp"
+                  div "Residue Bonus"
+                div
+                  div "Class Exp gain"
+                  div "Poop Gain"
+                  div "Expedition Damage"
+              div
+                div "area: 5-9 (Air)"
+                div
+                  div "Skull"
+                  div "Item Rating"
+                  div "Card Power"
+                  div "Card Exp"
+                div
+                  div "Potato Gain"
+                  div "Reinc Pts Gain"
+                  div "Token Gain"
+              div
+                div "area: 6-1 (Ground)"
+                div
+                  div "Potato"
+                  div "Class Exp"
+                  div "Milk Bonus"
+                  div "Calcium Exp"
+                div
+                  div "Worm Qty Gain"
+                  div "Residue Gain"
+                  div "Card Exp"
+              div
+                div "area: 6-2 (Air)"
+                div
+                  div "Skull"
+                  div "Calcium Exp"
+                  div "Fermenting Exp"
+                  div "Residue Bonus"
+                  div "Healthy Potato"
+                div
+                  div "Skull Gain"
+                  div "Milk Gain"
+                  div "Card Power Gain"
+              div
+                div "area: 6-3 (Ground)"
+                div
+                  div "Potato"
+                  div "Brewing Exp"
+                  div "Fermenting Exp"
+                  div "Worm Qty"
+                  div "Card Power"
+                div
+                  div "Larva Qty Gain"
+                  div "Whack Gain"
+                  div "Expedition Time Gain"
+              div
+                div "area: 6-4 (Air)"
+                div
+                  div "Class Exp"
+                  div "Skull"
+                  div "Reincarnation Exp"
+                  div "Item Rating"
+                  div "Larva Qty"
+                div
+                  div "Potato Gain"
+                  div "Poop Gain"
+                  div "Token Gain"
+              div
+                div "area: 6-5 (Ground)"
+                div
+                  div "Confection Exp"
+                  div "Residue Bonus"
+                  div "Worm Qty"
+                  div "Card Power"
+                  div "Healthy Potato"
+                div
+                  div "Milk Gain"
+                  div "Expedition Damage"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 6-6 (Air)"
+                div
+                  div "Item Rating"
+                  div "Calcium Exp"
+                  div "Fermenting Exp"
+                  div "Card Exp"
+                  div "Grasshopper Dmg"
+                div
+                  div "Larva Qty Gain"
+                  div "Card Power Gain"
+                  div "Card Exp"
+              div
+                div "area: 6-7 (Ground)"
+                div
+                  div "Skull"
+                  div "Reincarnation Exp"
+                  div "Brewing Exp"
+                  div "Residue Bonus"
+                  div "Protein Bonus"
+                div
+                  div "Poop Gain"
+                  div "Residue Gain"
+                  div "Token Gain"
+              div
+                div "area: 6-8 (Air)"
+                div
+                  div "Item Rating"
+                  div "Poop Bonus"
+                  div "Residue Bonus"
+                  div "Card Exp"
+                  div "Healthy Potato"
+                div
+                  div "Potato Gain"
+                  div "Class Exp gain"
+                  div "Card Exp"
+              div
+                div "area: 6-9 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Card Power"
+                  div "Card Exp"
+                  div "Protein Bonus"
+                  div "Grasshopper Dmg"
+                div
+                  div "Card Exp"
+                  div "Reinc Pts Gain"
+                  div "Token Gain"
+              div
+                div "area: 7-1 (Air)"
+                div
+                  div "Potato"
+                  div "Skull"
+                  div "Whack Score"
+                  div "Card Exp"
+                  div "Healthy Potato"
+                div
+                  div "Card Power Gain"
+                  div "Reinc Pts Gain"
+                  div "Token Gain"
+              div
+                div "area: 7-2 (Ground)"
+                div
+                  div "Class Exp"
+                  div "Reincarnation Exp"
+                  div "Milk Bonus"
+                  div "Card Power"
+                  div "Mining Exp"
+                div
+                  div "Potato Gain"
+                  div "Poop Gain"
+                  div "Card Exp"
+              div
+                div "area: 7-3 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Larva EFF"
+                  div "Card Exp"
+                  div "Protein Bonus"
+                  div "Grasshopper Dmg"
+                  div "Mining Power"
+                div
+                  div "Larva Qty Gain"
+                  div "Whack Gain"
+                  div "Milk Gain"
+              div
+                div "area: 7-4 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Item Rating"
+                  div "Residue Bonus"
+                  div "Card Power"
+                  div "Healthy Potato"
+                  div "Grasshopper Dmg"
+                div
+                  div "Card Exp"
+                  div "Reinc Pts Gain"
+                  div "Token Gain"
+              div
+                div "area: 7-5 (Air)"
+                div
+                  div "Potato"
+                  div "Class Exp"
+                  div "Calcium Exp"
+                  div "Worm Qty"
+                  div "Card Power"
+                  div "Card Exp"
+                div
+                  div "Poop Gain"
+                  div "Expedition Reward"
+                  div "Expedition Damage"
+              div
+                div "area: 7-6 (Ground)"
+                div
+                  div "Skull"
+                  div "Confection Exp"
+                  div "Item Rating"
+                  div "Fermenting Exp"
+                  div "Healthy Potato"
+                  div "Protein Bonus"
+                div
+                  div "Potato Gain"
+                  div "Milk Gain"
+                  div "Card Power Gain"
+              div
+                div "area: 7-7 (Air)"
+                div
+                  div "Item Rating"
+                  div "Poop Bonus"
+                  div "Brewing Exp"
+                  div "Calcium Exp"
+                  div "Residue Bonus"
+                  div "Card Exp"
+                div
+                  div "Whack Gain"
+                  div "Expedition Time Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 7-8 (Ground)"
+                div
+                  div "Milk Bonus"
+                  div "Fermenting Exp"
+                  div "Larva Qty"
+                  div "Healthy Potato"
+                  div "Protein Bonus"
+                  div "Grasshopper Dmg"
+                div
+                  div "Larva Qty Gain"
+                  div "Card Exp"
+                  div "Token Gain"
+              div
+                div "area: 7-9 (Air)"
+                div
+                  div "Reincarnation Exp"
+                  div "Item Rating"
+                  div "Card Power"
+                  div "Card Exp"
+                  div "Mining Exp"
+                  div "Mining Power"
+                div
+                  div "Residue Gain"
+                  div "Expedition Reward"
+                  div "Expedition Damage"
+              div
+                div "area: 8-1 (Ground)"
+                div
+                  div "Item Rating"
+                  div "Poop Bonus"
+                  div "Larva EFF"
+                  div "Card Power"
+                  div "Mining Exp"
+                div
+                  div "Poop Gain"
+                  div "Larva Qty Gain"
+                  div "Card Power Gain"
+              div
+                div "area: 8-2 (Air)"
+                div
+                  div "Class Exp"
+                  div "Reincarnation Exp"
+                  div "Card Exp"
+                  div "Subclass Exp"
+                div
+                  div "Class Exp gain"
+                  div "Reinc Pts Gain"
+                  div "Token Gain"
+              div
+                div "area: 8-3 (Ground)"
+                div
+                  div "Confection Exp"
+                  div "Fermenting Exp"
+                  div "Card Exp"
+                  div "Healthy Potato"
+                  div "Renown Bonus"
+                div
+                  div "Class Exp gain"
+                  div "Expedition Damage"
+                  div "Card Exp"
+              div
+                div "area: 8-4 (Air)"
+                div
+                  div "Item Rating"
+                  div "Calcium Exp"
+                  div "Larva Qty"
+                  div "Grasshopper Dmg"
+                  div "Mining Power"
+                  div "Subclass Exp"
+                  div "Seed Chunks"
+                div
+                  div "Class Exp gain"
+                  div "Larva Qty Gain"
+                  div "Expedition Time Gain"
+                  div "Token Gain"
+              div
+                div "area: 8-5 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Milk Bonus"
+                  div "Residue Bonus"
+                  div "Subclass Exp"
+                div
+                  div "Milk Gain"
+                  div "Residue Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 8-6 (Air)"
+                div
+                  div "Class Exp"
+                  div "Item Rating"
+                  div "Poop Bonus"
+                  div "Renown Bonus"
+                  div "Seed Chunks"
+                div
+                  div "Poop Gain"
+                  div "Milk Gain"
+                  div "Card Power Gain"
+              div
+                div "area: 8-7 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Item Rating"
+                  div "Card Power"
+                  div "Card Exp"
+                  div "Subclass Exp"
+                  div "Seed Chunks"
+                div
+                  div "Card Power Gain"
+                  div "Expedition Damage"
+                  div "Card Exp"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 8-8 (Air)"
+                div
+                  div "Class Exp"
+                  div "Milk Bonus"
+                  div "Calcium Exp"
+                  div "Card Power"
+                  div "Grasshopper Dmg"
+                  div "Mining Exp"
+                div
+                  div "Class Exp gain"
+                  div "Card Power Gain"
+                  div "Token Gain"
+              div
+                div "area: 8-9 (Ground)"
+                div
+                  div "Residue Bonus"
+                  div "Card Power"
+                  div "Mining Exp"
+                  div "Mining Power"
+                  div "Seed Chunks"
+                div
+                  div "Residue Gain"
+                  div "Expedition Time Gain"
+                  div "Card Exp"
+              div
+                div "area: 111-1 (Ground)"
+                div
+                  div "Whack Score"
+                  div "Card Power"
+                  div "Protein Bonus"
+                  div "Subclass Exp"
+                div
+                  div "Potato Gain"
+                  div "Class Exp gain"
+                  div "Whack Gain"
+                  div "Card Power Gain"
+              div
+                div "area: 111-1 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Fermenting Exp"
+                  div "Mining Exp"
+                  div "Seed Chunks"
+                div
+                  div "Skull Gain"
+                  div "Poop Gain"
+                  div "Expedition Damage"
+              div
+                div "area: 111-1 (Air)"
+                div
+                  div "Reincarnation Exp"
+                  div "Brewing Exp"
+                  div "Residue Bonus"
+                  div "Larva EFF"
+                  div "Grasshopper Dmg"
+                div
+                  div "Potato Gain"
+                  div "Larva Qty Gain"
+                  div "Residue Gain"
+                  div "Reinc Pts Gain"
+                  div "Token Gain"
+              div
+                div "area: 111-1 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Calcium Exp"
+                  div "Protein Bonus"
+                  div "Mining Power"
+                  div "Renown Bonus"
+                  div "Seed Chunks"
+                div
+                  div "Potato Gain"
+                  div "Skull Gain"
+                  div "Poop Gain"
+                  div "Expedition Time Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 111-1 (Ground)"
+                div
+                  div "Item Rating"
+                  div "Calcium Exp"
+                  div "Larva Qty"
+                  div "Card Exp"
+                  div "Healthy Potato"
+                div
+                  div "Skull Gain"
+                  div "Poop Gain"
+                  div "Larva Qty Gain"
+                  div "Card Exp"
+              div
+                div "area: 111-1 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Reincarnation Exp"
+                  div "Larva EFF"
+                  div "Subclass Exp"
+                div
+                  div "Potato Gain"
+                  div "Poop Gain"
+                  div "Larva Qty Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 111-1 (Air)"
+                div
+                  div "Fermenting Exp"
+                  div "Card Exp"
+                  div "Protein Bonus"
+                  div "Mining Exp"
+                  div "Renown Bonus"
+                div
+                  div "Skull Gain"
+                  div "Worm Qty Gain"
+                  div "Whack Gain"
+                  div "Milk Gain"
+                  div "Card Exp"
+              div
+                div "area: 111-1 (Ground)"
+                div
+                  div "Whack Score"
+                  div "Brewing Exp"
+                  div "Residue Bonus"
+                  div "Larva EFF"
+                  div "Card Power"
+                  div "Seed Chunks"
+                div
+                  div "Class Exp gain"
+                  div "Poop Gain"
+                  div "Whack Gain"
+                  div "Residue Gain"
+                  div "Card Power Gain"
+              div
+                div "area: 111-1 (Ground)"
+                div
+                  div "Milk Bonus"
+                  div "Healthy Potato"
+                  div "Mining Power"
+                  div "Renown Bonus"
+                  div "Subclass Exp"
+                div
+                  div "Milk Gain"
+                  div "Residue Gain"
+                  div "Expedition Reward"
+                  div "Card Exp"
+              div
+                div "area: 111-1 (Air)"
+                div
+                  div "Milk Bonus"
+                  div "Card Exp"
+                  div "Grasshopper Dmg"
+                  div "Mining Exp"
+                  div "Seed Chunks"
+                div
+                  div "Worm Qty Gain"
+                  div "Larva Qty Gain"
+                  div "Milk Gain"
+                  div "Card Exp"
+              div
+                div "area: 111-1 (Air)"
+                div
+                  div "Item Rating"
+                  div "Brewing Exp"
+                  div "Calcium Exp"
+                  div "Residue Bonus"
+                  div "Card Power"
+                  div "Mining Power"
+                  div "Subclass Exp"
+                div
+                  div "Residue Gain"
+                  div "Card Power Gain"
+              div
+                div "area: 111-1 (Ground)"
+                div
+                  div "Confection Exp"
+                  div "Subclass Exp"
+                  div "Seed Chunks"
+                div
+                  div "Class Exp gain"
+                  div "Whack Gain"
+                  div "Expedition Damage"
+              div
+                div "area: 111-1 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Fermenting Exp"
+                  div "Residue Bonus"
+                  div "Healthy Potato"
+                  div "Grasshopper Dmg"
+                  div "Seed Chunks"
+                div
+                  div "Milk Gain"
+                  div "Residue Gain"
+                  div "Expedition Time Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 111-1 (Air)"
+                div
+                  div "Class Exp"
+                  div "Reincarnation Exp"
+                  div "Item Rating"
+                  div "Fermenting Exp"
+                  div "Card Power"
+                  div "Subclass Exp"
+                div
+                  div "Class Exp gain"
+                  div "Card Power Gain"
+                  div "Expedition Time Gain"
+                  div "Token Gain"
+              div
+                div "area: 111-1 (Air)"
+                div
+                  div "Item Rating"
+                  div "Poop Bonus"
+                  div "Residue Bonus"
+                  div "Card Exp"
+                  div "Seed Chunks"
+                div
+                  div "Residue Gain"
+                  div "Expedition Reward"
+                  div "Card Exp"
+                  div "Token Gain"
+              div
+                div "area: 111-1 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Brewing Exp"
+                  div "Calcium Exp"
+                  div "Card Exp"
+                  div "Seed Chunks"
+                div
+                  div "Expedition Reward"
+                  div "Expedition Damage"
+                  div "Card Exp"
+                  div "Reinc Pts Gain"
+              div
+                div "area: 111-1 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Milk Bonus"
+                  div "Calcium Exp"
+                  div "Residue Bonus"
+                  div "Card Power"
+                  div "Grasshopper Dmg"
+                  div "Subclass Exp"
+                div
+                  div "Milk Gain"
+                  div "Residue Gain"
+                  div "Card Power Gain"
+                  div "Token Gain"
+              div
+                div "area: -1-0 (Ground)"
+                div
+                  div "Potato"
+                  div "Class Exp"
+                  div "Skull"
+                div
+                  div "Potato Gain"
+                  div "Class Exp gain"
+                  div "Skull Gain"
+              div
+                div "area: -1-0 (Air)"
+                div
+                  div "Item Rating"
+                  div "Card Exp"
+                  div "Protein Bonus"
+                div
+                  div "Expedition Reward"
+                  div "Expedition Time Gain"
+                  div "Expedition Damage"
+              div
+                div "area: -1-0 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Milk Bonus"
+                  div "Healthy Potato"
+                div
+                  div "Worm Qty Gain"
+                  div "Whack Gain"
+                  div "Residue Gain"
+              div
+                div "dungeon: 1 (Ground)"
+                div
+                  div "Whack Score"
+                  div "Larva Qty"
+                div
+                  div "Skull Gain"
+                  div "Milk Gain"
+              div
+                div "dungeon: 1 (Air)"
+                div
+                  div "Potato"
+                  div "Reincarnation Exp"
+                div
+                  div "Expedition Time Gain"
+                  div "Card Exp"
+              div
+                div "dungeon: 2 (Ground)"
+                div
+                  div "Confection Exp"
+                  div "Calcium Exp"
+                div
+                  div "Poop Gain"
+                  div "Larva Qty Gain"
+              div
+                div "dungeon: 2 (Air)"
+                div
+                  div "Skull"
+                  div "Worm Qty"
+                  div "Grasshopper Dmg"
+                div
+                  div "Residue Gain"
+                  div "Expedition Reward"
+              div
+                div "dungeon: 3 (Ground)"
+                div
+                  div "Poop Bonus"
+                  div "Milk Bonus"
+                div
+                  div "Class Exp gain"
+                  div "Worm Qty Gain"
+              div
+                div "dungeon: 3 (Air)"
+                div
+                  div "Brewing Exp"
+                  div "Larva EFF"
+                  div "Protein Bonus"
+                div
+                  div "Whack Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 4 (Ground)"
+                div
+                  div "Class Exp"
+                  div "Larva Qty"
+                div
+                  div "Poop Gain"
+                  div "Card Power Gain"
+              div
+                div "dungeon: 4 (Air)"
+                div
+                  div "Milk Bonus"
+                  div "Fermenting Exp"
+                div
+                  div "Milk Gain"
+                  div "Token Gain"
+              div
+                div "dungeon: 5 (Ground)"
+                div
+                  div "Confection Exp"
+                  div "Item Rating"
+                  div "Brewing Exp"
+                div
+                  div "Potato Gain"
+                  div "Worm Qty Gain"
+                  div "Whack Gain"
+              div
+                div "dungeon: 5 (Air)"
+                div
+                  div "Whack Score"
+                  div "Residue Bonus"
+                  div "Worm Qty"
+                div
+                  div "Card Power Gain"
+                  div "Expedition Damage"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 6 (Air)"
+                div
+                  div "Potato"
+                  div "Poop Bonus"
+                  div "Calcium Exp"
+                div
+                  div "Class Exp gain"
+                  div "Worm Qty Gain"
+                  div "Larva Qty Gain"
+              div
+                div "dungeon: 6 (Ground)"
+                div
+                  div "Skull"
+                  div "Brewing Exp"
+                  div "Larva Qty"
+                div
+                  div "Poop Gain"
+                  div "Residue Gain"
+                  div "Token Gain"
+              div
+                div "dungeon: 7 (Air)"
+                div
+                  div "Class Exp"
+                  div "Fermenting Exp"
+                  div "Worm Qty"
+                div
+                  div "Potato Gain"
+                  div "Whack Gain"
+                  div "Card Power Gain"
+              div
+                div "dungeon: 7 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Item Rating"
+                  div "Larva EFF"
+                div
+                  div "Skull Gain"
+                  div "Expedition Time Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 8 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Milk Bonus"
+                  div "Whack Score"
+                  div "Healthy Potato"
+                div
+                  div "Larva Qty Gain"
+                  div "Milk Gain"
+                  div "Residue Gain"
+              div
+                div "dungeon: 8 (Ground)"
+                div
+                  div "Item Rating"
+                  div "Fermenting Exp"
+                  div "Residue Bonus"
+                div
+                  div "Milk Gain"
+                  div "Expedition Damage"
+                  div "Token Gain"
+              div
+                div "dungeon: 9 (Air)"
+                div
+                  div "Potato"
+                  div "Calcium Exp"
+                  div "Larva Qty"
+                div
+                  div "Skull Gain"
+                  div "Whack Gain"
+                  div "Expedition Time Gain"
+              div
+                div "dungeon: 9 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Residue Bonus"
+                  div "Larva EFF"
+                div
+                  div "Class Exp gain"
+                  div "Residue Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 10 (Air)"
+                div
+                  div "Brewing Exp"
+                  div "Calcium Exp"
+                  div "Worm Qty"
+                div
+                  div "Poop Gain"
+                  div "Larva Qty Gain"
+                  div "Token Gain"
+              div
+                div "dungeon: 10 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Item Rating"
+                  div "Milk Bonus"
+                div
+                  div "Expedition Reward"
+                  div "Reinc Pts Gain"
+                  div "Token Gain"
+              div
+                div "dungeon: 11 (Air)"
+                div
+                  div "Potato"
+                  div "Skull"
+                  div "Confection Exp"
+                  div "Fermenting Exp"
+                div
+                  div "Worm Qty Gain"
+                  div "Whack Gain"
+                  div "Expedition Time Gain"
+              div
+                div "dungeon: 11 (Ground)"
+                div
+                  div "Confection Exp"
+                  div "Reincarnation Exp"
+                  div "Whack Score"
+                  div "Brewing Exp"
+                div
+                  div "Larva Qty Gain"
+                  div "Residue Gain"
+                  div "Card Exp"
+              div
+                div "dungeon: 12 (Ground)"
+                div
+                  div "Class Exp"
+                  div "Poop Bonus"
+                  div "Whack Score"
+                  div "Brewing Exp"
+                  div "Grasshopper Dmg"
+                div
+                  div "Class Exp gain"
+                  div "Poop Gain"
+                  div "Milk Gain"
+              div
+                div "dungeon: 12 (Air)"
+                div
+                  div "Reincarnation Exp"
+                  div "Calcium Exp"
+                  div "Residue Bonus"
+                  div "Card Exp"
+                div
+                  div "Card Power Gain"
+                  div "Expedition Damage"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 13 (Air)"
+                div
+                  div "Skull"
+                  div "Item Rating"
+                  div "Milk Bonus"
+                  div "Worm Qty"
+                div
+                  div "Potato Gain"
+                  div "Whack Gain"
+                  div "Expedition Reward"
+              div
+                div "dungeon: 13 (Ground)"
+                div
+                  div "Item Rating"
+                  div "Fermenting Exp"
+                  div "Residue Bonus"
+                  div "Card Power"
+                div
+                  div "Skull Gain"
+                  div "Residue Gain"
+                  div "Card Power Gain"
+              div
+                div "dungeon: 14 (Ground)"
+                div
+                  div "Potato"
+                  div "Poop Bonus"
+                  div "Worm Qty"
+                  div "Larva EFF"
+                div
+                  div "Class Exp gain"
+                  div "Milk Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 14 (Air)"
+                div
+                  div "Skull"
+                  div "Whack Score"
+                  div "Larva Qty"
+                  div "Card Exp"
+                div
+                  div "Skull Gain"
+                  div "Expedition Damage"
+                  div "Token Gain"
+              div
+                div "dungeon: 15 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Poop Bonus"
+                  div "Milk Bonus"
+                  div "Brewing Exp"
+                  div "Larva EFF"
+                div
+                  div "Worm Qty Gain"
+                  div "Card Power Gain"
+                  div "Card Exp"
+              div
+                div "dungeon: 15 (Ground)"
+                div
+                  div "Item Rating"
+                  div "Fermenting Exp"
+                  div "Residue Bonus"
+                  div "Card Power"
+                  div "Card Exp"
+                div
+                  div "Larva Qty Gain"
+                  div "Residue Gain"
+                  div "Expedition Reward"
+              div
+                div "dungeon: 16 (Ground)"
+                div
+                  div "Skull"
+                  div "Healthy Potato"
+                div
+                  div "Class Exp gain"
+                  div "Expedition Reward"
+              div
+                div "dungeon: 16 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Grasshopper Dmg"
+                div
+                  div "Skull Gain"
+                  div "Expedition Time Gain"
+              div
+                div "dungeon: 17 (Air)"
+                div
+                  div "Skull"
+                  div "Healthy Potato"
+                  div "Grasshopper Dmg"
+                div
+                  div "Potato Gain"
+                  div "Whack Gain"
+                  div "Card Power Gain"
+              div
+                div "dungeon: 17 (Ground)"
+                div
+                  div "Potato"
+                  div "Healthy Potato"
+                  div "Protein Bonus"
+                div
+                  div "Skull Gain"
+                  div "Expedition Time Gain"
+                  div "Card Exp"
+              div
+                div "dungeon: 18 (Air)"
+                div
+                  div "Milk Bonus"
+                  div "Card Exp"
+                  div "Healthy Potato"
+                  div "Protein Bonus"
+                div
+                  div "Larva Qty Gain"
+                  div "Whack Gain"
+                  div "Card Power Gain"
+              div
+                div "dungeon: 18 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Card Power"
+                  div "Protein Bonus"
+                  div "Grasshopper Dmg"
+                div
+                  div "Milk Gain"
+                  div "Residue Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 19 (Air)"
+                div
+                  div "Class Exp"
+                  div "Skull"
+                  div "Reincarnation Exp"
+                  div "Larva Qty"
+                  div "Healthy Potato"
+                div
+                  div "Potato Gain"
+                  div "Card Power Gain"
+                  div "Expedition Time Gain"
+              div
+                div "dungeon: 19 (Ground)"
+                div
+                  div "Potato"
+                  div "Whack Score"
+                  div "Calcium Exp"
+                  div "Worm Qty"
+                  div "Grasshopper Dmg"
+                div
+                  div "Class Exp gain"
+                  div "Poop Gain"
+                  div "Expedition Damage"
+              div
+                div "dungeon: 20 (Air)"
+                div
+                  div "Item Rating"
+                  div "Poop Bonus"
+                  div "Milk Bonus"
+                  div "Brewing Exp"
+                  div "Fermenting Exp"
+                div
+                  div "Worm Qty Gain"
+                  div "Larva Qty Gain"
+                  div "Card Exp"
+              div
+                div "dungeon: 20 (Ground)"
+                div
+                  div "Residue Bonus"
+                  div "Larva EFF"
+                  div "Card Exp"
+                  div "Protein Bonus"
+                  div "Mining Exp"
+                div
+                  div "Skull Gain"
+                  div "Residue Gain"
+                  div "Expedition Reward"
+              div
+                div "dungeon: 21 (Air)"
+                div
+                  div "Potato"
+                  div "Skull"
+                  div "Brewing Exp"
+                  div "Larva Qty"
+                  div "Card Power"
+                  div "Card Exp"
+                div
+                  div "Potato Gain"
+                  div "Card Power Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 21 (Ground)"
+                div
+                  div "Class Exp"
+                  div "Reincarnation Exp"
+                  div "Whack Score"
+                  div "Fermenting Exp"
+                  div "Healthy Potato"
+                  div "Protein Bonus"
+                div
+                  div "Milk Gain"
+                  div "Residue Gain"
+                  div "Expedition Reward"
+              div
+                div "dungeon: 22 (Ground)"
+                div
+                  div "Confection Exp"
+                  div "Milk Bonus"
+                  div "Residue Bonus"
+                  div "Larva EFF"
+                  div "Healthy Potato"
+                  div "Grasshopper Dmg"
+                div
+                  div "Larva Qty Gain"
+                  div "Milk Gain"
+                  div "Expedition Time Gain"
+              div
+                div "dungeon: 22 (Air)"
+                div
+                  div "Item Rating"
+                  div "Poop Bonus"
+                  div "Calcium Exp"
+                  div "Worm Qty"
+                  div "Card Power"
+                  div "Mining Exp"
+                div
+                  div "Whack Gain"
+                  div "Card Exp"
+                  div "Token Gain"
+              div
+                div "dungeon: 23 (Air)"
+                div
+                  div "Reincarnation Exp"
+                  div "Whack Score"
+                  div "Fermenting Exp"
+                  div "Larva Qty"
+                  div "Protein Bonus"
+                  div "Grasshopper Dmg"
+                div
+                  div "Whack Gain"
+                  div "Card Power Gain"
+                  div "Expedition Damage"
+              div
+                div "dungeon: 23 (Ground)"
+                div
+                  div "Potato"
+                  div "Item Rating"
+                  div "Residue Bonus"
+                  div "Larva EFF"
+                  div "Card Exp"
+                  div "Mining Power"
+                div
+                  div "Class Exp gain"
+                  div "Skull Gain"
+                  div "Poop Gain"
+              div
+                div "dungeon: 24 (Air)"
+                div
+                  div "Skull"
+                  div "Confection Exp"
+                  div "Milk Bonus"
+                  div "Brewing Exp"
+                  div "Card Power"
+                  div "Healthy Potato"
+                div
+                  div "Potato Gain"
+                  div "Worm Qty Gain"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 24 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Item Rating"
+                  div "Card Power"
+                  div "Card Exp"
+                  div "Mining Exp"
+                  div "Mining Power"
+                div
+                  div "Residue Gain"
+                  div "Expedition Damage"
+                  div "Token Gain"
+              div
+                div "dungeon: 25 (Ground)"
+                div
+                  div "Reincarnation Exp"
+                  div "Milk Bonus"
+                  div "Larva EFF"
+                  div "Subclass Exp"
+                div
+                  div "Worm Qty Gain"
+                  div "Milk Gain"
+                  div "Expedition Reward"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 25 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Item Rating"
+                  div "Fermenting Exp"
+                  div "Grasshopper Dmg"
+                  div "Subclass Exp"
+                  div "Seed Chunks"
+                div
+                  div "Class Exp gain"
+                  div "Residue Gain"
+                  div "Expedition Time Gain"
+              div
+                div "dungeon: 26 (Ground)"
+                div
+                  div "Item Rating"
+                  div "Larva Qty"
+                  div "Card Power"
+                div
+                  div "Larva Qty Gain"
+                  div "Card Power Gain"
+              div
+                div "dungeon: 26 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Milk Bonus"
+                  div "Renown Bonus"
+                div
+                  div "Worm Qty Gain"
+                  div "Milk Gain"
+                  div "Expedition Reward"
+              div
+                div "dungeon: 27 (Ground)"
+                div
+                  div "Calcium Exp"
+                  div "Residue Bonus"
+                  div "Card Power"
+                  div "Healthy Potato"
+                div
+                  div "Residue Gain"
+                  div "Card Power Gain"
+                  div "Expedition Time Gain"
+              div
+                div "dungeon: 27 (Air)"
+                div
+                  div "Reincarnation Exp"
+                  div "Calcium Exp"
+                  div "Protein Bonus"
+                  div "Grasshopper Dmg"
+                  div "Mining Power"
+                div
+                  div "Expedition Time Gain"
+                  div "Expedition Damage"
+                  div "Reinc Pts Gain"
+              div
+                div "dungeon: 28 (Ground)"
+                div
+                  div "Item Rating"
+                  div "Whack Score"
+                  div "Mining Power"
+                  div "Seed Chunks"
+                div
+                  div "Whack Gain"
+                  div "Card Exp"
+              div
+                div "dungeon: 28 (Air)"
+                div
+                  div "Brewing Exp"
+                  div "Card Exp"
+                  div "Healthy Potato"
+                  div "Subclass Exp"
+                  div "Seed Chunks"
+                div
+                  div "Class Exp gain"
+                  div "Worm Qty Gain"
+                  div "Expedition Reward"
+                  div "Card Exp"
+              div
+                div "dungeon: 29 (Ground)"
+                div
+                  div "Brewing Exp"
+                  div "Larva EFF"
+                  div "Card Power"
+                div
+                  div "Larva Qty Gain"
+                  div "Card Power Gain"
+                  div "Expedition Damage"
+              div
+                div "dungeon: 29 (Air)"
+                div
+                  div "Item Rating"
+                  div "Whack Score"
+                  div "Residue Bonus"
+                  div "Healthy Potato"
+                  div "Protein Bonus"
+                  div "Mining Exp"
+                div
+                  div "Whack Gain"
+                  div "Residue Gain"
+                  div "Expedition Damage"
+              div
+                div "dungeon: 30 (Ground)"
+                div
+                  div "Confection Exp"
+                  div "Reincarnation Exp"
+                  div "Larva Qty"
+                  div "Renown Bonus"
+                div
+                  div "Class Exp gain"
+                  div "Larva Qty Gain"
+              div
+                div "dungeon: 30 (Air)"
+                div
+                  div "Confection Exp"
+                  div "Reincarnation Exp"
+                  div "Brewing Exp"
+                  div "Larva EFF"
+                  div "Mining Exp"
+                  div "Mining Power"
+                div
+                  div "Larva Qty Gain"
+                  div "Expedition Reward"
+                  div "Reinc Pts Gain"
+          div
+            div
+              div
+  next-route-announcer

@@ -1,0 +1,207 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div "Expedition Pets Page Explanation + Tips"
+              div
+                div
+                  img [alt="farming production tab" file=exp_teams_overview.png]
+                div
+                  div
+                    div "Getting Recommended Expedition Teams"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "This is the part of the tool that shows your best expedition teams sorted in order by Damage in descending order. Each part is explained below:"
+                    div
+                      div
+                        div "Total Damage)"
+                        div "This shows the total damage across all teams and should match the in game values."
+                      div
+                        div "Total token/hr)"
+                        div "This shows how many tokens you will earn per hour if all your teams are actively running. This factors in every token bonus."
+                      div
+                        div "Rank Damage)"
+                        div "This shows how much damage the team gains for every rank level the pets in it earn. This allows for a more absolute comparison of pets and teams and should be the primary way that teams are compared. The reason being that newer pets may get much more damage/rank but if they are freshly unocked, seem significantly worse."
+                      div
+                        div "Game Damage)"
+                        div "This shows how much damage the team actually has, factoring everytihng in. This should match the in game value."
+                      div
+                        div "Token/hr)"
+                        div "This shows how many tokens the team generates every hour."
+              div
+                div
+                  img [alt="farming production tab" file=top_configuration.png]
+                div
+                  div
+                    div "Top Configuration"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "This is the part of the tool that shows your best expedition teams sorted in order by Damage in descending order. Each part is explained below:"
+                    div
+                      div
+                        div "Ignore Pets Rank)"
+                        div "It is recommended to keep this always on. It will generate teams based on a pets damage gain per rank (meaning newer, stronger pets are considered). Otherwise, it will tend to keep selecting old pets since they had a bit of a headstart on ranks. After a day or so a new pet would catch up in ranks and be by far the better choice."
+                      div
+                        div "Token bonuses)"
+                        div "This shows your total multiplier for token gain."
+                      div
+                        div "Expedition Reward Combo)"
+                        div "This lets your set if you have or will swap to the special pet combo (Expedition Reward) which increases all rewards by 10%/20% if active at the time of an expedition finishing."
+                      div
+                        div "Number of teams)"
+                        div "How many teams you want to generate. This is limited to minimum of 1 and a max corresponding to your maximum in game."
+                      div
+                        div "Show all bonus total)"
+                        div "This shows/hides a section below which will list how many pets you currently have posseing the better bonuses (stats) out of the total number of pets that posses this stat. I recommend toggling this on and enable the Expedition Token Gain (green) to be on."
+              div
+                div
+                  img [alt="French Fry Corner Tab Marked Up" file=pet_whitelist.png]
+                div
+                  div
+                    div "Pet Whitelist"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "This section can be intimidating at first glance, but is the most powerful part of this page:"
+                    div "It is highly recommended to add all COMMONLY USED pets into your whitelist 100% of the time."
+                    div
+                      div
+                        div "Team Presets:"
+                        div "This will show you a list of all your in-game active pet teams. Selecting one will load in all the pets from that team to be included in expeditions teams to the right."
+                      div
+                        div "Recommended Presets:"
+                        div "This will show you the recommended teams from the /pets page. Selecting one will load in all the pets from that team to be included in expeditions teams to the right."
+                      div
+                        div "Placement:"
+                        div "This determines how a pet is slotted into your expeditions. "Auto" will find the best spot automatically and is the recommended approach. "Group" will force a pet to go into the specified group. "Blacklist" will remove the pet from going in any team."
+                      div
+                        div "Parameters:"
+                        div "Currently only used for "Group" placement. Specifies which team the pet should be placed into."
+              div
+                div
+                  img [alt="Unique French Fry Corner Tab Marked Up" file=pet_bonus_finder.png]
+                div
+                  div
+                    div "Pet Bonus Finder"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div
+                      div "This section allows you to quickly find which pets you have with specific bonuses sorted by damage. Any bonus that is expedition only will have the word "expedition" on the end."
+                      div "It is highly recommended to add all EXPEDITION TOKEN GAIN pets into your whitelist 100% of the time."
+                    div
+                      div
+                        div "Strike-through:"
+                        div "If a pets' name is struck-through, it means this pet is already in one of the expedition teams to the right."
+                      div
+                        div "Pin Icon:"
+                        div "This will quickly add the pet to the whitelist above. If the pin is missing, that means it's already whitelisted."
+              div
+                div
+                  img [alt="Contagion Sample Image from in game" file=pets_selection.png]
+                div
+                  div
+                    div "Available Pets"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "You can use this to quickly view/hide/preview all pets. This will also let you control which pets are used for the expeditions and optionally active pet teams on /pets page."
+                    div
+                      div
+                        div "Enable All:"
+                        div "Will force enable all pets. Any enabled pets have a green border. A green-yellow border indicates that in your save the pet is not captured but is being treated as captured for expeditions (and /pets page if enabled there)."
+                      div
+                        div "Disable All:"
+                        div "Will force disable all pets. Any disabled pets have a red border. A red-yellow border indicates that in your save the pet is captured but is being treated as not-captured for expeditions (and /pets page if enabled there)."
+                      div
+                        div "Reset:"
+                        div "Will reset enable/disable states of each pet to match your save."
+                      div
+                        div "Hide locked:"
+                        div "Will only show pets that are considered "Enabled"."
+              div
+          div
+  next-route-announcer

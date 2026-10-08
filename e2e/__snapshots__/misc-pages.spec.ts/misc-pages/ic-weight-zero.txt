@@ -1,0 +1,449 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div "Infinity Corner"
+              div
+                div "Reserve Average RP Trade Cost"
+                div
+                  input [aria-label="Enable or disable reserving rp for average outpost trade costs" type="checkbox" checked=false]
+              div
+                span
+                  div
+                    img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+            div
+              div
+                img [alt="panelbackground for the infinity corner" file=panel_background.png]
+                div
+                  img [alt="panelbackground for the infinity corner" file=LastEraTopBackground.png]
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Attack upgrade image" file=1UpgradeAtk.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 17475"
+                        div "-> 17754"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="0"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div
+                          img [alt="reset, 2 arrows in a circle" file=refresh_lightgray.svg]
+                        div "+279"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="HP upgrade image" file=2UpgradeHP.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 17475"
+                        div "-> 17741"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="10"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+266"
+                  div
+                    div
+                      img [alt="Potato upgrade image" file=UpgradeLockSweet.png]
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Class upgrade image" file=4UpgradeClassExpBuy.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 17461"
+                        div "-> 17750"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="31"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+289"
+                  div
+                    div
+                      img [alt="Skull upgrade image" file=UpgradeLockPowder.png]
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Conf. upgrade image" file=6UpgradeConfection.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 8934"
+                        div "-> 9046"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="1"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+112"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="IR upgrade image" file=9UpgradeItemRating.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 6089"
+                        div "-> 6221"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="2455"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+132"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Calc. upgrade image" file=12UpgradeCalcium.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 3804"
+                        div "-> 3855"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="2"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+51"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Ferm. upgrade image" file=13UpgradeFermenting.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 3804"
+                        div "-> 3855"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="2"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+51"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Milk upgrade image" file=1UpgradeMilkBuy.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 6089"
+                        div "-> 6201"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="135"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+112"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Brew upgrade image" file=2UpgradeBrewExpBuy.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 4659"
+                        div "-> 4724"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="3"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+65"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Poop upgrade image" file=7UpgradePoop.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 8931"
+                        div "-> 9043"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="1"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+112"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Pet Dmg. upgrade image" file=22UpgradePetDamage.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 2514"
+                        div "-> 2569"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="2455"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+55"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Pet Exp. upgrade image" file=23UpgradePetRank.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 2514"
+                        div "-> 2564"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="491"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+50"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Card Pow. upgrade image" file=24UpgradeCardPower.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 2082"
+                        div "-> 2129"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="4910"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+47"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Residue upgrade image" file=24UpgradeResidue.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 2082"
+                        div "-> 2124"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="491"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+42"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Whack upgrade image" file=8UpgradeWhackScore.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 8931"
+                        div "-> 9051"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="2"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+120"
+                  div
+                    div
+                      span
+                        div
+                          img [alt="Larva Eff. upgrade image" file=20UpgradeLarvaEff.png]
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 4659"
+                        div "-> 4718"
+                      div
+                        input [aria-label="Specify the weight/importance for this stat" type="number" value="1"]
+                        div
+                          span
+                            div
+                              img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                        div "+59"
+                  div
+                    img [alt="upgrade all star image" file=LastEraTopBackground.png]
+                    div
+                      div
+                        span
+                          div
+                    div
+                      span
+                        div
+                          img [alt="green fire effect to signify this upgrade needs to be purchased" file=QoLSelected_nohaze.png]
+                    div
+                      div
+                        div "Level: 1463"
+                        div "-> 1499"
+                      div
+                        div "+36"
+                  div
+          div
+            div
+              div
+                div
+  next-route-announcer

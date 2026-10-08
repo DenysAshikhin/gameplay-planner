@@ -1,0 +1,746 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div
+                div
+                  div "Current Card Drops"
+                  div
+                    span
+                      div
+                        img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    div
+                      div
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Att. + Hp. card" file=card17.png]
+                                div "Att. + Hp."
+                                div "2"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Sweet Pot. card" file=card38.png]
+                                div "Sweet Pot."
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Class Exp card" file=card2.png]
+                                div "Class Exp"
+                                div "2"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Skull Powder card" file=card39.png]
+                                div "Skull Powder"
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Whack card" file=card9.png]
+                                div "Whack"
+                                div "1"
+                      div
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Poop Qty card" file=card7.png]
+                                div "Poop Qty"
+                                div "2"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Confection card" file=card4.png]
+                                div "Confection"
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Worm Qty card" file=card14.png]
+                                div "Worm Qty"
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Larva Qty card" file=card15.png]
+                                div "Larva Qty"
+                                div "2"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Larva Eff. card" file=card16.png]
+                                div "Larva Eff."
+                                div "1"
+                      div
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Milk card" file=card8.png]
+                                div "Milk"
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Fries card" file=card27.png]
+                                div "Fries"
+                                div "0"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Protein card" file=card28.png]
+                                div "Protein"
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game GH Dmg card" file=card29.png]
+                                div "GH Dmg"
+                                div "0"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Heal. Pot. card" file=card23.png]
+                                div "Heal. Pot."
+                                div "0"
+                      div
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Brewing card" file=card10.png]
+                                div "Brewing"
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Calcium card" file=card11.png]
+                                div "Calcium"
+                                div "2"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Ferment. card" file=card12.png]
+                                div "Ferment."
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Residue card" file=card13.png]
+                                div "Residue"
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Item R. card" file=card6.png]
+                                div "Item R."
+                                div "1"
+                      div
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Reinc. card" file=card5.png]
+                                div "Reinc."
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Pet Level card" file=card19.png]
+                                div "Pet Level"
+                                div "2"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Pet Dmg card" file=card18.png]
+                                div "Pet Dmg"
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Pet Rank card" file=card20.png]
+                                div "Pet Rank"
+                                div "1"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Mining Exp card" file=card34.png]
+                                div "Mining Exp"
+                                div "0"
+                      div
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Mining Pwr card" file=card35.png]
+                                div "Mining Pwr"
+                                div "0"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Subclass EXP card" file=card40.png]
+                                div "Subclass EXP"
+                                div "0"
+                        div
+                          div
+                            span
+                              div
+                                div
+                                  img [alt="picture of the in game Seed Chunk card" file=card41.png]
+                                div "Seed Chunk"
+                                div "0"
+                div
+                  div "Time To Clear"
+                  div
+                    select [aria-label="Select which zone to run to use" value="-1"]
+                  div
+                    span
+                      div
+                        img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    div
+                      div
+                        img [alt="on hover I in a cirlce icon, shows more information on hover" file=Munster Desert.png]
+                      div "Lemon Desert (Renown Bonus)"
+                      div "Hours: 7.1e+592"
+                      div "Team Damage: 5.6e+2969"
+                      div "HP Left: 4.0e+3562"
+                      div
+                        div
+                          div "Wave:"
+                          input [aria-label="What wave we want to get to" type="number" value="222"]
+                      div
+                        select [aria-label="Select which team to use" value="1"]
+              div
+                div
+                  div "Expedition Selection"
+                  div
+                    span
+                      div
+                        img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    div
+                      div "Limit: 9/8"
+                      div
+                        div
+                          div "Butternut Forest"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Att. + Hp. card" file=card17.png]
+                            div
+                              img [alt="picture of the in game Sweet Pot. card" file=card38.png]
+                            div
+                              img [alt="picture of the in game Residue card" file=card13.png]
+                        div
+                          div "Cheddar Plain"
+                          div
+                            div
+                              img [alt="push pin" file=trash-can-icon.svg]
+                            div
+                              img [alt="picture of the in game Class Exp card" file=card2.png]
+                            div
+                              img [alt="picture of the in game Poop Qty card" file=card7.png]
+                            div
+                              img [alt="picture of the in game Whack card" file=card9.png]
+                      div
+                        div
+                          div "Guacamole Grotto"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Skull Powder card" file=card39.png]
+                            div
+                              img [alt="picture of the in game Pet Dmg card" file=card18.png]
+                            div
+                              img [alt="picture of the in game Brewing card" file=card10.png]
+                        div
+                          div "Orange Mountain"
+                          div
+                            div
+                              img [alt="push pin" file=trash-can-icon.svg]
+                            div
+                              img [alt="picture of the in game Larva Qty card" file=card15.png]
+                            div
+                              img [alt="picture of the in game Pet Level card" file=card19.png]
+                            div
+                              img [alt="picture of the in game Calcium card" file=card11.png]
+                      div
+                        div
+                          div "Avocado River"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Heal. Pot. card" file=card23.png]
+                            div
+                              img [alt="picture of the in game Milk card" file=card8.png]
+                            div
+                              img [alt="picture of the in game Confection card" file=card4.png]
+                        div
+                          div "Zucchini Field"
+                          div
+                            div
+                              img [alt="push pin" file=trash-can-icon.svg]
+                            div
+                              img [alt="picture of the in game Reinc. card" file=card5.png]
+                            div
+                              img [alt="picture of the in game Larva Eff. card" file=card16.png]
+                            div
+                              img [alt="picture of the in game Ferment. card" file=card12.png]
+                      div
+                        div
+                          div "Munster Desert"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Worm Qty card" file=card14.png]
+                            div
+                              img [alt="picture of the in game Class Exp card" file=card2.png]
+                            div
+                              img [alt="picture of the in game Sweet Pot. card" file=card38.png]
+                        div
+                          div "Pancake Road"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Att. + Hp. card" file=card17.png]
+                            div
+                              img [alt="picture of the in game Milk card" file=card8.png]
+                            div
+                              img [alt="picture of the in game Pet Dmg card" file=card18.png]
+                      div
+                        div
+                          div "Salmon Lake"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Skull Powder card" file=card39.png]
+                            div
+                              img [alt="picture of the in game Brewing card" file=card10.png]
+                            div
+                              img [alt="picture of the in game Confection card" file=card4.png]
+                        div
+                          div "Garlic Iceland"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Pet Level card" file=card19.png]
+                            div
+                              img [alt="picture of the in game Calcium card" file=card11.png]
+                            div
+                              img [alt="picture of the in game Whack card" file=card9.png]
+                      div
+                        div
+                          div "Banana Volcano"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Poop Qty card" file=card7.png]
+                            div
+                              img [alt="picture of the in game Att. + Hp. card" file=card17.png]
+                            div
+                              img [alt="picture of the in game GH Dmg card" file=card29.png]
+                        div
+                          div "Cinnamon Station"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Item R. card" file=card6.png]
+                            div
+                              img [alt="picture of the in game Ferment. card" file=card12.png]
+                            div
+                              img [alt="picture of the in game Larva Eff. card" file=card16.png]
+                      div
+                        div
+                          div "Apple Domain"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Confection card" file=card4.png]
+                            div
+                              img [alt="picture of the in game Pet Rank card" file=card20.png]
+                            div
+                              img [alt="picture of the in game Residue card" file=card13.png]
+                        div
+                          div "Donut Cavern"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Larva Qty card" file=card15.png]
+                            div
+                              img [alt="picture of the in game Calcium card" file=card11.png]
+                            div
+                              img [alt="picture of the in game Reinc. card" file=card5.png]
+                      div
+                        div
+                          div "Emmental Canyon"
+                          div
+                            div
+                              img [alt="push pin" file=trash-can-icon.svg]
+                            div
+                              img [alt="picture of the in game Sweet Pot. card" file=card38.png]
+                            div
+                              img [alt="picture of the in game Worm Qty card" file=card14.png]
+                            div
+                              img [alt="picture of the in game Poop Qty card" file=card7.png]
+                        div
+                          div "Lettuce Sea"
+                          div
+                            div
+                              img [alt="push pin" file=trash-can-icon.svg]
+                            div
+                              img [alt="picture of the in game Class Exp card" file=card2.png]
+                            div
+                              img [alt="picture of the in game Brewing card" file=card10.png]
+                            div
+                              img [alt="picture of the in game Milk card" file=card8.png]
+                      div
+                        div
+                          div "Onion Hilltop"
+                          div
+                            div
+                              img [alt="push pin" file=trash-can-icon.svg]
+                            div
+                              img [alt="picture of the in game Residue card" file=card13.png]
+                            div
+                              img [alt="picture of the in game Protein card" file=card28.png]
+                            div
+                              img [alt="picture of the in game Pet Dmg card" file=card18.png]
+                        div
+                          div "Tuna Waterfall"
+                          div
+                            div
+                              img [alt="push pin" file=trash-can-icon.svg]
+                            div
+                              img [alt="picture of the in game Att. + Hp. card" file=card17.png]
+                            div
+                              img [alt="picture of the in game Skull Powder card" file=card39.png]
+                            div
+                              img [alt="picture of the in game Item R. card" file=card6.png]
+                      div
+                        div
+                          div "Kiwi Land"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Class Exp card" file=card2.png]
+                            div
+                              img [alt="picture of the in game Whack card" file=card9.png]
+                            div
+                              img [alt="picture of the in game Pet Level card" file=card19.png]
+                        div
+                          div "Croissant Castle"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Heal. Pot. card" file=card23.png]
+                            div
+                              img [alt="picture of the in game Mining Exp card" file=card34.png]
+                            div
+                              img [alt="picture of the in game Calcium card" file=card11.png]
+                      div
+                        div
+                          div "Mozzarella Meadow"
+                          div
+                            div
+                              img [alt="push pin" file=trash-can-icon.svg]
+                            div
+                              img [alt="picture of the in game Att. + Hp. card" file=card17.png]
+                            div
+                              img [alt="picture of the in game Pet Rank card" file=card20.png]
+                            div
+                              img [alt="picture of the in game Confection card" file=card4.png]
+                        div
+                          div "Cucumber Region"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game GH Dmg card" file=card29.png]
+                            div
+                              img [alt="picture of the in game Mining Pwr card" file=card35.png]
+                            div
+                              img [alt="picture of the in game Item R. card" file=card6.png]
+                      div
+                        div
+                          div "Basil Country"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Pet Dmg card" file=card18.png]
+                            div
+                              img [alt="picture of the in game Reinc. card" file=card5.png]
+                            div
+                              img [alt="picture of the in game Fries card" file=card27.png]
+                        div
+                          div "Chocolate World"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Mining Exp card" file=card34.png]
+                            div
+                              img [alt="picture of the in game Mining Pwr card" file=card35.png]
+                            div
+                              img [alt="picture of the in game Protein card" file=card28.png]
+                      div
+                        div
+                          div "Corn Forest"
+                          div
+                            div
+                              img [alt="push pin" file=trash-can-icon.svg]
+                            div
+                              img [alt="picture of the in game Larva Qty card" file=card15.png]
+                            div
+                              img [alt="picture of the in game Pet Level card" file=card19.png]
+                            div
+                              img [alt="picture of the in game Calcium card" file=card11.png]
+                        div
+                          div "Strawberry Plain"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Heal. Pot. card" file=card23.png]
+                            div
+                              img [alt="picture of the in game Subclass EXP card" file=card40.png]
+                            div
+                              img [alt="picture of the in game Confection card" file=card4.png]
+                      div
+                        div
+                          div "Raspberry Grotto"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Reinc. card" file=card5.png]
+                            div
+                              img [alt="picture of the in game Seed Chunk card" file=card41.png]
+                            div
+                              img [alt="picture of the in game Ferment. card" file=card12.png]
+                        div
+                          div "Pear Mountain"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Mining Pwr card" file=card35.png]
+                            div
+                              img [alt="picture of the in game Class Exp card" file=card2.png]
+                            div
+                              img [alt="picture of the in game Brewing card" file=card10.png]
+                      div
+                        div
+                          div "Radditz Field"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Poop Qty card" file=card7.png]
+                            div
+                              img [alt="picture of the in game Mining Exp card" file=card34.png]
+                            div
+                              img [alt="picture of the in game GH Dmg card" file=card29.png]
+                        div
+                          div "Lemon Desert"
+                          div
+                            div
+                              img [alt="push pin" file=pin-line-icon.svg]
+                            div
+                              img [alt="picture of the in game Subclass EXP card" file=card40.png]
+                            div
+                              img [alt="picture of the in game Seed Chunk card" file=card41.png]
+                            div
+                              img [alt="picture of the in game Pet Dmg card" file=card18.png]
+              div
+                div
+                  div "Preset Selection"
+                  div
+                    span
+                      div
+                        img [alt="on hover I in a cirlce icon, shows more information on hover" file=info_thick.svg]
+                div
+                  div
+                    div
+                      div
+                        div
+                          div "Select preset"
+                          select [aria-label="Specify which custom preset to load in" value="current"]
+                        div
+                          input [aria-label="Specify name of the current preset to save it under" type="text" value="Farm Run"]
+                          button "Save Current"
+                        div
+                          div "Delete preset"
+                          select [aria-label="Specify which custom preset to delete" value="None"]
+                      div
+                        div "Share Presets"
+                        div
+                          input [aria-label="Enter a preset code to import it" type="text" value=""]
+                          button "Import Preset"
+                        div
+                          button "Copy Current Preset to Clipboard"
+                div
+                  div "Changes starting A14"
+                  div
+                    button "hide"
+                div
+                  div
+                    p "Welcome to Ascension 14!"
+                    p "You'll notice the layout is now different- your cards are now permanent and as such the priority shifts on leveling up Cards over Expeditions."
+                    p "It is designed so you can select what Card Type you want to level up and you can easily see what Expedition corresponds to that card type and run it that way."
+                    p "To see the calculated recommendations, select "Recommended" in the "Select preset" dropdown list above."
+                    p "Have fun!"
+          div
+            div
+              div
+  next-route-announcer

@@ -1,0 +1,151 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            div
+              div "Cards Page Explanation + Tips"
+              div
+                div
+                  img [alt="farming production tab" file=cards_list.png]
+                div
+                  div
+                    div "Current Cards"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "This section lets you see all your current cards at a glance to help understand your current situtation and better determine next charges."
+                    div
+                      div
+                        div "Reset Weights)"
+                        div "This will reset the weights of all cards to the default suggested amounts."
+                      div
+                        div "X gain)"
+                        div "This dropdown lets you select how you want the cards bonus displayed. As either the current (before charge) bonus, future (after charge) bonus, % gain bonus or X gain (how many times more is the future bonus versus current bonus)."
+                      div
+                        div "Weight)"
+                        div "The number below each cards when in gray, indicates it is using the default weight (importance). You can adjust this higher or lower to make the card be more or less important and affect its placement on the card suggestion lists to the right."
+              div
+                div
+                  img [alt="farming production tab" file=current_future_charges.png]
+                div
+                  div
+                    div "Current/Future Charges"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "Your current charges are the same as in game. The Remaining charges are calculated as follows:"
+                    div
+                      div
+                        div "Remaining charges are calculated based on your remaining reincarnation levels left to ascend multiplied by your current reincarnation levels / hr. This is calculated based on how many reincarnation levels you would gain if you reincarnate now divided by the current reincarnation duration."
+                        div "Remaining reincarnation levels are determined by your (reincarnation levels required to ascend) - (stored reincarnation levels + reincarnation levels you would gain if you reincarnate)"
+                        div "Current reincarnation levels / hr is determined by the amount of reincarnation levels you would get if you reincarnate, divided by how long your current reincarnation is going on for."
+              div
+                div
+                  img [alt="French Fry Corner Tab Marked Up" file=card_suggestions.png]
+                div
+                  div
+                    div "Card Suggestions"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div "This section offers you some card suggestions you should consider. However, at the moment the one to always consider is EXPERIMENTAL. It is currently in progress but still tends to show the best suggestions. The second best is "Best Weight", which can be useful in lower ascensions. "Best Percentage" just shows the most raw gain without factoring in a cards weight (importance) and should only be used if you know what you're doing."
+              div
+                div
+                  img [alt="Unique French Fry Corner Tab Marked Up" file=future_reinc.png]
+                div
+                  div
+                    div "Future Reincarnation Levels"
+                    div
+                      img [alt="clipboard with a dash to copy link reference" file=copy_link.svg]
+                  div
+                    div
+                      div "This section allows you to quickly see how many reincarnation levels you need to ascend. How many reincranations levels you will have if you reincarnate right now. AND MOST IMPORTANT: how many extra reincarnation levels you will gain from charging your Reincarnation Card."
+                      div "It is highly recommended you only charge your reincarnation card right before ascending to gain the necessary reincarnation levels to clear the requirement."
+                    div
+                      div
+                        div "The green number shows how many extra levels you will gain from charging the card."
+                      div
+                        div "The number field lets you enter how many times you will charge the reincarnation card. I.E. if 1 charge isn't enough and you are considering if a second or third would let you get enough."
+              div
+          div
+  next-route-announcer
