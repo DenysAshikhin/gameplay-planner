@@ -1,5 +1,6 @@
 "use client"
-import React, { useEffect, useState, useRef, useMemo } from 'react';
+import React, { useEffect, useRef, useMemo } from 'react';
+import { useHydrated } from '@util/useHydrated';
 import ReactGA from "react-ga4";
 //import { GoogleAdSense } from "next-google-adsense";
 ReactGA.initialize([{
@@ -21,6 +22,23 @@ import panel_background from '@images/infinity_corner/panel_background.png';
 import star_normal from '@images/infinity_corner/LastEraTopBackground.png';
 import { DecimalSource } from 'break_infinity.js';
 
+const upgradeWeightKeys = Object.keys(ic_mapping).filter((key) => key !== 'star' && key !== 'locked');
+
+const missingUpgradeWeights = (weights) => upgradeWeightKeys.some((key) => !weights[key]);
+
+/**
+ * Copies the stored upgrade weights, defaulting missing (or falsy) entries to -1.
+ */
+const completeUpgradeWeights = (weights) => {
+    let tempVal = JSON.parse(JSON.stringify(weights));
+    upgradeWeightKeys.forEach((key) => {
+        if (!tempVal[key]) {
+            tempVal[key] = -1;
+        }
+    });
+    return tempVal;
+}
+
 /**
  * Infinity_Corner provides the core implementation for the Infinity_Corner routine used in this module.
  *
@@ -38,51 +56,28 @@ export default function Infinity_Corner() {
 
 
     const [clientData, setData] = useLocalStorage('userData', DefaultSave);
-    const [data, setRunTimeData] = useState(DefaultSave);
-
-    useEffect(() => {
-        setRunTimeData(clientData);
-    }, [clientData]);
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
+    const data = hydrated ? clientData : DefaultSave;
 
     const [clientReserveRP, setReserveRP] = useLocalStorage('reserveRP', false);
-    const [reserveRP, setRunTimeReserveRP] = useState(false);
-
-    useEffect(() => {
-        setRunTimeReserveRP(clientReserveRP);
-    }, [clientReserveRP]);
+    const reserveRP = hydrated ? clientReserveRP : false;
 
     const [clientReserveRPNum, setReserveRPNum] = useLocalStorage('reserveRPNum', 1);
-    const [reserveRPNum, setRunTimeReserveRPNum] = useState(1);
-
-    useEffect(() => {
-        setRunTimeReserveRPNum(clientReserveRPNum);
-    }, [clientReserveRPNum]);
+    const reserveRPNum = hydrated ? clientReserveRPNum : 1;
 
 
     const [upgradeWeightsClient, setUpgradeWeights] = useLocalStorage('ic_upgrade_weights', {});
-    const [upgradeWeights, setRunTimeUpgradeWeights] = useState({});
+    const upgradeWeights = useMemo(
+        () => hydrated ? completeUpgradeWeights(upgradeWeightsClient) : {},
+        [hydrated, upgradeWeightsClient]
+    );
 
     useEffect(() => {
-
-        let tempVal = JSON.parse(JSON.stringify(upgradeWeightsClient));
-        let found = false;
-
-        //Check that we aren't missing any upgrade weights:
-        for (const [key, value] of Object.entries(ic_mapping)) {
-            if (key === 'star' || key === 'locked') {
-                continue;
-            }
-            if (!tempVal[key]) {
-                found = true;
-                tempVal[key] = -1;
-            }
+        //Check that we aren't missing any upgrade weights; updater form keeps weights pushed by each Item
+        if (missingUpgradeWeights(upgradeWeightsClient)) {
+            setUpgradeWeights((current) => completeUpgradeWeights(current));
         }
-
-        if (found) {
-            setUpgradeWeights(JSON.parse(JSON.stringify(tempVal)));
-        }
-
-        setRunTimeUpgradeWeights(JSON.parse(JSON.stringify(tempVal)));
     }, [data, upgradeWeightsClient, setUpgradeWeights]);
 
 

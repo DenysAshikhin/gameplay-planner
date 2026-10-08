@@ -1,7 +1,7 @@
 "use client"
 
 import { isMobile } from 'mobile-device-detect';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import ReactGA from "react-ga4";
 //import { GoogleAdSense } from "next-google-adsense";
 ReactGA.initialize([{
@@ -19,9 +19,7 @@ import PageCard from './page_card';
  */
 export default function Guides() {
 
-    const [mobileMode, setMobileMode] = useState(false);
     useEffect(() => {
-        setMobileMode(isMobile);
         if (isMobile) {
             setTimeout(() => {
                 const viewport = document.querySelector('meta[name="viewport"]');

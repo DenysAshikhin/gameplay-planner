@@ -40,9 +40,7 @@ export default function Guides({ noSearchParams }: { noSearchParams? }) {
     const generalRef = useRef(null);
 
 
-    const [mobileMode, setMobileMode] = useState(false);
     useEffect(() => {
-        setMobileMode(isMobile);
         if (isMobile) {
             setTimeout(() => {
                 const viewport = document.querySelector('meta[name="viewport"]');

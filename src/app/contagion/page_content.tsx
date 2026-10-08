@@ -10,7 +10,8 @@ import MouseOverPopover from '@util/Tooltip';
 
 import useMobileViewport from '@util/useMobileViewport';
 import Image from 'next/image';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useHydrated } from '@util/useHydrated';
 import ReactGA from 'react-ga4';
 import useLocalStorage from 'use-local-storage';
 
@@ -21,6 +22,8 @@ ReactGA.initialize([{
     trackingId: 'G-GGLPK02VH8',
 }]);
 
+const defaultData = DefaultSave as SaveGameData;
+
 /**
  * Contagion provides the core implementation for the Contagion routine used in this module.
  *
@@ -29,12 +32,10 @@ ReactGA.initialize([{
 export default function Contagion() {
     useMobileViewport();
 
-    const [clientData] = useLocalStorage('userData', DefaultSave as SaveGameData);
-    const [data, setRunTimeData] = useState(DefaultSave as SaveGameData);
-
-    useEffect(() => {
-        setRunTimeData(clientData);
-    }, [clientData]);
+    const [clientData] = useLocalStorage('userData', defaultData);
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
+    const data = hydrated ? clientData : defaultData;
 
     const [contagionWeights, setContagionWeights] = useState({} as ContagionWeights);
 
@@ -60,11 +61,7 @@ export default function Contagion() {
     }, [contagionWeights, data]);
 
     const [client_extra_gh_id, setExtraGHID] = useLocalStorage('extra_gh_id', 1);
-    const [extra_gh_id, setRunTimeExtraGHID] = useState(1);
-
-    useEffect(() => {
-        setRunTimeExtraGHID(client_extra_gh_id);
-    }, [client_extra_gh_id]);
+    const extra_gh_id = hydrated ? client_extra_gh_id : 1;
 
     //GrasshopperAssigned -> BD
     //GrasshopperTotal -> BD

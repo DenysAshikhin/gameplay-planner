@@ -1,5 +1,6 @@
 "use client"
 import React, { useEffect, useState, useRef, useMemo } from 'react';
+import { useHydrated } from '@util/useHydrated';
 
 import Image from 'next/image';
 import useLocalStorage from "use-local-storage";
@@ -25,7 +26,9 @@ export default function Item({
     futureBuy
 }) {
     const [clientUpgradeWeight, setUpgradeWeight] = useLocalStorage(`${map_key}_rep3`, -1);
-    const [upgradeWeight, setRunTimeUpgradeWeight] = useState(-1);
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
+    const upgradeWeight = hydrated ? clientUpgradeWeight : -1;
 
     const [forceShow, setForceShow] = useState(false);
 
@@ -44,7 +47,6 @@ export default function Item({
     const bonus = calc_bonus(star_level, level, isStar);
 
     useEffect(() => {
-        setRunTimeUpgradeWeight(clientUpgradeWeight);
         if (map_key !== 'star') {
             setUpgradeWeights((current_global_weights) => {
 

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from 'react';
+import { useHydrated } from '@util/useHydrated';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { isMobile } from 'mobile-device-detect';
@@ -29,10 +30,9 @@ export default function Home() {
 
   const [userData, setUserData] = useLocalStorage('userData', DefaultSave);
   const [lastUploadClient, setLastUpload] = useLocalStorage('lastUpload', 0);
-  const [lastUpload, setLastUploadRuntime] = useState(0);
-  useEffect(()=>{
-    setLastUploadRuntime(lastUploadClient);
-  }, [lastUploadClient])
+  // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+  const hydrated = useHydrated();
+  const lastUpload = hydrated ? lastUploadClient : 0;
 
 
   const router = useRouter();
@@ -198,10 +198,7 @@ export default function Home() {
     };
   }, [userData]);
 
-  const [mobileMode, setMobileMode] = useState(false);
-  useEffect(() => {
-    setMobileMode(isMobile);
-  }, []);
+  const mobileMode = hydrated && isMobile;
 
   return (
     <div

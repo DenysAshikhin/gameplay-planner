@@ -239,7 +239,9 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
         }
     })
 
-    outpost.LeftToMine = mathHelper.createDecimal(outpost.LeftToMine).toNumber();
+    // Numeric copy instead of mutating the prop; mining math adds LeftToMine as a plain number.
+    const left_to_mine = mathHelper.createDecimal(outpost.LeftToMine).toNumber();
+    const outpost_num = { ...outpost, LeftToMine: left_to_mine };
     let miners = data.MinersCollection[0];//.Locked -> 1 unlocked, 0 lockeds
 
     let miner_list = [];
@@ -267,11 +269,11 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                 miner_img = miner1;
         }
 
-        let current_tick = getMiningTick(data, outpost, inner_miner).toNumber();
+        let current_tick = getMiningTick(data, outpost_num, inner_miner).toNumber();
         let minute_tick = current_tick * 60;
         let hour_tick = current_tick * 3600;
 
-        const inner_left_to_mine = mathHelper.createDecimal(outpost.LeftToMine).toNumber();
+        const inner_left_to_mine = left_to_mine;
 
         let ticks_to_finish = 0;
         let ticks_to_25 = inner_left_to_mine < 25 ? -1 : 0;
@@ -280,7 +282,7 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
 
         const speed_up_mult = 1000;
         for (let i = 0; i < 1; i++) {
-            let outpost_inner = JSON.parse(JSON.stringify(outpost));
+            let outpost_inner = JSON.parse(JSON.stringify(outpost_num));
             outpost_inner.LeftToMine = inner_left_to_mine;
             while (outpost_inner.LeftToMine > 0) {
                 let tick_to_subtract = getMiningTick(data, outpost_inner, inner_miner);
@@ -325,7 +327,7 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
             ticks_to_25: ticks_to_25,
             ticks_to_50: ticks_to_50,
             ticks_to_75: ticks_to_75,
-            left_to_mine: mathHelper.createDecimal(outpost.LeftToMine).toNumber()
+            left_to_mine: left_to_mine
         };
         miner_list.push(return_obj);
     });
@@ -365,7 +367,7 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                             backgroundColor: 'rgba(0,0,0,0.8)'
                         }}
                     >
-                        {`${helper.roundTwoDecimal(outpost.LeftToMine)}%`}
+                        {`${helper.roundTwoDecimal(left_to_mine)}%`}
                     </div>
                 </div>
                 {/* density */}
@@ -414,13 +416,13 @@ export default function OutpostLine({ data, outpost, borderBottom }) {
                         defaultValue={'0%'}
                     >
                         <option value="0">0%</option>
-                        {outpost.LeftToMine > 25 && (
+                        {left_to_mine > 25 && (
                             <option value="25">25%</option>
                         )}
-                        {outpost.LeftToMine > 50 && (
+                        {left_to_mine > 50 && (
                             <option value="50">50%</option>
                         )}
-                        {outpost.LeftToMine > 75 && (
+                        {left_to_mine > 75 && (
                             <option value="75">75%</option>
                         )}
                     </select>

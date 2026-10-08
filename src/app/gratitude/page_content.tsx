@@ -1,7 +1,7 @@
 "use client"
 
 import { isMobile } from 'mobile-device-detect';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import ReactGA from "react-ga4";
 //import { GoogleAdSense } from "next-google-adsense";
 ReactGA.initialize([{
@@ -23,9 +23,7 @@ import donation_cropped from '@images/icons/paper_scroll.svg';
  */
 export default function Expeditions() {
 
-    const [mobileMode, setMobileMode] = useState(false);
     useEffect(() => {
-        setMobileMode(isMobile);
         if (isMobile) {
             setTimeout(() => {
                 const viewport = document.querySelector('meta[name="viewport"]');

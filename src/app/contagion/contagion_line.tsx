@@ -20,6 +20,7 @@ import RefreshIcon from '@images/icons/refresh_lightgray.svg';
 
 import Image, { StaticImageData } from 'next/image';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { useHydrated } from '@util/useHydrated';
 import useLocalStorage from 'use-local-storage';
 import helper from '../util/helper';
 import mathHelper from '../util/math';
@@ -48,10 +49,11 @@ interface ContagionLineProps {
  */
 export default function ContagionLine({ data, contagion, setContagionWeights, gh_amount, extra_gh }: ContagionLineProps) {
     const [clientContagionWeight, setContagionWeight] = useLocalStorage(`contagion_${contagion.ID}_weight`, -1);
-    const [ContagionWeight, setRunTimeContagionWeight] = useState(-1);
-
     const [clientEnableContagion, setEnableContagion] = useLocalStorage(`contagion_${contagion.ID}_enable`, true);
-    const [EnableContagion, setRunTimeEnableContagion] = useState(true);
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
+    const ContagionWeight = hydrated ? clientContagionWeight : -1;
+    const EnableContagion = hydrated ? clientEnableContagion : true;
     const hp_expo = mathHelper.createDecimal(contagion.HPExpo).toNumber();
     let defaultWeight = default_weight_overwrite[contagion.ID] ? default_weight_overwrite[contagion.ID] : helper.roundFiveDecimal(hp_expo);
     //potatoe + class exp nerf
@@ -67,12 +69,6 @@ export default function ContagionLine({ data, contagion, setContagionWeights, gh
     const [forceShow, setForceShow] = useState(false);
 
     useEffect(() => {
-        setRunTimeEnableContagion(clientEnableContagion);
-    }, [clientEnableContagion]);
-
-    useEffect(() => {
-        setRunTimeContagionWeight(clientContagionWeight);
-
         setContagionWeights((current_global_weights: ContagionWeights) => {
             let temp: ContagionWeights = { ...current_global_weights };
 

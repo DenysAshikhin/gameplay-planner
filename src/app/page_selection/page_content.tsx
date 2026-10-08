@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import { useHydrated } from '@util/useHydrated';
 import ReactGA from "react-ga4";
 //import { GoogleAdSense } from "next-google-adsense";
 import PageCard from './page_card';
@@ -28,9 +29,7 @@ ReactGA.initialize([{
  * @returns {*} Computed value or rendered markup produced by PageSelection.
  */
 export default function PageSelection() {
-    const [mobileMode, setMobileMode] = useState(false);
     useEffect(() => {
-        setMobileMode(isMobile);
         if (isMobile) {
             setTimeout(() => {
                 const viewport = document.querySelector('meta[name="viewport"]');
@@ -43,24 +42,16 @@ export default function PageSelection() {
     }, []);
 
     const [clientData, setData] = useLocalStorage('userData', DefaultSave);
-    const [data, setRunTimeData] = useState(DefaultSave);
     const [specialPetTeamSeenClient] = useLocalStorage(
         'specialPetTeamSeen',
         defaultSpecialPetTeamSeen,
     );
-    const [specialPetTeamSeen, setRunTimeSpecialPetTeamSeen] = useState(
-        defaultSpecialPetTeamSeen,
-    );
-
-    useEffect(() => {
-        setRunTimeData(clientData);
-    }, [clientData]);
-    useEffect(() => {
-        setRunTimeSpecialPetTeamSeen({
-            ...defaultSpecialPetTeamSeen,
-            ...specialPetTeamSeenClient,
-        });
-    }, [specialPetTeamSeenClient]);
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
+    const data = hydrated ? clientData : DefaultSave;
+    const specialPetTeamSeen = hydrated
+        ? { ...defaultSpecialPetTeamSeen, ...specialPetTeamSeenClient }
+        : defaultSpecialPetTeamSeen;
 
     const chargesMax = (data.CurrentCardCharge === data.MaxCardCharge) && (data.MaxCardCharge !== 0) && (data.AscensionCount >= 6);
     const petsNeedsAttention =

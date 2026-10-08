@@ -75,7 +75,7 @@ const create_in_content_flex = function () {
 
 
 import helper from '../util/helper';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 /**
  * Mounts advertisement placeholders on the page and injects supporting scripts
  * once device type is detected and the DOM containers are available.
@@ -85,11 +85,7 @@ import { useRef, useState, useEffect } from 'react';
 export default function Ad_Comp({ responsiveViewport = false }: { responsiveViewport?: boolean }) {
     const setup_started = useRef(false) // gets assigned to a root node
 
-    const [mobileMode, setMobileMode] = useState(false);
-    const [mobileSet, setMobileSet] = useState(false);
     useEffect(() => {
-        setMobileMode(isMobile);
-        setMobileSet(true);
         if (isMobile && !responsiveViewport) {
             setTimeout(() => {
                 const viewport = document.querySelector('meta[name="viewport"]');
@@ -105,7 +101,6 @@ export default function Ad_Comp({ responsiveViewport = false }: { responsiveView
 
     useEffect(() => {
 
-        if (!mobileSet) return;
         if (setup_started.current) return;
 
         let holder_div = document.getElementsByTagName('head')[0];
@@ -180,7 +175,7 @@ export default function Ad_Comp({ responsiveViewport = false }: { responsiveView
 
         return;
 
-    }, [mobileSet]);
+    }, []);
 
     return <></>
 }

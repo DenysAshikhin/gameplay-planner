@@ -2,6 +2,7 @@
 
 import { isMobile } from "mobile-device-detect";
 import { useState, useEffect } from "react";
+import { useHydrated } from "@util/useHydrated";
 import ReactGA from "react-ga4";
 import helper from "../util/helper";
 ReactGA.initialize([
@@ -29,9 +30,7 @@ import Link from "next/link";
  * saved data loading, and rendering the trade lists with helper context.
  */
 export default function Outposts() {
-  const [mobileMode, setMobileMode] = useState(false);
   useEffect(() => {
-    setMobileMode(isMobile);
     if (isMobile) {
       setTimeout(() => {
         const viewport = document.querySelector('meta[name="viewport"]');
@@ -46,11 +45,9 @@ export default function Outposts() {
   const [forceRefresh, setForceRefresh] = useState(1);
 
   const [clientData, setData] = useLocalStorage("userData", DefaultSave);
-  const [data, setRunTimeData] = useState(DefaultSave);
-
-  useEffect(() => {
-    setRunTimeData(clientData);
-  }, [clientData]);
+  // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+  const hydrated = useHydrated();
+  const data = hydrated ? clientData : DefaultSave;
 
   //OutpostsCollection -> array
   //Deal -> current deals

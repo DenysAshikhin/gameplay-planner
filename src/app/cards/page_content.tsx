@@ -1,10 +1,10 @@
 "use client"
 
 
-import { isMobile } from 'mobile-device-detect';
 import './card.css';
 import './page.css';
 import { useState, useEffect } from 'react';
+import { useHydrated } from '@util/useHydrated';
 
 import ReactGA from "react-ga4";
 //import { GoogleAdSense } from "next-google-adsense";
@@ -61,9 +61,6 @@ interface CardCardProps {
     weightMap,
     i,
     applyWeights,
-    cardMap,
-    setCardMap,
-    resetWeights,
     cardWeightInner,
     cardWeight,
     setCardWeightNew,
@@ -71,20 +68,10 @@ interface CardCardProps {
     key,
 }
 
-const CardCard = ({
-    vertical,
-    displayMode,
-    bonusMode,
-    data,
-    card,
-    i,
-    cardMap,
-    setCardMap,
-    resetWeights,
-    cardWeight,
-    setCardWeightNew,
-}: Partial<CardCardProps>) => {
-
+/**
+ * Computes a card's current/charged bonus stats; unfound cards keep the -1 placeholders.
+ */
+const calcCardStats = (card, data, cardWeight) => {
     const {
         // CurrentExp,
         // ExpNeeded,
@@ -101,150 +88,122 @@ const CardCard = ({
 
     const finalWeight = cardWeight === -1 ? defaultWeight : cardWeight;
 
-    const [finalAfter, setFinalAfter] = useState(mathHelper.createDecimal(-1));
-    const [finalBefore, setFinalBefore] = useState(mathHelper.createDecimal(-1));
-    const [flatIncrease, setFlatIncrease] = useState(mathHelper.createDecimal(-1));
-    const [percIncrease, setPercentIncrease] = useState(mathHelper.createDecimal(-1));
-    const [weightIncrease, setWeightIncrease] = useState(mathHelper.createDecimal(-1));
-    const [loggedWeightIncrease, setLoggedWeightIncrease] = useState(mathHelper.createDecimal(-1));
-    const [finalTemp, setFinalTemp] = useState(mathHelper.createDecimal(-1));
+    if (Found === 0) {
+        return {
+            defaultWeight,
+            finalWeight,
+            finalAfter: mathHelper.createDecimal(-1),
+            finalBefore: mathHelper.createDecimal(-1),
+            flatIncrease: mathHelper.createDecimal(-1),
+            percIncrease: mathHelper.createDecimal(-1),
+            weightIncrease: mathHelper.createDecimal(-1),
+            loggedWeightIncrease: mathHelper.createDecimal(-1),
+            finalTemp: mathHelper.createDecimal(-1),
+        };
+    }
 
-    const [refreshMath, setRefreshMath] = useState(true);
+    let permValueBefore = mathHelper.createDecimal(PowerPermaBD);
+    let perm_empty = false;
+    if (permValueBefore.equals(mathHelper.createDecimal(0))) {
+        perm_empty = true;
+        permValueBefore = mathHelper.createDecimal(0.000000001);
+    }
+    let tempValueBefore = mathHelper.createDecimal(PowerTempBD);
+    let temp_empty = false;
+    if (tempValueBefore.equals(mathHelper.createDecimal(0))) {
+        temp_empty = true;
+        tempValueBefore = mathHelper.createDecimal(0.00000001);
+    }
 
-    useEffect(() => {
-        setRefreshMath(false);
-        if (Found === 0) {
-            if (setCardMap)
-                setCardMap((e) => {
-                    if (!e[ID]) {
-                        return e;
-                    }
-                    let tempy = { ...e };
-                    delete tempy[ID]
-                    return tempy;
-                })
-            return;
-        }
+    let tempValueAfter = mathHelper.multiplyDecimal(tempValueBefore, (1 - ChargeTransfertPowerTemp));
 
-        let permValueBefore = mathHelper.createDecimal(PowerPermaBD);
-        let perm_empty = false;
-        if (permValueBefore.equals(mathHelper.createDecimal(0))) {
-            perm_empty = true;
-            permValueBefore = mathHelper.createDecimal(0.000000001);
-        }
-        let tempValueBefore = mathHelper.createDecimal(PowerTempBD);
-        let temp_empty = false;
-        if (tempValueBefore.equals(mathHelper.createDecimal(0))) {
-            temp_empty = true;
-            tempValueBefore = mathHelper.createDecimal(0.00000001);
-        }
-
-        let permValueAfter = mathHelper.addDecimal(permValueBefore,
-            mathHelper.multiplyDecimal(tempValueBefore, ChargeTransfertPowerPerma)
-        );
-        let tempValueAfter = mathHelper.multiplyDecimal(tempValueBefore, (1 - ChargeTransfertPowerTemp));
-
-        let tempBonusBefore = tempPowerBonusFormula[ID](tempValueBefore);
-        let permBonusBefore = permPowerBonusFormula[ID](permValueBefore);
+    let tempBonusBefore = tempPowerBonusFormula[ID](tempValueBefore);
+    let permBonusBefore = permPowerBonusFormula[ID](permValueBefore);
 
 
-        let level_mult = 0.02;
-        
-        if (ID == 38 || ID == 39) {//only sweet potatoe for now
-            level_mult = 0.0025;
-        }
-        if (ID == 40 || ID == 41) {//only sweet potatoe for now
-            level_mult = 0.001;
-        }
-        
+    let level_mult = 0.02;
 
-        let finalBefore = mathHelper.multiplyDecimal(
-            mathHelper.subtractDecimal(
-                mathHelper.multiplyDecimal(tempBonusBefore, permBonusBefore),
-                1
-            ),
-            ((1.0 + Level * level_mult) * 100)
-        );
+    if (ID == 38 || ID == 39) {//only sweet potatoe for now
+        level_mult = 0.0025;
+    }
+    if (ID == 40 || ID == 41) {//only sweet potatoe for now
+        level_mult = 0.001;
+    }
 
-        let temp1 = tempPowerBonusFormula[ID](mathHelper.multiplyDecimal(tempValueBefore, (1.0 - ChargeTransfertPowerTemp)))
-        let temp2 = permPowerBonusFormula[ID](
-            mathHelper.addDecimal(permValueBefore, mathHelper.multiplyDecimal(tempValueBefore, ChargeTransfertPowerPerma))
-        )
-        let finalAfter =
+
+    let finalBefore = mathHelper.multiplyDecimal(
+        mathHelper.subtractDecimal(
+            mathHelper.multiplyDecimal(tempBonusBefore, permBonusBefore),
+            1
+        ),
+        ((1.0 + Level * level_mult) * 100)
+    );
+
+    let temp1 = tempPowerBonusFormula[ID](mathHelper.multiplyDecimal(tempValueBefore, (1.0 - ChargeTransfertPowerTemp)))
+    let temp2 = permPowerBonusFormula[ID](
+        mathHelper.addDecimal(permValueBefore, mathHelper.multiplyDecimal(tempValueBefore, ChargeTransfertPowerPerma))
+    )
+    let finalAfter =
+        mathHelper.multiplyDecimal(
+            mathHelper.subtractDecimal(mathHelper.multiplyDecimal(temp1, temp2), 1),
+            (1.0 + Level * level_mult) * 100);
+    if (temp_empty && perm_empty) {
+        finalBefore = mathHelper.createDecimal(0);
+        finalAfter = mathHelper.createDecimal(0);
+    }
+
+    let percIncrease = mathHelper.divideDecimal(finalAfter, finalBefore);
+    let flatIncrease = mathHelper.subtractDecimal(finalAfter, finalBefore);
+    let weightIncrease = mathHelper.multiplyDecimal(mathHelper.divideDecimal(mathHelper.subtractDecimal(finalAfter, finalBefore), finalBefore), finalWeight);
+
+    let loggedWeightIncrease = finalBefore.greaterThan(finalAfter) ? mathHelper.createDecimal(-1) :
+        mathHelper.multiplyDecimal(
             mathHelper.multiplyDecimal(
-                mathHelper.subtractDecimal(mathHelper.multiplyDecimal(temp1, temp2), 1),
-                (1.0 + Level * level_mult) * 100);
-        if (temp_empty && perm_empty) {
-            finalBefore = mathHelper.createDecimal(0);
-            finalAfter = mathHelper.createDecimal(0);
-        }
+                mathHelper.subtractDecimal(
+                    mathHelper.logDecimal(mathHelper.addDecimal(finalAfter, 1), 10),
+                    mathHelper.logDecimal(mathHelper.addDecimal(finalBefore, 1), 10)
+                ),
+                mathHelper.divideDecimal(finalWeight, sumWeight)
+            )
+            , 100
+            // finalWeight
+        );
 
-        let percIncrease = mathHelper.divideDecimal(finalAfter, finalBefore);
-        let flatIncrease = mathHelper.subtractDecimal(finalAfter, finalBefore);
-        let weightIncrease = mathHelper.multiplyDecimal(mathHelper.divideDecimal(mathHelper.subtractDecimal(finalAfter, finalBefore), finalBefore), finalWeight);
+    return {
+        defaultWeight,
+        finalWeight,
+        finalAfter,
+        finalBefore,
+        flatIncrease,
+        percIncrease,
+        weightIncrease,
+        loggedWeightIncrease,
+        finalTemp: tempValueAfter,
+    };
+}
 
-        let loggedWeightIncrease = finalBefore.greaterThan(finalAfter) ? mathHelper.createDecimal(-1) :
-            mathHelper.multiplyDecimal(
-                mathHelper.multiplyDecimal(
-                    mathHelper.subtractDecimal(
-                        mathHelper.logDecimal(mathHelper.addDecimal(finalAfter, 1), 10),
-                        mathHelper.logDecimal(mathHelper.addDecimal(finalBefore, 1), 10)
-                    ),
-                    mathHelper.divideDecimal(finalWeight, sumWeight)
-                )
-                , 100
-                // finalWeight
-            );
-
-        setFinalTemp(tempValueAfter);
-        setFinalAfter(finalAfter);
-        setFinalBefore(finalBefore);
-        setWeightIncrease(weightIncrease);
-        setFlatIncrease(flatIncrease);
-        setPercentIncrease(percIncrease);
-        setLoggedWeightIncrease(loggedWeightIncrease);
-
-        if (resetWeights !== -3) {
-            if (!(ID in cardMap)) {
-                setCardMap((e) => {
-                    let tempy = { ...e };
-                    tempy[ID] = {
-                        ID: ID, finalAfter: finalAfter,
-                        percIncrease: percIncrease,
-                        flatIncrease: flatIncrease,
-                        weightIncrease: weightIncrease,
-                        loggedWeightIncrease: loggedWeightIncrease,
-                        weight: finalWeight
-                    };
-                    return tempy;
-                })
-            } else if (!cardMap[ID]?.finalAfter.equals(finalAfter) || !cardMap[ID]?.weightIncrease.equals(weightIncrease)) {
-                setCardMap((e) => {
-                    let tempy = { ...e };
-                    tempy[ID] = {
-                        ID: ID, finalAfter: finalAfter, percIncrease: percIncrease,
-                        flatIncrease: flatIncrease,
-                        weightIncrease: weightIncrease,
-                        loggedWeightIncrease: loggedWeightIncrease,
-                        weight: finalWeight
-                    };
-                    return tempy;
-                })
-            }
-
-        }
-
-
-    }, [cardMap, finalWeight, ChargeTransfertPowerPerma, ChargeTransfertPowerTemp, setCardMap,
-        cardWeight, setCardWeightNew, sumWeight,
-        resetWeights,
-        ID,
-        Level,
-        PowerPermaBD,
-        PowerTempBD,
-        refreshMath,
-        Found
-    ])
+const CardCard = ({
+    vertical,
+    displayMode,
+    bonusMode,
+    data,
+    card,
+    i,
+    cardWeight,
+    setCardWeightNew,
+}: Partial<CardCardProps>) => {
+    const { ID } = card;
+    const {
+        defaultWeight,
+        finalWeight,
+        finalAfter,
+        finalBefore,
+        flatIncrease,
+        percIncrease,
+        weightIncrease,
+        loggedWeightIncrease,
+        finalTemp,
+    } = calcCardStats(card, data, cardWeight);
 
 
     let displayTotalsRatio = 0;
@@ -406,7 +365,6 @@ const CardCard = ({
                                             return;
                                         }
                                         setCardWeightNew(x);
-                                        setRefreshMath(true);
 
                                         ReactGA.event({
                                             category: "card_interaction",
@@ -646,11 +604,7 @@ const CalcReinc = function (data, reincCardCharges?: any, skipAscensions: number
  * @returns {*} Computed value or rendered markup produced by Cards.
  */
 export default function Cards() {
-    // Note: mobileMode is set but not used in this file (isMobile is used directly instead)
-    // Kept for consistency with other page components where it is used for conditional styling
-    const [mobileMode, setMobileMode] = useState(false);
     useEffect(() => {
-        setMobileMode(isMobile);
         // Other pages force width=1200 for their non-responsive layout.
         // Reset to device-width so our responsive CSS works correctly.
         const viewport = document.querySelector('meta[name="viewport"]');
@@ -660,56 +614,34 @@ export default function Cards() {
     }, []);
 
     const [clientData] = useLocalStorage('userData', DefaultSave);
-    const [data, setRunTimeData] = useState(DefaultSave);
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
+    const data = hydrated ? clientData : DefaultSave;
 
 
     const [weightMap] = useState(DefaultWeightMap);
-    const [cardMap, setCardMap] = useState({})
-    const [resetCardWeights, setResetCardWeights] = useState(-1);
 
     const [numReincCharges, setNumReincCharges] = useState(1);
     const [skipAscensions, setSkipAscensions] = useState(0);
 
-    const [newCardWeights, setNewCardWeightsRunTime] = useState(defaultWeights)
     const [newCardWeightsClient, setNewCardWeights] = useLocalStorage('newCardWeights', defaultWeights)
+    //Fixes issues with outdated caches
+    const newCardWeights = hydrated && newCardWeightsClient[40] ? newCardWeightsClient : defaultWeights;
 
     useEffect(() => {
-        //Fixes issues with outdated caches
         if (!newCardWeightsClient[40]) {
-            setNewCardWeightsRunTime(defaultWeights);
-            return setNewCardWeights(defaultWeights);
+            setNewCardWeights(defaultWeights);
         }
-        setNewCardWeightsRunTime(newCardWeightsClient);
     }, [newCardWeightsClient, setNewCardWeights])
 
     const { CardsCollection } = data;
 
-    useEffect(() => {
-        if (resetCardWeights > 10) {
-            setResetCardWeights(-2);
-        }
-    }, [resetCardWeights]);
-
-    useEffect(() => {
-        setRunTimeData(clientData);
-
-        let num = Math.random() * 1000 + 20;
-        setResetCardWeights(num);
-    }, [clientData]);
-
     //current, future, % gain
     const [clientDisplayMode, setDisplayMode] = useLocalStorage('displayModeCards', 'current');
-    const [displayMode, setRunTimeDisplayMode] = useState('current');
-
-    useEffect(() => {
-        setRunTimeDisplayMode(clientDisplayMode);
-    }, [clientDisplayMode]);
+    const displayMode = hydrated ? clientDisplayMode : 'current';
 
     const [clientHideUnfound, setHideUnfound] = useLocalStorage('hideUnfoundCards', true);
-    const [hideUnfound, setRunTimeHideUnfound] = useState(true);
-    useEffect(() => {
-        setRunTimeHideUnfound(clientHideUnfound);
-    }, [clientHideUnfound]);
+    const hideUnfound = hydrated ? clientHideUnfound : true;
 
     if (!data.PetsSpecial[74]) {
         return (
@@ -776,9 +708,8 @@ export default function Cards() {
                         return temp;
                     })
                 }}
-                resetWeights={resetCardWeights}
                 bonusMode={displayMode}//what bonus to show, current, future, % gain etc
-                displayMode='original' cardMap={cardMap} setCardMap={setCardMap} data={data}
+                displayMode='original' data={data}
                 i={index_overwrite === -1 ? index : index_overwrite}
                 // i={i}
                 card={cardsById[CARD_DISPLAY_IDS[i]]} weightMap={weightMap} classes={classes} applyWeights={true}
@@ -786,11 +717,14 @@ export default function Cards() {
         )
     }
 
-    let baseCardArr = [];
-    Object.values(cardMap).forEach((inner_card: any) => {
-        if (!cardsById[inner_card.ID]) return;
-        baseCardArr.push(inner_card);
-    })
+    // Stats of every displayed found card, keyed by ID so Object.values keeps ascending-ID order.
+    let cardMap: { [id: number]: ReturnType<typeof calcCardStats> & { ID: number } } = {};
+    CARD_DISPLAY_IDS.forEach((id) => {
+        const card = cardsById[id];
+        if (!card || card.Found === 0) return;
+        cardMap[id] = { ID: id, ...calcCardStats(card, data, newCardWeights[id]) };
+    });
+    let baseCardArr = Object.values(cardMap);
     let topPercIncrease = baseCardArr.sort((a, b) => {
         let res = b.percIncrease.greaterThan(a.percIncrease) ? 1 : -1;
         return res;
@@ -804,7 +738,7 @@ export default function Cards() {
                 </div>
                 <CardCard
                     cardWeight={newCardWeights[value.ID]}
-                    resetWeights={-3} displayMode='perc' vertical={true} cardMap={cardMap} setCardMap={null} data={data}
+                    displayMode='perc' vertical={true} data={data}
                     i={index} card={cardsById[value.ID]} weightMap={weightMap} classes={classes}
                     key={`${index}-perc`} />
             </div>
@@ -819,7 +753,7 @@ export default function Cards() {
                 </div>
                 <CardCard
                     cardWeight={newCardWeights[value.ID]}
-                    resetWeights={-3} displayMode='xgain' vertical={true} cardMap={cardMap} setCardMap={null} data={data}
+                    displayMode='xgain' vertical={true} data={data}
                     i={index} card={cardsById[value.ID]} weightMap={weightMap} classes={classes}
                     key={`${index}-perc`} />
             </div>
@@ -847,7 +781,7 @@ export default function Cards() {
 
     let loggedWeightIncrease = baseCardArr.sort((b, a) => {
         //Applicable starting ascension 15: special handling of the reincarnation card.
-        if(clientData.AscensionCount > 14) {
+        if(data.AscensionCount > 14) {
             //Sort reinc card to the end, if a charge is not enough to ascend. 
             if(a.ID === REINCARNATIONEXP && futureReincLevel < requiredReincLevel) {
                 return -1;
@@ -876,7 +810,7 @@ export default function Cards() {
                 </div>
                 <CardCard
                     cardWeight={newCardWeights[value.ID]}
-                    resetWeights={-3} displayMode='logged' vertical={true} cardMap={cardMap} setCardMap={null}
+                    displayMode='logged' vertical={true}
                     data={data} i={index} card={cardsById[value.ID]} weightMap={weightMap} classes={classes}
                     key={`${index}-perc`} />
             </div>
@@ -896,11 +830,8 @@ export default function Cards() {
                 </div>
                 <CardCard
                     cardWeight={newCardWeights[value.ID]}
-                    resetWeights={-3}
                     displayMode='weight'
                     vertical={true}
-                    cardMap={cardMap}
-                    setCardMap={null}
                     data={data}
                     i={index}
                     card={cardsById[value.ID]}

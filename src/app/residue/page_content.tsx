@@ -2,6 +2,7 @@
 
 import { isMobile } from "mobile-device-detect";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useHydrated } from "@util/useHydrated";
 import ReactGA from "react-ga4";
 import "./page.css";
 //import { GoogleAdSense } from "next-google-adsense";
@@ -44,16 +45,9 @@ const ResidueCard = ({
 }) => {
   // const weight = params.weight(asc_level);
   const [clientWeight, setClientWeight] = useLocalStorage(`${params.label}_residue_weight`, -1);
-  const [runTimeWeight, setRunTimeWeight] = useState(params.weight(data.AscensionCount));
-
-  useEffect(() => {
-    // console.log(`useefect1`)
-    if (clientWeight === -1) {
-      setRunTimeWeight(defaultWeight);
-    } else {
-      setRunTimeWeight(clientWeight);
-    }
-  }, [data.AscensionCount, clientWeight, defaultWeight]);
+  // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+  const hydrated = useHydrated();
+  const runTimeWeight = hydrated && clientWeight !== -1 ? clientWeight : defaultWeight;
 
   //Whenever the runtime weight is updated, update the weight map in parent component so it can recalculate to purchase
   useEffect(() => {
@@ -347,9 +341,7 @@ export default function Residue() {
     shift_ads();
   }, []);
 
-  const [mobileMode, setMobileMode] = useState(false);
   useEffect(() => {
-    setMobileMode(isMobile);
     if (isMobile) {
       setTimeout(() => {
         const viewport = document.querySelector('meta[name="viewport"]');

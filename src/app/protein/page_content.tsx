@@ -1,7 +1,8 @@
 "use client"
 
 import { isMobile } from 'mobile-device-detect';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { useHydrated } from '@util/useHydrated';
 import ReactGA from "react-ga4";
 //import { GoogleAdSense } from "next-google-adsense";
 import { BonusMap } from '../util/itemMapping';
@@ -30,7 +31,6 @@ ReactGA.initialize([{
 }]);
 
 
-
 /**
  * Protein provides the core implementation for the Protein routine used in this module.
  *
@@ -48,9 +48,7 @@ export default function Protein() {
     }, [])
 
 
-    const [mobileMode, setMobileMode] = useState(false);
     useEffect(() => {
-        setMobileMode(isMobile);
         if (isMobile) {
             setTimeout(() => {
                 const viewport = document.querySelector('meta[name="viewport"]');
@@ -62,20 +60,19 @@ export default function Protein() {
         }
     }, []);
     const [clientData, setData] = useLocalStorage('userData', DefaultSave);
-    const [data, setRunTimeData] = useState(DefaultSave);
-    const [assemblyBonuses, setAssemblyBonuses] = useState(-1);
-
-    useEffect(() => {
-        setRunTimeData(clientData);
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
+    const data = hydrated ? clientData : DefaultSave;
+    const assemblyBonuses = useMemo(() => {
+        if (!hydrated) return -1;
         let tempMap = {};
         clientData.AssemblerCollection.forEach((val) => {
             val.BonusList.forEach((inner_val) => {
                 tempMap[inner_val.ID] = true;
             })
         })
-        setAssemblyBonuses(tempMap as any);
-
-    }, [clientData]);
+        return tempMap;
+    }, [hydrated, clientData]);
 
 
     const [currentWeights, setCurrentWeights] = useState({});
