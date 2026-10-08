@@ -3,7 +3,6 @@ import mathHelper from '../util/math';
 import generalHelper from '../util/helper';
 
 
-// eslint-disable-next-line no-restricted-globals
 /**
  * Worker entry point that evaluates farming combinations on a background
  * thread, normalizing decimal inputs and returning best production scenarios
@@ -239,7 +238,6 @@ self.onmessage = ({ data: { data, id, data1 } }) => {
             }
 
             if (counter % updateCounter === 0) {
-                // eslint-disable-next-line no-restricted-globals
                 self.postMessage({
                     update: true,
                     temp: temp,
@@ -247,13 +245,11 @@ self.onmessage = ({ data: { data, id, data1 } }) => {
                 })
             }
         }
-        // eslint-disable-next-line no-restricted-globals
         self.postMessage({
             update: true,
             updateAmount: counterMax
         })
 
-        // eslint-disable-next-line no-restricted-globals
         self.postMessage({
             success: true,
             mode: mode,

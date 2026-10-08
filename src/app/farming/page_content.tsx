@@ -5,6 +5,7 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import Image from 'next/image';
 
 import useLocalStorage from "use-local-storage";
+import { useHydrated } from '@util/useHydrated';
 import MouseOverPopover from "../util/Tooltip";
 import FarmingPlant from './FarmPlant';
 import helper from "../util/helper";
@@ -94,6 +95,26 @@ function splitArrayIndices(arr, x) {
     return indices;
 }
 
+const DEFAULT_PLANT_AUTOS = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+
+// Stored plants were previously mutated in place, so only a plant's first pass read its own elapsedTime.
+const processedPlants = new WeakSet<object>();
+
+/** Shifts a decimal down by `diff` orders of magnitude so graph values stay within JS number range. */
+function reduceExponent(value: { toString(): string }, diff: number): number {
+    const reduced = mathHelper.createDecimal(value.toString());
+    reduced.exponent -= diff;
+    return reduced.toNumber();
+}
+
+function reduceProduction<T extends { originalProduction: { toString(): string } }>(points: T[], diff: number) {
+    return points.map((cur) => ({ ...cur, production: reduceExponent(cur.originalProduction, diff) }));
+}
+
+function reduceFries<T extends { originalFry: { toString(): string } }>(points: T[], diff: number) {
+    return points.map((cur) => ({ ...cur, fries: reduceExponent(cur.originalFry, diff) }));
+}
+
 
 /**
  * Renders the farming planner dashboard, initializing client-side state for
@@ -102,9 +123,9 @@ function splitArrayIndices(arr, x) {
  * @returns {JSX.Element} Farming optimization layout with configuration controls.
  */
 const FarmingLanding = () => {
-    const [mobileMode, setMobileMode] = useState(false);
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
     useEffect(() => {
-        setMobileMode(isMobile);
         if (isMobile) {
             setTimeout(() => {
                 const viewport = document.querySelector('meta[name="viewport"]');
@@ -116,79 +137,42 @@ const FarmingLanding = () => {
         }
     }, []);
     const [clientData, setData] = useLocalStorage('userData', DefaultSave);
-    const [data, setRunTimeData] = useState(DefaultSave);
-
-    useEffect(() => {
-        setRunTimeData(clientData);
-    }, [clientData]);
+    const data = hydrated ? clientData : DefaultSave;
 
     const [customMultipliers, setCustomMultipliers] = useState([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
     const [futureTime, setFutureTime] = useState(0.01);
     const [plantAutos, setPlantAutos] = useLocalStorage("plantAutos", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
-    const [plantAutosClient, setPlantAutosClient] = useState([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
-    useEffect(() => {
-        setPlantAutosClient(plantAutos);
-
-    }, [plantAutos]);
+    const plantAutosClient = hydrated ? plantAutos : DEFAULT_PLANT_AUTOS;
 
     const [plantTimes, setPlantTimes] = useLocalStorage("plantTimes", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-    const [plantTimesClient, setPlantTimesClient] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-    useEffect(() => {
-        setPlantTimesClient(plantTimes);
-
-    }, [plantTimes]);
 
     const needFlickerLog = useRef(false);
 
     const secondsHour = 3600;
     const farmCalcStarted = useRef({});
     const farmTotals = useRef([]);
-    // const [numThreads, setNumThreads] = useState(8);
-    const [numThreads, setNumThreadsRunTime] = useState(8);
     const [clientNumThreads, setNumThreads] = useLocalStorage("numThreads", 8);
-    useEffect(() => {
-        setNumThreadsRunTime(clientNumThreads);
-    }, [clientNumThreads]);
+    const numThreads = hydrated ? clientNumThreads : 8;
 
-
-    const [openedInstructionsRunTime, setOpenedInstructionsRunTime] = useState(true);
     const [clientOpenedInstructions, setOpenedInstructions] = useLocalStorage("openedInstructions", false);
-    useEffect(() => {
-        setOpenedInstructionsRunTime(clientOpenedInstructions);
-    }, [clientOpenedInstructions]);
+    const openedInstructionsRunTime = hydrated ? clientOpenedInstructions : true;
 
-
-    const [yScale, setYScaleRunTime] = useState('log');
     const [yScaleClient, setYScale] = useLocalStorage("yScale", 'log');
-    useEffect(() => {
-        setYScaleRunTime(yScaleClient);
-    }, [yScaleClient]);
+    const yScale = hydrated ? yScaleClient : 'log';
 
-    const [timeStepMode, setTimeStepModeRunTime] = useState(false);
     const [timeStepModeClient, setTimeStepMode] = useLocalStorage("timeStepMode", false);
-    useEffect(() => {
-        setTimeStepModeRunTime(timeStepModeClient);
-    }, [timeStepModeClient]);
+    const timeStepMode = hydrated ? timeStepModeClient : false;
 
-    const [showFries, setShowFriesRunTime] = useState(true);
     const [showFriesClient, setShowFries] = useLocalStorage("showFries", true);
-    useEffect(() => {
-        setShowFriesRunTime(showFriesClient);
-    }, [showFriesClient])
+    const showFries = hydrated ? showFriesClient : true;
 
-    const [showHP, setShowHPRunTime] = useState(true);
     const [showHPClient, setShowHP] = useLocalStorage("showHP", true);
-    useEffect(() => {
-        setShowHPRunTime(showHPClient);
-    }, [showHPClient]);
+    const showHP = hydrated ? showHPClient : true;
 
     const [calcedFutureTime, setCalcedFutureTime] = useState(futureTime);//Used to lock in for pic displaying what future time what used when calculating
 
-    const [numSimulatedAutos, setNumSimulatedAutosRunTime] = useState(data.FarmingShopAutoPlotBought);
-    const [numSimulatedAutosClient, setNumSimulatedAutos] = useLocalStorage("numSimulatedAutos", data.FarmingShopAutoPlotBought);
-    useEffect(() => {
-        setNumSimulatedAutosRunTime(numSimulatedAutosClient);
-    }, [numSimulatedAutosClient]);
+    const [numSimulatedAutosClient, setNumSimulatedAutos] = useLocalStorage("numSimulatedAutos", DefaultSave.FarmingShopAutoPlotBought);
+    const numSimulatedAutos = hydrated ? numSimulatedAutosClient : DefaultSave.FarmingShopAutoPlotBought;
 
     const [farmCalcProgress, setFarmCalcProgress] = useState({ current: 0, max: 0 });
     const [bestPlantCombo, setBestPlantCombo] = useState([] as any);//holds the best production, total made, pic and pic% after a calculation
@@ -197,23 +181,15 @@ const FarmingLanding = () => {
         return {}
     }, []);//same as above, but used to make the graph update during the loading
 
-    const [autoBuyPBC, setAutoBuyPBCRunTime] = useState(data.ASCFarmingShopAutoPage1 === 1);
-    const [autoBuyPBCClient, setAutoBuyPBC] = useLocalStorage("autoBuyPBC", data.ASCFarmingShopAutoPage1 === 1);
-    useEffect(() => {
-        setAutoBuyPBCRunTime(autoBuyPBCClient);
-    }, [autoBuyPBCClient]);
+    const defaultAutoBuyPBC = DefaultSave.ASCFarmingShopAutoPage1 === 1;
+    const [autoBuyPBCClient, setAutoBuyPBC] = useLocalStorage("autoBuyPBC", defaultAutoBuyPBC);
+    const autoBuyPBC = hydrated ? autoBuyPBCClient : defaultAutoBuyPBC;
 
-    const [lockCustomAuto, setLockCustomAutoRunTime] = useState(false);
     const [lockCustomAutoClient, setLockCustomAuto] = useLocalStorage("lockCustomAuto", false);
-    useEffect(() => {
-        setLockCustomAutoRunTime(lockCustomAutoClient);
-    }, [lockCustomAutoClient]);
+    const lockCustomAuto = hydrated ? lockCustomAutoClient : false;
 
-    const [forceRankPotion, setForceRankPotionRunTime] = useState(false);
     const [forceRankPotionClient, setForceRankPotion] = useLocalStorage("forceRankPotion", false);
-    useEffect(() => {
-        setForceRankPotionRunTime(forceRankPotionClient);
-    }, [forceRankPotionClient]);
+    const forceRankPotion = hydrated ? forceRankPotionClient : false;
 
     const [calcAFK, setCalcAFK] = useState(false);
     const [calcStep, setCalcStep] = useState(false);
@@ -226,10 +202,14 @@ const FarmingLanding = () => {
     const [duration, setDuration] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
     const plantAutosKey = plantAutosClient.join(',');
 
-    useEffect(() => {
+    // Clear the no-valid-run messages whenever a calculation input changes.
+    const messageInputs = [futureTime, numSimulatedAutos, autoBuyPBC, lockCustomAuto, forceRankPotion, plantAutosKey];
+    const [prevMessageInputs, setPrevMessageInputs] = useState(messageInputs);
+    if (messageInputs.some((value, i) => !Object.is(value, prevMessageInputs[i]))) {
+        setPrevMessageInputs(messageInputs);
         setAfkNoValidMessage('');
         setStepNoValidMessage('');
-    }, [futureTime, numSimulatedAutos, autoBuyPBC, lockCustomAuto, forceRankPotion, plantAutosKey]);
+    }
 
     let petPlantCombo = 1;
     let contagionPlantEXP = 1;
@@ -392,10 +372,10 @@ const FarmingLanding = () => {
 
         //
         for (let i = 0; i < plants.length; i++) {
-            let plant = plants[i];
-            if (plant.Locked === 0) continue;
-
-
+            let source = plants[i];
+            if (source.Locked === 0) continue;
+            let plant = { ...source, elapsedTime: processedPlants.has(source) ? 0 : source.elapsedTime };
+            processedPlants.add(source);
 
             plant.prestige = picPlants[i];
 
@@ -423,8 +403,6 @@ const FarmingLanding = () => {
 
 
     const [calcDone, setCalcDone] = useState(true);
-    const [expDiff, setExpDiff] = useState(0);
-    const [expDiffFry, setExpDiffFry] = useState(0);
 
     let tempFuture = useMemo(() => {
         // console.log(`calcing`);
@@ -486,17 +464,15 @@ const FarmingLanding = () => {
         [numSimulatedAutos, finalPlants, modifiers, futureTime, plantAutosClient, data.GrasshopperCollection, secondsHour, timeStepMode, plantTimes]);
 
     //Go through all datapoints, find highest exp, and reduce it for all equally if necessary so JS doesn't break
-    const graphObjects: any = useMemo(() => {
+    const [expDiff, expDiffFry] = useMemo(() => {
         // console.log(`updating EXPDIFF`);
         if (!data.GrasshopperCollection) {
-            return [];
+            return [0, 0];
         }
         const maxExp = 300;
         let currMaxExp = 0;
-        let diff_exp = 0;
 
         let currMaxExpFry = 0;
-        let diff_expFry = 0;
 
         // Go over all the custom input data points first
         for (let i = 0; i < tempFuture.dataPointsPotatoes.length; i++) {
@@ -554,76 +530,33 @@ const FarmingLanding = () => {
         }
 
 
-        diff_exp = currMaxExp > maxExp ? currMaxExp - maxExp : 0;
-        diff_expFry = currMaxExpFry > maxExp ? currMaxExpFry - maxExp : 0;
+        return [
+            currMaxExp > maxExp ? currMaxExp - maxExp : 0,
+            currMaxExpFry > maxExp ? currMaxExpFry - maxExp : 0,
+        ];
+    }, [tempFuture, data.GrasshopperCollection, bestPlantCombo])
 
-        // Reduce all the exponents for custom input first
-        for (let i = 0; i < tempFuture.dataPointsPotatoes.length; i++) {
-            let cur = tempFuture.dataPointsPotatoes[i];
-            cur.production = mathHelper.createDecimal(cur.originalProduction.toString());
-            cur.production.exponent -= diff_exp;
-            cur.production = cur.production.toNumber();
+    // Reduced copies of the data points; only the top 1 results are graphed, so only those are reduced.
+    const graphObjects: any = useMemo(() => {
+        if (!data.GrasshopperCollection) {
+            return [];
         }
-        for (let i = 0; i < tempFuture.dataPointsFries.length; i++) {
-            let cur = tempFuture.dataPointsFries[i];
-            cur.fries = mathHelper.createDecimal(cur.originalFry.toString());
-            cur.fries.exponent -= diff_expFry;
-            cur.fries = cur.fries.toNumber();
-        }
-
-        if (bestPlantCombo.top10DataPointsPotatoes) {
-            // Go over all the top 1 results
-            for (let i = 0; i < bestPlantCombo.top10DataPointsPotatoes.length; i++) {
-                if (i > 0) break;
-                let cur = bestPlantCombo.top10DataPointsPotatoes[i];
-                for (let j = 0; j < cur.data.length; j++) {
-                    let cur_iner = cur.data[j];
-                    cur_iner.production = mathHelper.createDecimal(cur_iner.originalProduction.toString());
-                    cur_iner.production.exponent -= diff_exp;
-                    cur_iner.production = cur_iner.production.toNumber();
-                }
-            }
-            for (let i = 0; i < bestPlantCombo.top10DataPointsFries.length; i++) {
-                if (i > 0) break;
-                let cur = bestPlantCombo.top10DataPointsFries[i];
-                for (let j = 0; j < cur.data.length; j++) {
-                    let cur_iner = cur.data[j];
-                    cur_iner.fries = mathHelper.createDecimal(cur_iner.originalFry.toString());
-                    cur_iner.fries.exponent -= diff_expFry;
-                    cur_iner.fries = cur_iner.fries.toNumber();
-                }
-            }
-
-            // go over the best PIC
-            for (let i = 0; i < bestPlantCombo.bestPic.result.result.dataPointsPotatoes.length; i++) {
-                let cur = bestPlantCombo.bestPic.result.result.dataPointsPotatoes[i];
-                cur.production = mathHelper.createDecimal(cur.originalProduction.toString());
-                cur.production.exponent -= diff_exp;
-                cur.production = cur.production.toNumber();
-            }
-            // go over the best PIC %
-            for (let i = 0; i < bestPlantCombo.bestPicPerc.result.result.dataPointsPotatoes.length; i++) {
-                let cur = bestPlantCombo.bestPicPerc.result.result.dataPointsPotatoes[i];
-                cur.production = mathHelper.createDecimal(cur.originalProduction.toString());
-                cur.production.exponent -= diff_exp;
-                cur.production = cur.production.toNumber();
-            }
-        }
-
-        if (expDiff !== diff_exp) {
-            setExpDiff(diff_exp);
-        }
-        if (expDiffFry !== diff_expFry) {
-            setExpDiffFry(diff_expFry);
+        const customProduction = {
+            ...tempFuture,
+            dataPointsPotatoes: reduceProduction(tempFuture.dataPointsPotatoes, expDiff),
+            dataPointsFries: reduceFries(tempFuture.dataPointsFries, expDiffFry),
+        };
+        if (!bestPlantCombo.top10DataPointsPotatoes) {
+            return { customProduction };
         }
 
         return {
-            customProduction: tempFuture,
-            top10Potatoes: bestPlantCombo.top10DataPointsPotatoes,
-            top10Fries: bestPlantCombo.top10DataPointsFries,
-            bestPic: bestPlantCombo?.bestPic?.result?.result?.dataPointsPotatoes,
+            customProduction,
+            top10Potatoes: bestPlantCombo.top10DataPointsPotatoes.map((cur, i) => i > 0 ? cur : { ...cur, data: reduceProduction(cur.data, expDiff) }),
+            top10Fries: bestPlantCombo.top10DataPointsFries.map((cur, i) => i > 0 ? cur : { ...cur, data: reduceFries(cur.data, expDiffFry) }),
+            bestPic: reduceProduction(bestPlantCombo.bestPic.result.result.dataPointsPotatoes, expDiff),
             bestPicFries: bestPlantCombo?.bestPic?.result?.result?.dataPointsFries,
-            bestPicPerc: bestPlantCombo?.bestPicPerc?.result?.result?.dataPointsPotatoes,
+            bestPicPerc: reduceProduction(bestPlantCombo.bestPicPerc.result.result.dataPointsPotatoes, expDiff),
         }
 
     }, [tempFuture, expDiff, expDiffFry, data.GrasshopperCollection, bestPlantCombo])
@@ -675,12 +608,14 @@ const FarmingLanding = () => {
 
             diff_exp = currMaxExp > maxExp ? currMaxExp - maxExp : 0;
 
-            for (let i = 0; i < runProd.result.result.dataPointsPotatoes.length; i++) {
-                let cur_iner = runProd.result.result.dataPointsPotatoes[i];
-                cur_iner.production = mathHelper.createDecimal(cur_iner.originalProduction.toString());
-                cur_iner.production.exponent -= diff_exp;
-                cur_iner.production = cur_iner.production.toNumber();
-            }
+            const runResult = runProd.result;
+            runProd = {
+                ...runProd,
+                result: {
+                    ...runResult,
+                    result: { ...runResult.result, dataPointsPotatoes: reduceProduction(runResult.result.dataPointsPotatoes, diff_exp) },
+                },
+            };
         }
 
         return {
@@ -773,6 +708,7 @@ const FarmingLanding = () => {
 
     }, [bestRunningCombo])
 
+    // Border turns on with the show click; it is removed 450ms after hiding.
     const [showInstructionsBorder, setShowInstructionsBorder] = useState(false);
     useEffect(() => {
 
@@ -782,22 +718,14 @@ const FarmingLanding = () => {
             }, 450)
             return () => { clearTimeout(timeout) }
         }
-        else {
-            setShowInstructionsBorder(true);
-        }
     }, [showInstructions])
 
     let customFuturePlants = [];
-    let futurePlants = [];//ss
     for (let i = 0; i < tempFuture.plants.length; i++) {
         let newPlant = tempFuture.plants[i];
         let prestigeTimings = farmingHelper.calcTimeTillPrestige(newPlant, { ...modifiers, time: secondsHour * futureTime, numAuto: timeStepMode ? numSimulatedAutos : plantAutosClient[i] });
 
-        newPlant.nextPrestige = prestigeTimings.prestige;
-        newPlant.timeToPrestige = prestigeTimings.remainingTime;
-
-        customFuturePlants.push(newPlant);
-        futurePlants.push(newPlant);
+        customFuturePlants.push({ ...newPlant, nextPrestige: prestigeTimings.prestige, timeToPrestige: prestigeTimings.remainingTime });
     }
 
     const FarmerWorker = useRef(null);
@@ -2427,6 +2355,9 @@ const FarmingLanding = () => {
                                 style={{ margin: '3px auto', borderRadius: '6px', padding: '6px' }}>
                                 <button onClick={(e) => {
                                     setShowInstructions(!showInstructions);
+                                    if (!showInstructions) {
+                                        setShowInstructionsBorder(true);
+                                    }
                                     setOpenedInstructions(true);
                                 }}>{showInstructions ? `Hide Instructions` : `Show Instructions`}</button>
                             </div>

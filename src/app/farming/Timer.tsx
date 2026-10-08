@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useState, useEffect } from "react";
+import { memo, useState } from "react";
 import { useTimer } from "react-timer-hook";
 import { useAudioPlayer } from "react-use-audio-player";
 import useLocalStorage from "use-local-storage";
@@ -14,11 +14,9 @@ import useLocalStorage from "use-local-storage";
  * @returns {JSX.Element} Interactive timer controls and countdown display.
  */
 const Timer = ({ duration, setDuration }) => {
-  const [loopAlarm, setLoopAlarm] = useLocalStorage("loopAlarm", false);
-  const [loopAlarmClient, setLoopAlarmClient] = useState(false);
-  useEffect(() => {
-    setLoopAlarmClient(loopAlarmClient);
-  }, [loopAlarm, loopAlarmClient]);
+  const [, setLoopAlarm] = useLocalStorage("loopAlarm", false);
+  // The checkbox never reflects the stored value (existing behavior, locked by e2e).
+  const loopAlarmClient = false;
 
 
   const [initialStart, setInitialStart] = useState(true);

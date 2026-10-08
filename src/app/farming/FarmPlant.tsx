@@ -5,7 +5,7 @@ import helper from "../util/helper";
 import MouseOverPopover from "../util/Tooltip";
 import ReactGA from "react-ga4";
 //import { GoogleAdSense } from "next-google-adsense";
-import { memo, useState, useEffect, useMemo } from "react";
+import { memo } from "react";
 import Image from "next/image";
 
 import P1 from '@images/farming/plants/P1.png';
@@ -33,18 +33,12 @@ import UpArrowYellow from '@images/icons/up_arrow_yellow.svg';
  * @returns {JSX.Element} Rendered plant card with stats and controls.
  */
 const FarmingPlant = ({ data }) => {
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
-
   let hours, minutes = 0.01;
 
   let plant = data.plant;
 
   let index = data.index;
   let useFutureValues = data.useFutureValues;
-  let modifiers = data.modifiers;
   let fake = data.fake;
   let plantAutos = data.plantAutos;
   let setPlantAutos = data.setPlantAutos;
@@ -60,26 +54,10 @@ const FarmingPlant = ({ data }) => {
     }
   }
 
-  if (plantAutos && modifiers) {
-    modifiers.numAuto = plantAutos[index];
-  }
-
   if (fake) {
     plant = { created: 1 };
     index = 0;
     useFutureValues = true;
-  }
-  if (!hydrated && false) {
-    plant.growthTime = 111;
-    plant.perHarvest = 222;
-    plant.created = 333;
-    plant.totalMade = 444;
-    plant.futureMult = 555;
-    plant.nextPrestige = 665;
-    plant.timeToPrestige = 776;
-    plant.timeToLevel = 888;
-    plant.production = 999;
-    modifiers.numAuto = 1;
   }
 
   let img;
