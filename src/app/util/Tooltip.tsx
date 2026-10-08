@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
 
@@ -63,12 +63,10 @@ function MouseOverPopover({
   }
   let currCords = 0;
 
-  const [screenX, setScreenX] = useState(100);
-  const [screenY, setScreenY] = useState(100);
-  useEffect(() => {
-    setScreenX(window.innerWidth);
-    setScreenY(window.innerHeight);
-  }, []);
+  // Window height captured on mount; only read once a hover sets anchorEl, so SSR markup is unaffected.
+  const [screenY] = useState(() =>
+    typeof window === "undefined" ? 100 : window.innerHeight,
+  );
 
   let xPlacement = "left";
   let yPlacement = "bottom";

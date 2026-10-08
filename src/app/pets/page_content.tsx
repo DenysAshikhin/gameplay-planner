@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useCallback,
 } from "react";
+import { useHydrated } from "@util/useHydrated";
 import Accordion from "@mui/material/Accordion";
 import "./comboList.css";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -61,6 +62,8 @@ const defaultSpecialPetTeamSeen = {
   seed: false,
   subclassExp: false,
 };
+// Stable fallback for stored objects before hydration.
+const emptyObject = {};
 
 /**
  * PetComboDisplay provides the core implementation for the PetComboDisplay routine used in this module.
@@ -290,9 +293,10 @@ function PetComboDisplay({ petCombos, unlockedPets, petMap }) {
  * @returns {*} Computed value or rendered markup produced by Pets.
  */
 export default function Pets() {
-  const [mobileMode, setMobileMode] = useState(false);
+  // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+  const hydrated = useHydrated();
+  const mobileMode = hydrated && isMobile;
   useEffect(() => {
-    setMobileMode(isMobile);
     if (isMobile) {
       setTimeout(() => {
         const viewport = document.querySelector('meta[name="viewport"]');
@@ -304,11 +308,7 @@ export default function Pets() {
     }
   }, []);
   const [clientData, setData] = useLocalStorage("userData", DefaultSave);
-  const [data, setRunTimeData] = useState(DefaultSave);
-
-  useEffect(() => {
-    setRunTimeData(clientData);
-  }, [clientData]);
+  const data = hydrated ? clientData : DefaultSave;
 
   const petIdsInUseInSave = useMemo(
     () => petHelper.getPetIdsInExpeditionFromSaveFile(data),
@@ -316,66 +316,42 @@ export default function Pets() {
   );
 
   const [statMode, setStatMode] = useState(false);
-  const [statModePets, setStatModePets] = useState({});
 
   const [clientUseExpedition, setUseExpedition] = useLocalStorage(
     "useExpedition",
     false,
   );
-  const [useExpedition, setRunTimeUseExpedition] = useState(false);
-  useEffect(() => {
-    setRunTimeUseExpedition(clientUseExpedition);
-  }, [clientUseExpedition]);
+  const useExpedition = hydrated ? clientUseExpedition : false;
 
   const [clientUsePromos, setUsePromos] = useLocalStorage("usePromos", false);
-  const [usePromos, setRunTimeUsePromos] = useState(false);
-  useEffect(() => {
-    setRunTimeUsePromos(clientUsePromos);
-  }, [clientUsePromos]);
+  const usePromos = hydrated ? clientUsePromos : false;
 
   const [clientMaxTopStat, setMaxTopStat] = useLocalStorage("maxTopStat", true);
-  const [maxTopStat, setRunTimeMaxTopStat] = useState(false);
-  useEffect(() => {
-    setRunTimeMaxTopStat(clientMaxTopStat);
-  }, [clientMaxTopStat]);
+  const maxTopStat = hydrated ? clientMaxTopStat : false;
 
   const [clientIgnorePetRanks, setIgnorePetRanks] = useLocalStorage(
     "ignorePetRanksPets",
     false,
   );
-  const [ignorePetRanks, setRunTimeIgnorePetRanks] = useState(false);
-  useEffect(() => {
-    setRunTimeIgnorePetRanks(clientIgnorePetRanks);
-  }, [clientIgnorePetRanks]);
+  const ignorePetRanks = hydrated ? clientIgnorePetRanks : false;
 
   const [clientEqualisePets, setEqualisePets] = useLocalStorage(
     "clientEqualisePets",
     false,
   );
-  const [equalisePets, setRunTimeEqualisePets] = useState(false);
-  useEffect(() => {
-    setRunTimeEqualisePets(clientEqualisePets);
-  }, [clientEqualisePets]);
+  const equalisePets = hydrated ? clientEqualisePets : false;
 
-  const [groupsCacheRunTime, setGroupsCacheRunTime] = useState({});
   const [groupsCacheClient, setGroupsCache] = useLocalStorage(
     "groupsCache",
     {},
   );
-  useEffect(() => {
-    setGroupsCacheRunTime(groupsCacheClient);
-  }, [groupsCacheClient]);
+  const groupsCacheRunTime = hydrated ? groupsCacheClient : emptyObject;
 
-  const [manualEnabledPetsLoaded, setManualEnabledPetsLoaded] = useState(false);
-  const [manualEnabledPets, setManualEnabledPetsRunTime] = useState({});
   const [manualEnabledPetsClient, setManualEnabledPets] = useLocalStorage(
     "manualEnabledPets",
     {},
   );
-  useEffect(() => {
-    setManualEnabledPetsLoaded(true);
-    setManualEnabledPetsRunTime(manualEnabledPetsClient);
-  }, [manualEnabledPetsClient]);
+  const manualEnabledPets = hydrated ? manualEnabledPetsClient : emptyObject;
 
   const [priorityList, setPriorityList] = useState([]);
 
@@ -389,87 +365,24 @@ export default function Pets() {
 
   const [currentPresetName, setCurrentPresetName] = useState("");
   const [petWhiteList, setPetWhiteList] = useState({});
-  const [recommendedSelected, setRecommendedSelected] = useState(false);
   const [customeSelected, setCustomSelected] = useState(false);
   const [specialPetTeamSeenClient, setSpecialPetTeamSeen] = useLocalStorage(
     "specialPetTeamSeen",
     defaultSpecialPetTeamSeen,
   );
-  const [specialPetTeamSeen, setRunTimeSpecialPetTeamSeen] = useState(
-    defaultSpecialPetTeamSeen,
-  );
-  useEffect(() => {
-    setRunTimeSpecialPetTeamSeen({
-      ...defaultSpecialPetTeamSeen,
-      ...specialPetTeamSeenClient,
-    });
-  }, [specialPetTeamSeenClient]);
+  const specialPetTeamSeen = hydrated
+    ? { ...defaultSpecialPetTeamSeen, ...specialPetTeamSeenClient }
+    : defaultSpecialPetTeamSeen;
 
-  const [customPresets, setCustomPresetsRuntTime] = useState({});
   const [customPresetsClient, setCustomPresets] = useLocalStorage(
     `customPresets`,
     {},
   );
-  useEffect(() => {
-    setCustomPresetsRuntTime(customPresetsClient);
-  }, [customPresetsClient]);
+  const customPresets = hydrated ? customPresetsClient : emptyObject;
 
   const [loadPreset, setLoadPreset] = useState("");
 
   const comboList = data.PetsSpecial;
-
-  let airPets, groundPets, currentBonuses, selectedPetMap;
-  [airPets, groundPets, currentBonuses, selectedPetMap] = useMemo(() => {
-    let result = petHelper.findBestTeam(data, {
-      statMode: statMode,
-      statModePets: statModePets,
-      manualEnabledPets: useExpedition ? manualEnabledPets : {},
-      priorityList: priorityList,
-      priorityMap: priorityMap,
-      petWhiteList: petWhiteList,
-      usePromos: usePromos,
-      maxTopStat: maxTopStat,
-      ignorePetRanks: ignorePetRanks,
-      equalisePets: equalisePets,
-    });
-    let currentBonuses = result[2];
-
-    for (const [key, value2] of Object.entries(priorityMap)) {
-      const value = value2 as any;
-
-      if (value.id >= 1000) {
-        continue;
-      }
-      if (!currentBonuses[value.id] && value.count !== 0) {
-        currentBonuses[value.id] = {
-          ID: value.id,
-          Power: 0,
-          Gain: 0,
-          count: 0,
-          sum: 0,
-          label: value.label,
-        };
-      }
-    }
-    return result;
-  }, [
-    data,
-    priorityList,
-    priorityMap,
-    petWhiteList,
-    useExpedition,
-    manualEnabledPets,
-    statMode,
-    statModePets,
-    usePromos,
-    maxTopStat,
-    ignorePetRanks,
-    equalisePets,
-  ]);
-
-  const [statPriorityList, setStatPriorityList] = useState({});
-  const [statPriorityMap, setStatPriorityMap] = useState({});
-  const [statPriorityWhitelist, setStatPriorityWhitelist] = useState({});
 
   const ascensionKey = data.AscensionCount > maxKey ? maxKey : data.AscensionCount;
   const mainTeamVisible = data.AscensionCount < 55;
@@ -492,8 +405,8 @@ export default function Pets() {
     seedTeamNeedsAttention ||
     subclassExpTeamNeedsAttention;
 
-  let preGeneratedTeams = useMemo(() => {
-    setRecommendedSelected(true);
+  // Stat team lists and the pets already used by the main/reinc/gear teams.
+  const { statPriorityList, statPriorityMap, statPriorityWhitelist, statModePets } = useMemo(() => {
     let priorityList = {};
     let priorityMap = {};
     let petWhiteList = {};
@@ -724,11 +637,6 @@ export default function Pets() {
         ? JSON.parse(JSON.stringify(statTeamMasterList.petWhiteList))
         : {};
 
-    setStatPriorityList(newPriorityList);
-    setStatPriorityMap(newPriorityMap);
-    setStatPriorityWhitelist(newPetWhiteList);
-    setStatModePets(fullPetMap);
-
     for (const [key, value] of Object.entries(newPriorityMap)) {
       //only turn off poop stuff if we have the combo in the other teams
       if (key in poopCombo.requiredID) {
@@ -751,6 +659,12 @@ export default function Pets() {
         newPriorityMap[key].count = 0;
       }
     }
+    return {
+      statPriorityList: newPriorityList,
+      statPriorityMap: newPriorityMap,
+      statPriorityWhitelist: newPetWhiteList,
+      statModePets: fullPetMap,
+    };
   }, [
     data,
     manualEnabledPets,
@@ -761,6 +675,55 @@ export default function Pets() {
     equalisePets,
   ]);
   // statTeamMasterList
+
+  let airPets, groundPets, currentBonuses, selectedPetMap;
+  [airPets, groundPets, currentBonuses, selectedPetMap] = useMemo(() => {
+    let result = petHelper.findBestTeam(data, {
+      statMode: statMode,
+      statModePets: statModePets,
+      manualEnabledPets: useExpedition ? manualEnabledPets : {},
+      priorityList: priorityList,
+      priorityMap: priorityMap,
+      petWhiteList: petWhiteList,
+      usePromos: usePromos,
+      maxTopStat: maxTopStat,
+      ignorePetRanks: ignorePetRanks,
+      equalisePets: equalisePets,
+    });
+    let currentBonuses = result[2];
+
+    for (const [key, value2] of Object.entries(priorityMap)) {
+      const value = value2 as any;
+
+      if (value.id >= 1000) {
+        continue;
+      }
+      if (!currentBonuses[value.id] && value.count !== 0) {
+        currentBonuses[value.id] = {
+          ID: value.id,
+          Power: 0,
+          Gain: 0,
+          count: 0,
+          sum: 0,
+          label: value.label,
+        };
+      }
+    }
+    return result;
+  }, [
+    data,
+    priorityList,
+    priorityMap,
+    petWhiteList,
+    useExpedition,
+    manualEnabledPets,
+    statMode,
+    statModePets,
+    usePromos,
+    maxTopStat,
+    ignorePetRanks,
+    equalisePets,
+  ]);
 
   let specialCombos = {};
   let partialCombos = {};
@@ -1063,7 +1026,6 @@ export default function Pets() {
                           borderRadius: "4px",
                         }}
                         onChange={(selected_mode) => {
-                          setRecommendedSelected(true);
                           ReactGA.event({
                             category: "pets_interaction",
                             action: `selected_recommended_team`,
@@ -1336,9 +1298,6 @@ export default function Pets() {
                         defaultValue={"None"}
                         // value={petWhiteList[e.ID].mode}
                       >
-                        {!recommendedSelected && (
-                          <option value="None">Select Preset</option>
-                        )}
                         {mainTeamVisible && (
                           <option value="Main Team">Main Team</option>
                         )}
@@ -1397,9 +1356,7 @@ export default function Pets() {
                             Subclass Exp Team
                           </option>
                         )}
-                        {recommendedSelected && (
-                          <option value="None">Blank</option>
-                        )}
+                        <option value="None">Blank</option>
                       </select>
                     </div>
                   </div>
@@ -1759,180 +1716,178 @@ export default function Pets() {
                   >
                     Best Team
                   </div>
-                  {!!recommendedSelected && (
-                    <>
-                      {/* Current Team Bonuses! s*/}
-                      <div style={{ padding: "12px" }}>
-                        {Object.values(currentBonuses).map((e: any, index) => {
-                          if (e.ID >= bonusCutOff) {
-                            return null;
-                          }
+                  <>
+                    {/* Current Team Bonuses! s*/}
+                    <div style={{ padding: "12px" }}>
+                      {Object.values(currentBonuses).map((e: any, index) => {
+                        if (e.ID >= bonusCutOff) {
+                          return null;
+                        }
 
-                          if (data.AscensionCount > 29 && e.ID === 1) {
-                            return null;
-                          }
-                          if (data.AscensionCount > 39 && e.ID === 3) {
-                            return null;
-                          }
+                        if (data.AscensionCount > 29 && e.ID === 1) {
+                          return null;
+                        }
+                        if (data.AscensionCount > 39 && e.ID === 3) {
+                          return null;
+                        }
 
-                          let color = "lightgray";
-                          let priority = priorityMap[e.ID];
-                          if (priority) {
-                            if (priority.count === -1) {
-                              color = "white";
-                            } else if (priority.count === 0) {
-                              color = "gray";
-                            } else if (priority.count === e.count) {
-                              color = "#4caf50";
-                            } else if (priority.count < e.count) {
-                              color = "#ffeb3b"; //yellow
-                            } else {
-                              color = "#e53935"; //reds
-                            }
+                        let color = "lightgray";
+                        let priority = priorityMap[e.ID];
+                        if (priority) {
+                          if (priority.count === -1) {
+                            color = "white";
+                          } else if (priority.count === 0) {
+                            color = "gray";
+                          } else if (priority.count === e.count) {
+                            color = "#4caf50";
+                          } else if (priority.count < e.count) {
+                            color = "#ffeb3b"; //yellow
                           } else {
-                            color = "lightgray";
+                            color = "#e53935"; //reds
                           }
+                        } else {
+                          color = "lightgray";
+                        }
+                        return (
+                          <div
+                            key={index}
+                            style={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                            }}
+                          >
+                            <div style={{ width: "150px" }}>{e.label}</div>
+                            <div
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                              }}
+                            >
+                              <div style={{ color: color }}>
+                                {helper.formatNumberString(e.sum) + "%"}
+                              </div>
+                              <div
+                                style={{ color: color, marginLeft: "6px" }}
+                              >
+                                {` (${currentBonuses[e.ID].count})`}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      }, [])}
+                    </div>
+
+                    {Object.values(specialCombos).length > 0 && (
+                      <>
+                        <div
+                          style={{
+                            fontSize: "24px",
+                            fontWeight: "bold",
+                            textAlign: "center",
+                          }}
+                        >
+                          Team Combos
+                        </div>
+
+                        <div style={{ padding: "12px" }}>
+                          {Object.values(specialCombos).map(
+                            (e: any, index) => {
+                              return (
+                                <div key={index} style={{ display: "flex" }}>
+                                  <div style={{ width: "150px" }}>
+                                    {e.rootName}
+                                  </div>
+                                  <div>
+                                    {e.odd && <>{`x${e.count}`}</>}
+                                    {!e.odd && (
+                                      <>
+                                        {helper.roundInt(
+                                          e.BonusPower * e.count,
+                                        ) + "%"}
+                                      </>
+                                    )}
+                                  </div>
+                                </div>
+                              );
+                            },
+                            [],
+                          )}
+                        </div>
+                      </>
+                    )}
+
+                    {/* Pets */}
+                    <div>
+                      {/* Ground Pets */}
+                      <div style={{ display: "flex" }}>
+                        {groundPets.map((e, index) => {
+                          let staticPetData = petNameArray.find(
+                            (staticPetDatum) => staticPetDatum.petId === e.ID,
+                          );
                           return (
                             <div
                               key={index}
                               style={{
                                 display: "flex",
-                                justifyContent: "space-between",
+                                justifyContent: "center",
+                                alignItems: "center",
+                                width: "90px",
+                                height: "90px",
+                                border: "1px gray solid",
+                                borderRadius: "6px",
+                                position: "relative",
                               }}
                             >
-                              <div style={{ width: "150px" }}>{e.label}</div>
-                              <div
-                                style={{
-                                  display: "flex",
-                                  alignItems: "center",
+                              <StaticPetItem
+                                suggestedPet={true}
+                                statMode={statMode}
+                                groupsCacheRunTime={groupsCacheRunTime}
+                                groupsSaveFile={petIdsInUseInSave}
+                                petData={{
+                                  ...staticPetData,
+                                  pet: petMap[e.ID],
                                 }}
-                              >
-                                <div style={{ color: color }}>
-                                  {helper.formatNumberString(e.sum) + "%"}
-                                </div>
-                                <div
-                                  style={{ color: color, marginLeft: "6px" }}
-                                >
-                                  {` (${currentBonuses[e.ID].count})`}
-                                </div>
-                              </div>
+                              />
                             </div>
                           );
                         }, [])}
                       </div>
-
-                      {Object.values(specialCombos).length > 0 && (
-                        <>
-                          <div
-                            style={{
-                              fontSize: "24px",
-                              fontWeight: "bold",
-                              textAlign: "center",
-                            }}
-                          >
-                            Team Combos
-                          </div>
-
-                          <div style={{ padding: "12px" }}>
-                            {Object.values(specialCombos).map(
-                              (e: any, index) => {
-                                return (
-                                  <div key={index} style={{ display: "flex" }}>
-                                    <div style={{ width: "150px" }}>
-                                      {e.rootName}
-                                    </div>
-                                    <div>
-                                      {e.odd && <>{`x${e.count}`}</>}
-                                      {!e.odd && (
-                                        <>
-                                          {helper.roundInt(
-                                            e.BonusPower * e.count,
-                                          ) + "%"}
-                                        </>
-                                      )}
-                                    </div>
-                                  </div>
-                                );
-                              },
-                              [],
-                            )}
-                          </div>
-                        </>
-                      )}
-
-                      {/* Pets */}
-                      <div>
-                        {/* Ground Pets */}
-                        <div style={{ display: "flex" }}>
-                          {groundPets.map((e, index) => {
-                            let staticPetData = petNameArray.find(
-                              (staticPetDatum) => staticPetDatum.petId === e.ID,
-                            );
-                            return (
-                              <div
-                                key={index}
-                                style={{
-                                  display: "flex",
-                                  justifyContent: "center",
-                                  alignItems: "center",
-                                  width: "90px",
-                                  height: "90px",
-                                  border: "1px gray solid",
-                                  borderRadius: "6px",
-                                  position: "relative",
+                      {/* Air Pets */}
+                      <div style={{ display: "flex" }}>
+                        {airPets.map((e, index) => {
+                          let staticPetData = petNameArray.find(
+                            (staticPetDatum) => staticPetDatum.petId === e.ID,
+                          );
+                          return (
+                            <div
+                              key={index}
+                              style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                alignItems: "center",
+                                width: "90px",
+                                height: "90px",
+                                border: "1px gray solid",
+                                borderRadius: "6px",
+                                position: "relative",
+                              }}
+                            >
+                              <StaticPetItem
+                                suggestedPet={true}
+                                statMode={statMode}
+                                groupsCacheRunTime={groupsCacheRunTime}
+                                groupsSaveFile={petIdsInUseInSave}
+                                petData={{
+                                  ...staticPetData,
+                                  pet: petMap[e.ID],
                                 }}
-                              >
-                                <StaticPetItem
-                                  suggestedPet={true}
-                                  statMode={statMode}
-                                  groupsCacheRunTime={groupsCacheRunTime}
-                                  groupsSaveFile={petIdsInUseInSave}
-                                  petData={{
-                                    ...staticPetData,
-                                    pet: petMap[e.ID],
-                                  }}
-                                />
-                              </div>
-                            );
-                          }, [])}
-                        </div>
-                        {/* Air Pets */}
-                        <div style={{ display: "flex" }}>
-                          {airPets.map((e, index) => {
-                            let staticPetData = petNameArray.find(
-                              (staticPetDatum) => staticPetDatum.petId === e.ID,
-                            );
-                            return (
-                              <div
-                                key={index}
-                                style={{
-                                  display: "flex",
-                                  justifyContent: "center",
-                                  alignItems: "center",
-                                  width: "90px",
-                                  height: "90px",
-                                  border: "1px gray solid",
-                                  borderRadius: "6px",
-                                  position: "relative",
-                                }}
-                              >
-                                <StaticPetItem
-                                  suggestedPet={true}
-                                  statMode={statMode}
-                                  groupsCacheRunTime={groupsCacheRunTime}
-                                  groupsSaveFile={petIdsInUseInSave}
-                                  petData={{
-                                    ...staticPetData,
-                                    pet: petMap[e.ID],
-                                  }}
-                                />
-                              </div>
-                            );
-                          }, [])}
-                        </div>
+                              />
+                            </div>
+                          );
+                        }, [])}
                       </div>
-                    </>
-                  )}
+                    </div>
+                  </>
                 </div>
 
                 {/* Miscellaneous settings */}
@@ -2134,7 +2089,6 @@ export default function Pets() {
                       style={{ width: "90px", marginLeft: "12px" }}
                       onChange={(selected_mode) => {
                         setCustomSelected(true);
-                        setRecommendedSelected(true);
                         ReactGA.event({
                           category: "pets_interaction",
                           action: `load_custom_preset`,
@@ -2274,7 +2228,6 @@ export default function Pets() {
                             category: "pets_interaction",
                             action: `imported_custom_preset`,
                           });
-                          setRecommendedSelected(true);
                           let importPresetObj = JSON.parse(loadPreset);
                           setPriorityList(importPresetObj.priorityList);
                           setPriorityMap(importPresetObj.priorityMap);

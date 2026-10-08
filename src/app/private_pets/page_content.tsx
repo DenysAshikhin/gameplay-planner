@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useState } from 'react';
 import ReactGA from "react-ga4";
+import { useHydrated } from '@util/useHydrated';
 import useLocalStorage from 'use-local-storage';
 
 import { BonusMap } from '../util/itemMapping';
@@ -36,11 +36,9 @@ const convertAreaToText = function (area_num) {
  */
 export default function PageSelection() {
     const [clientData, setData] = useLocalStorage('userData', DefaultSave);
-    const [data, setRunTimeData] = useState(DefaultSave);
-
-    useEffect(() => {
-        setRunTimeData(clientData);
-    }, [clientData]);
+    // Server snapshot keeps the hydration render on the default save; the stored save applies right after.
+    const hydrated = useHydrated();
+    const data = hydrated ? clientData : DefaultSave;
 
     const current_pets = JSON.parse(JSON.stringify(data.PetsCollection));
     current_pets.sort((a, b) => {
