@@ -99,7 +99,7 @@ export default function Ad_Comp({ responsiveViewport = false }: { responsiveView
                 }
             }, 500);
         }
-    }, []);
+    }, [responsiveViewport]);
 
 
 

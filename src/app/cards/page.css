@@ -9,7 +9,7 @@
 
 .cards-page__header {
     display: flex;
-    align-items: end;
+    align-items: flex-end;
 }
 
 .cards-page__title {

@@ -81,7 +81,7 @@ const helper = {
      * @returns {Decimal} Logarithm result as a Decimal.
      */
     logDecimal: function (number: DecimalSource, base: number): Decimal {
-        return this.ensureDecimal(number).log(base);
+        return this.createDecimal(this.ensureDecimal(number).log(base));
     },
     /**
      * Raise a Decimal-compatible value to a power.

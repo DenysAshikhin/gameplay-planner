@@ -1,7 +1,7 @@
 .wrapper {
     display: flex;
     flex-direction: column;
-    align-self: start;
+    align-self: flex-start;
     height: 100%;
     border: 2px solid rgba(255,255,255,0.8);
     border-radius: 12px;
