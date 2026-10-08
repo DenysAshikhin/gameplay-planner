@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import useLocalStorage from "use-local-storage";
+import { useHydrated } from "@util/useHydrated";
 
 import { isMobile } from "mobile-device-detect";
 import "./JSONDisplay.css"; // Add this line to import the CSS file
@@ -56,27 +57,78 @@ ReactGA.initialize([
     // },
   },
 ]);
-let groupCache = {};
-/**
- * setGroupCache provides the core implementation for the setGroupCache routine used in this module.
- *
- * @returns {*} Computed value or rendered markup produced by setGroupCache.
- */
-function setGroupCache(newCache) {
-  groupCache = newCache;
-}
 const PLACEMENT_BLACKLIST = "blacklist";
 const PLACEMENT_TEAM = "team";
 const PLACEMENT_AUTO = "auto";
 
 const defaultPetSelection = petNameArray.map((petData) => petData.petId);
+// Stable fallbacks for stored values before hydration.
+const emptyObject = {};
+const emptyArray = [];
+const defaultPetDamageBD = mathHelper.createDecimal(1);
+
+const isLegacyPlacement = (value) => value.placement === "rel";
+const byLabel = (a, b) => a.label.localeCompare(b.label);
+
+/**
+ * Builds the runtime save (Decimal pet damage, pets sorted by ID) and the initial pet selection.
+ *
+ * @returns {*} Runtime save data plus the derived initial selection.
+ */
+function loadSave(clientData, manualEnabledPets, includeLocked) {
+  const petDamageBD = mathHelper.createDecimal(clientData.PetDamageBonusesBD);
+  const data = {
+    ...clientData,
+    PetDamageBonuses: petDamageBD,
+    PetsCollection: [...clientData.PetsCollection].sort((a, b) => a.ID - b.ID),
+  };
+
+  let specialPetCombo = 1;
+  for (let i = 0; i < data.PetsSpecial.length; i++) {
+    let t = data.PetsSpecial[i];
+    if (t.BonusID === 5007 && t.Active === 1) {
+      specialPetCombo += t.BonusPower / 100;
+    }
+  }
+  specialPetCombo = helper.roundThreeDecimal(specialPetCombo);
+
+  let tempPets = [];
+  let origPets = [];
+  const positiveRankedPets = data.PetsCollection.filter((pet) => {
+    const isValidLocked = includeLocked
+      ? true
+      : petHelper.petUnlocked(data, pet);
+    if (isValidLocked) {
+      origPets.push(pet);
+    }
+    //If set to 0, we manually want this pet disabled
+    if (
+      (isValidLocked && manualEnabledPets[pet.ID] !== 0) ||
+      manualEnabledPets[pet.ID] === 1
+    ) {
+      tempPets.push(pet);
+      return true;
+    }
+    return false;
+  }).map((pet) => pet.ID);
+
+  return {
+    data,
+    petDamageBD,
+    specialPetCombo,
+    // Default (string) sort: the group calculation always ran on this order.
+    selectedItems: positiveRankedPets.sort(),
+    originalPets: origPets,
+    selectedPets: tempPets,
+  };
+}
 
 /**
  * ScoreSection provides the core implementation for the ScoreSection routine used in this module.
  *
  * @returns {*} Computed value or rendered markup produced by ScoreSection.
  */
-function ScoreSection({ data, group, totalScore, defaultRank }) {
+function ScoreSection({ petDamageBD, group, totalScore, defaultRank }) {
   const {
     baseGroupScore,
     groupScoreMax,
@@ -89,7 +141,7 @@ function ScoreSection({ data, group, totalScore, defaultRank }) {
   const score = groupRankScore;
   // const displayedDamage = (score * 5 * data.PetDamageBonuses).toExponential(2);
   const displayedDamage = helper.formatNumberString(
-    mathHelper.multiplyDecimal(data.petDamageBD, score * 5),
+    mathHelper.multiplyDecimal(petDamageBD, score * 5),
   );
   return (
     <>
@@ -120,7 +172,7 @@ function ScoreSection({ data, group, totalScore, defaultRank }) {
         </li>
         <li key="petDamageBonus">
           {/* PetDmgMod: {Number(data?.PetDamageBonuses).toExponential(2)} */}
-          PetDmgMod: {helper.formatNumberString(data?.petDamageBD)}
+          PetDmgMod: {helper.formatNumberString(petDamageBD)}
         </li>
       </ul>
     </>
@@ -133,9 +185,9 @@ function ScoreSection({ data, group, totalScore, defaultRank }) {
  * @returns {*} Computed value or rendered markup produced by Expeditions.
  */
 export default function Expeditions() {
-  const [mobileMode, setMobileMode] = useState(false);
+  // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+  const hydrated = useHydrated();
   useEffect(() => {
-    setMobileMode(isMobile);
     if (isMobile) {
       setTimeout(() => {
         const viewport = document.querySelector('meta[name="viewport"]');
@@ -147,158 +199,105 @@ export default function Expeditions() {
     }
   }, []);
 
-  const [clientData, setData] = useLocalStorage("userData", DefaultSave);
-  const [data, setRunTimeData] = useState(DefaultSave);
+  const [clientData] = useLocalStorage("userData", DefaultSave);
 
-  const [petDamageBD, setpetDamageBD] = useState(mathHelper.createDecimal(1));
-  (data as any).petDamageBD = petDamageBD;
-
-  const [petWhiteList, setPetWhiteListRunTime] = useState([]);
-  const [petWhiteListClient, setPetWhiteList] = useLocalStorage(
-    "petWhiteList",
-    [],
-  );
-  useEffect(() => {
-    let petWhiteListClientTemp = [];
-    let foundOld = false;
-    for (const [key, value] of Object.entries(petWhiteListClient)) {
-      if (value.placement === "rel") {
-        foundOld = true;
-      } else {
-        petWhiteListClientTemp.push(value);
-      }
-    }
-    if (foundOld) {
-      setPetWhiteList(petWhiteListClientTemp);
-    }
-    setPetWhiteListRunTime(petWhiteListClientTemp);
-  }, [petWhiteListClient, setPetWhiteList]);
-
-  const [manualEnabledPetsLoaded, setManualEnabledPetsLoaded] = useState(false);
-  const [manualEnabledPets, setManualEnabledPetsRunTime] = useState({});
   const [manualEnabledPetsClient, setManualEnabledPets] = useLocalStorage(
     "manualEnabledPets",
     {},
   );
-  useEffect(() => {
-    setManualEnabledPetsLoaded(true);
-    setManualEnabledPetsRunTime(manualEnabledPetsClient);
-  }, [manualEnabledPetsClient]);
+  const manualEnabledPets = hydrated ? manualEnabledPetsClient : emptyObject;
 
   const [clientUsePromos, setUsePromos] = useLocalStorage("usePromos", false);
-  const [usePromos, setRunTimeUsePromos] = useState(false);
-  useEffect(() => {
-    setRunTimeUsePromos(clientUsePromos);
-  }, [clientUsePromos]);
+  const usePromos = hydrated ? clientUsePromos : false;
 
   const [clientMaxTopStat, setMaxTopStat] = useLocalStorage(
     "maxTopStat",
     false,
   );
-  const [maxTopStat, setRunTimeMaxTopStat] = useState(false);
-  useEffect(() => {
-    setRunTimeMaxTopStat(clientMaxTopStat);
-  }, [clientMaxTopStat]);
+  const maxTopStat = hydrated ? clientMaxTopStat : false;
 
   const [clientIgnorePetRanks, setIgnorePetRanks] = useLocalStorage(
     "ignorePetRanksPets",
     false,
   );
-  const [ignorePetRanks, setRunTimeIgnorePetRanks] = useState(false);
-  useEffect(() => {
-    setRunTimeIgnorePetRanks(clientIgnorePetRanks);
-  }, [clientIgnorePetRanks]);
+  const ignorePetRanks = hydrated ? clientIgnorePetRanks : false;
 
   const [clientEqualisePets, setEqualisePets] = useLocalStorage(
     "clientEqualisePets",
     false,
   );
-  const [equalisePets, setRunTimeEqualisePets] = useState(false);
-  useEffect(() => {
-    setRunTimeEqualisePets(clientEqualisePets);
-  }, [clientEqualisePets]);
+  const equalisePets = hydrated ? clientEqualisePets : false;
 
-  const [enabledBonusHighlight, setEnabledBonusHighlightRunTime] = useState({});
   const [enabledBonusHighlightClient, setEnabledBonusHighlight] =
     useLocalStorage("enabledBonusHighlight", {});
-  useEffect(() => {
-    setEnabledBonusHighlightRunTime(enabledBonusHighlightClient);
-  }, [enabledBonusHighlightClient]);
+  const enabledBonusHighlight = hydrated
+    ? enabledBonusHighlightClient
+    : emptyObject;
 
-  const [showAllBonusTally, setShowAllBonusTallyRunTime] = useState(false);
   const [showAllBonusTallyClient, setShowAllBonusTally] = useLocalStorage(
     "showAllBonusTally",
     false,
   );
-  useEffect(() => {
-    setShowAllBonusTallyRunTime(showAllBonusTallyClient);
-  }, [showAllBonusTallyClient]);
+  const showAllBonusTally = hydrated ? showAllBonusTallyClient : false;
 
-  const [leftOverBonus1, setLeftOverBonus1RunTime] = useState(1016);
   const [leftOverBonus1Client, setLeftOverBonus1] = useLocalStorage(
     "leftOverBonus1",
     1016,
   );
-  useEffect(() => {
-    setLeftOverBonus1RunTime(leftOverBonus1Client);
-  }, [leftOverBonus1Client]);
+  const leftOverBonus1 = hydrated ? leftOverBonus1Client : 1016;
 
-  const [hideLocked, setHideLockedRunTime] = useState(false);
   const [hideLockedClient, setHideLocked] = useLocalStorage(
     "hideLocked",
     false,
   );
-  useEffect(() => {
-    setHideLockedRunTime(hideLockedClient);
-  }, [hideLockedClient]);
+  const hideLocked = hydrated ? hideLockedClient : false;
 
-  const [activeCustomBonuses, setActiveCustomBonusesRunTime] = useState([]);
   const [activeCustomBonusesClient, setActiveCustomBonuses] = useLocalStorage(
     "activeCustomBonuses",
     [],
   );
-  useEffect(() => {
-    setActiveCustomBonusesRunTime(activeCustomBonusesClient);
-  }, [activeCustomBonusesClient]);
+  const activeCustomBonuses = hydrated
+    ? activeCustomBonusesClient
+    : emptyArray;
 
-  const [groupRankCritera, setGroupRankCriteriaRunTime] = useState(1); //1 = overall damage + modifiers, 2 = token/hr + (damage and modifiers), 3 = advanced/custom
+  //1 = overall damage + modifiers, 2 = token/hr + (damage and modifiers), 3 = advanced/custom
   const [groupRankCriteraClient, setGroupRankCriteria] = useLocalStorage(
     "groupRankCriteria",
     1,
   );
-  useEffect(() => {
-    setGroupRankCriteriaRunTime(groupRankCriteraClient);
-  }, [groupRankCriteraClient]);
+  const groupRankCritera = hydrated ? groupRankCriteraClient : 1;
 
-  const [defaultRank, setDefaultRankRunTime] = useState(1);
   const [defaultRankClient, setDefaultRank] = useLocalStorage("defaultRank", 1);
-  useEffect(() => {
-    setDefaultRankRunTime(defaultRankClient);
-  }, [defaultRankClient]);
+  const defaultRank = hydrated ? defaultRankClient : 1;
 
-  const [comboSelector, setComboSelectorRunTime] = useState(1);
   const [comboSelectorClient, setComboSelector] = useLocalStorage(
     "comboSelector",
     1,
   );
-  useEffect(() => {
-    setComboSelectorRunTime(comboSelectorClient);
-  }, [comboSelectorClient]);
+  const comboSelector = hydrated ? comboSelectorClient : 1;
 
-  const [numTeams, setNumTeamsRunTime] = useState(1);
   const [numTeamsClient, setNumTeams] = useLocalStorage("numTeams", 1);
-  useEffect(() => {
-    setNumTeamsRunTime(numTeamsClient);
-  }, [numTeamsClient]);
+  const numTeams = hydrated ? numTeamsClient : 1;
 
-  const [groupsCacheRunTime, setGroupsCacheRunTime] = useState({});
-  const [groupsCacheClient, setGroupsCache] = useLocalStorage(
-    "groupsCache",
-    {},
+  const [, setGroupsCache] = useLocalStorage("groupsCache", {});
+
+  const [petWhiteListClient, setPetWhiteList] = useLocalStorage(
+    "petWhiteList",
+    [],
   );
+  // Legacy "rel" entries are dropped; with criteria 1 the list is shown (and grouped) sorted by label.
+  const petWhiteList = useMemo(() => {
+    if (!hydrated) return emptyArray;
+    const current = petWhiteListClient.filter(
+      (value) => !isLegacyPlacement(value),
+    );
+    return groupRankCritera === 1 ? current.sort(byLabel) : current;
+  }, [hydrated, petWhiteListClient, groupRankCritera]);
   useEffect(() => {
-    setGroupsCacheRunTime(groupsCacheClient);
-  }, [groupsCacheClient]);
+    if (hydrated && petWhiteListClient.some(isLegacyPlacement)) {
+      setPetWhiteList(petWhiteList);
+    }
+  }, [hydrated, petWhiteListClient, petWhiteList, setPetWhiteList]);
 
   const tokenSelections = {
     0: 0,
@@ -317,16 +316,34 @@ export default function Expeditions() {
   };
   const [hoveredBonus, setHoveredBonus] = useState(0);
   const [activePet, setActivePet] = useState(-1);
-  const [groups, setGroups] = useState([]);
   const [selectedPets, setSelectedPets] = useState([]);
   const [failedFilters, setFailedFilters] = useState([]);
-  const [originalPets, setOriginalPets] = useState([]);
-  const [refreshGroups, setRefreshGroups] = useState(false);
   const [weightMap, setWeightMap] = useState(DefaultWeightMap);
   const [selectedItems, setSelectedItems] = useState(defaultPetSelection);
   const [tokenDamageBias, setTokenDamageBias] = useState(15);
   const [recommendedSelected, setRecommendedSelected] = useState(false);
-  const [defaultSpecialCombo, setDefaultSpecialCombo] = useState(1.0);
+
+  const includeLocked = false;
+
+  // The save is loaded once after hydration; later storage updates are ignored.
+  const [loadedSave, setLoadedSave] = useState<ReturnType<
+    typeof loadSave
+  > | null>(null);
+  if (hydrated && loadedSave === null) {
+    const save = loadSave(clientData, manualEnabledPets, includeLocked);
+    setLoadedSave(save);
+    setComboSelector(save.specialPetCombo);
+    if (numTeams === -1) {
+      setNumTeams(save.data.ExpeditionLimit);
+    }
+    setSelectedItems(save.selectedItems);
+    setSelectedPets(save.selectedPets);
+  }
+  const data = loadedSave ? loadedSave.data : DefaultSave;
+  const petDamageBD = loadedSave ? loadedSave.petDamageBD : defaultPetDamageBD;
+  const defaultSpecialCombo = loadedSave ? loadedSave.specialPetCombo : 1.0;
+  const originalPets = loadedSave ? loadedSave.originalPets : emptyArray;
+
   const ascensionKey =
     data.AscensionCount > maxKey ? maxKey : data.AscensionCount;
   const mainTeamVisible = data.AscensionCount < 55;
@@ -335,67 +352,42 @@ export default function Expeditions() {
   const seedTeamVisible = data.AscensionCount >= 55;
   const subclassExpTeamVisible = data.AscensionCount >= 55;
 
-  const includeLocked = false;
-
-  useEffect(() => {
-    let recalculate = true;
-
-    setRefreshGroups(false);
+  const groups = useMemo(() => {
     console.log(`handle groups called`);
     const petData = data?.PetsCollection || [];
-    if (petData.length === 0) return null;
+    if (loadedSave === null || petData.length === 0) return emptyArray;
     const selectedItemsById = petData.reduce((accum, item) => {
-      accum[parseInt(item.ID as any, 10)] = item;
+      accum[item.ID] = item;
       return accum;
     }, {});
 
     const localPets = selectedItems
       .filter((e) => e < 9999)
       .map((petId) => selectedItemsById[petId]);
-    const keyString = selectedItems.sort().join(",");
-    let groups = groupCache[keyString];
-    if (groups && !recalculate) {
-      setGroups(groups);
-    } else {
-      groups = petHelper.findBestGroups(
-        localPets,
-        defaultRank,
-        groupRankCritera,
-        numTeams === -1 ? data.ExpeditionLimit : numTeams,
-        {
-          tokenDamageBias: tokenDamageBias,
-          activeBonuses: activeCustomBonuses,
-          setFailedFilters: setFailedFilters,
-          petWhiteList: petWhiteList,
-          usePromos: usePromos,
-          maxTopStat: maxTopStat,
-          ignorePetRanks: ignorePetRanks,
-          equalisePets: equalisePets,
-        },
-      );
-      setGroupCache({ ...groupCache, [keyString]: groups });
-      setGroups(groups);
-      let groupCacheMap = {};
-      groups.forEach((inner_group) => {
-        inner_group.forEach((group_pet) => {
-          let finalPet = JSON.parse(JSON.stringify(group_pet));
-          finalPet.name = petNames[finalPet.ID]
-            ? petNames[finalPet.ID].name
-            : petNames[9999].name;
-          groupCacheMap[group_pet.ID] = finalPet;
-        });
-      });
-      setGroupsCache(groupCacheMap);
-    }
+    return petHelper.findBestGroups(
+      localPets,
+      defaultRank,
+      groupRankCritera,
+      numTeams === -1 ? data.ExpeditionLimit : numTeams,
+      {
+        tokenDamageBias: tokenDamageBias,
+        activeBonuses: activeCustomBonuses,
+        setFailedFilters: setFailedFilters,
+        petWhiteList: petWhiteList,
+        usePromos: usePromos,
+        maxTopStat: maxTopStat,
+        ignorePetRanks: ignorePetRanks,
+        equalisePets: equalisePets,
+      },
+    );
   }, [
-    setGroupsCache,
+    loadedSave,
     activeCustomBonuses,
     defaultRank,
     groupRankCritera,
     numTeams,
     petWhiteList,
     tokenDamageBias,
-    refreshGroups,
     data,
     selectedItems,
     usePromos,
@@ -404,86 +396,20 @@ export default function Expeditions() {
     ignorePetRanks,
   ]);
 
-  const dataLoaded = useRef(false);
-
+  // Persist the current groups for the pets page.
   useEffect(() => {
-    if (dataLoaded.current === false && manualEnabledPetsLoaded) {
-      dataLoaded.current = true;
-      let uploadedData = clientData;
-      uploadedData.PetDamageBonuses = mathHelper.createDecimal(
-        uploadedData.PetDamageBonusesBD,
-      ) as any;
-      (clientData as any).petDamageBD = uploadedData.PetDamageBonuses;
-      setpetDamageBD(uploadedData.PetDamageBonuses as any);
-
-      let specialPetCombo = 1;
-      for (let i = 0; i < uploadedData.PetsSpecial.length; i++) {
-        let t = uploadedData.PetsSpecial[i];
-        if (t.BonusID === 5007 && t.Active === 1) {
-          specialPetCombo += t.BonusPower / 100;
-        }
-      }
-      specialPetCombo = helper.roundThreeDecimal(specialPetCombo);
-
-      setComboSelector(specialPetCombo);
-      setDefaultSpecialCombo(specialPetCombo);
-
-      if (numTeams === -1) {
-        setNumTeams(uploadedData.ExpeditionLimit);
-      }
-      setGroupCache({});
-
-      uploadedData.PetsCollection.sort((a, b) => a.ID - b.ID);
-
-      let tempPets = [];
-      let origPets = [];
-      const positiveRankedPets = uploadedData.PetsCollection.filter((pet) => {
-        const isValidLocked = includeLocked
-          ? true
-          : petHelper.petUnlocked(uploadedData, pet);
-        if (isValidLocked) {
-          origPets.push(pet);
-        }
-        //If set to 0, we manually want this pet disabled
-        if (
-          (isValidLocked && manualEnabledPets[pet.ID] !== 0) ||
-          manualEnabledPets[pet.ID] === 1
-        ) {
-          tempPets.push(pet);
-          return true;
-        }
-        return false;
-        // return isValidRank && isValidLocked;
-      }).map((pet) => pet.ID);
-      setSelectedItems(positiveRankedPets);
-      setOriginalPets(origPets);
-      setSelectedPets(tempPets);
-
-      setRefreshGroups(true);
-
-      setRunTimeData(clientData);
-    }
-  }, [
-    manualEnabledPets,
-    manualEnabledPetsLoaded,
-    clientData,
-    includeLocked,
-    numTeams,
-    setComboSelector,
-    setData,
-    setNumTeams,
-  ]);
-
-  useEffect(() => {
-    setRefreshGroups(true);
-  }, [
-    defaultRank,
-    comboSelector,
-    groupRankCritera,
-    numTeams,
-    tokenDamageBias,
-    activeCustomBonuses,
-  ]);
+    let groupCacheMap = {};
+    groups.forEach((inner_group) => {
+      inner_group.forEach((group_pet) => {
+        let finalPet = JSON.parse(JSON.stringify(group_pet));
+        finalPet.name = petNames[finalPet.ID]
+          ? petNames[finalPet.ID].name
+          : petNames[9999].name;
+        groupCacheMap[group_pet.ID] = finalPet;
+      });
+    });
+    setGroupsCache(groupCacheMap);
+  }, [groups, setGroupsCache]);
 
   let whiteListAlertText = "";
 
@@ -710,7 +636,8 @@ export default function Expeditions() {
    * @param {number[]} items - Array of selected pet indices from the chooser.
    */
   const handleItemSelected = (items) => {
-    setSelectedItems(items);
+    // Kept in default (string) sort order, matching the order groups were always calculated on.
+    setSelectedItems([...items].sort());
 
     const petData = data?.PetsCollection || [];
     let localPets = [];
@@ -746,10 +673,6 @@ export default function Expeditions() {
 
       return newEnabled;
     });
-
-    if (items) {
-      setRefreshGroups(true);
-    }
   };
 
   leftOver1Pets = leftOver1Pets.sort(
@@ -1009,7 +932,7 @@ export default function Expeditions() {
                   <span className="groups-tooltip-content">
                     <h3>Group Score ({totalScore})</h3>
                     <ScoreSection
-                      data={data}
+                      petDamageBD={petDamageBD}
                       group={group}
                       totalScore={totalScore}
                       defaultRank={defaultRank}
@@ -1149,8 +1072,6 @@ export default function Expeditions() {
                                 }
                                 return temp;
                               });
-
-                              setRefreshGroups(true);
                               return;
                             }}
                           >
@@ -1200,8 +1121,6 @@ export default function Expeditions() {
 
                                 return temp;
                               });
-
-                              setRefreshGroups(true);
                               return;
                             }}
                           >
@@ -1889,9 +1808,7 @@ export default function Expeditions() {
                           pet: petObj,
                         });
                         return temp;
-                      });
-                      setRefreshGroups(true);
-                    }}
+                      });                    }}
                   />
 
                   <div
@@ -1947,9 +1864,7 @@ export default function Expeditions() {
                               }
                             }
                             return temp;
-                          });
-                          setRefreshGroups(true);
-                        }}
+                          });                        }}
                         value={""}
                       >
                         {[
@@ -2244,9 +2159,7 @@ export default function Expeditions() {
                               }
                             }
                             return temp;
-                          });
-                          setRefreshGroups(true);
-                        }}
+                          });                        }}
                         defaultValue={" "}
                         // value={petWhiteList[e.ID].mode}
                       >
@@ -2431,7 +2344,6 @@ export default function Expeditions() {
                 }}
               >
                 {petWhiteList
-                  .sort((a, b) => a.label.localeCompare(b.label))
                   .map((pet, index) => {
                     if (pet.pet.Type === 2) return <></>;
 
@@ -2635,9 +2547,7 @@ export default function Expeditions() {
                                   return inner_pet.id !== pet.id;
                                 });
                                 return temp;
-                              });
-                              setRefreshGroups(true);
-                            }}
+                              });                            }}
                           >
                             <Image alt="X (cross to remove)" src={xIcon} fill />
                           </div>
@@ -2676,9 +2586,7 @@ export default function Expeditions() {
                                 );
                                 tempPet.placement = choice.target.value;
                                 return temp;
-                              });
-                              setRefreshGroups(true);
-                            }}
+                              });                            }}
                           >
                             <option value={PLACEMENT_BLACKLIST}>
                               Blacklist
@@ -2735,9 +2643,7 @@ export default function Expeditions() {
                                       choice.target.value,
                                     );
                                     return temp;
-                                  });
-                                  setRefreshGroups(true);
-                                }}
+                                  });                                }}
                               >
                                 {Array.apply(null, Array(Number(numTeams))).map(
                                   (e, index) => {
@@ -2786,9 +2692,7 @@ export default function Expeditions() {
                                       );
                                       tempPet.parameters.damageBias = Number(x);
                                       return temp;
-                                    });
-                                    setRefreshGroups(true);
-                                  } catch (err) {
+                                    });                                  } catch (err) {
                                     console.log(err);
                                   }
                                 }}
@@ -2997,7 +2901,6 @@ export default function Expeditions() {
                 }}
               >
                 {petWhiteList
-                  .sort((a, b) => a.label.localeCompare(b.label))
                   .map((pet, index) => {
                     if (pet.pet.Type === 1) return <></>;
 
@@ -3201,9 +3104,7 @@ export default function Expeditions() {
                                   return inner_pet.id !== pet.id;
                                 });
                                 return temp;
-                              });
-                              setRefreshGroups(true);
-                            }}
+                              });                            }}
                           >
                             <Image alt="X (cross to remove)" src={xIcon} fill />
                           </div>
@@ -3242,9 +3143,7 @@ export default function Expeditions() {
                                 );
                                 tempPet.placement = choice.target.value;
                                 return temp;
-                              });
-                              setRefreshGroups(true);
-                            }}
+                              });                            }}
                           >
                             <option value={PLACEMENT_BLACKLIST}>
                               Blacklist
@@ -3301,9 +3200,7 @@ export default function Expeditions() {
                                       choice.target.value,
                                     );
                                     return temp;
-                                  });
-                                  setRefreshGroups(true);
-                                }}
+                                  });                                }}
                               >
                                 {Array.apply(null, Array(Number(numTeams))).map(
                                   (e, index) => {
@@ -3352,9 +3249,7 @@ export default function Expeditions() {
                                       );
                                       tempPet.parameters.damageBias = Number(x);
                                       return temp;
-                                    });
-                                    setRefreshGroups(true);
-                                  } catch (err) {
+                                    });                                  } catch (err) {
                                     console.log(err);
                                   }
                                 }}
@@ -3691,8 +3586,6 @@ export default function Expeditions() {
                                       }
                                       return temp;
                                     });
-
-                                    setRefreshGroups(true);
                                     return;
                                   }}
                                 >

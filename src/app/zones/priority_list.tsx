@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useHydrated } from '@util/useHydrated';
 
 import helper from '../util/helper';
 import { Reorder } from 'framer-motion'
@@ -6,6 +6,8 @@ import Image from 'next/image';
 import CrossIcon from '@images/icons/x_icon.svg';
 import DragIcon from '@images/icons/drag_icon.svg';
 import RefreshIcon from '@images/icons/refresh_lightgray.svg';
+
+const emptyList = [];
 
 /**
  * Priority_List provides the core implementation for the Priority_List routine used in this module.
@@ -24,10 +26,9 @@ export default function Priority_List({
     leader
 }) {
 
-    const [internal_list, setInternalList] = useState([]);
-    useEffect(() => {
-        setInternalList(priorityList)
-    }, [priorityList])
+    // Empty until hydrated, matching the server render.
+    const hydrated = useHydrated();
+    const internal_list = hydrated ? priorityList : emptyList;
 
     return (
         <div style={{ height: '100%' }}>

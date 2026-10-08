@@ -1,5 +1,6 @@
 
-import { useState, useEffect, useMemo, } from 'react';
+import { useState, useEffect, useMemo, useRef, } from 'react';
+import { useHydrated } from '@util/useHydrated';
 import ExpeditionFocus from './expedition_focus.jsx';
 import infoIcon from '@images/icons/info_thick.svg';
 import MouseOverPopover from "../util/Tooltip";
@@ -35,25 +36,16 @@ export default function Zones({
     TimeToClear, setCardZones
 }) {
 
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
     const [clientData, setData] = useLocalStorage('userData', DefaultSave);
-    const [data, setRunTimeData] = useState(DefaultSave);
-    useEffect(() => {
-        setRunTimeData(clientData);
-    }, [clientData]);
+    const data = hydrated ? clientData : DefaultSave;
 
     const [ZONE_PRIORITY, setZonePriority] = useLocalStorage('zone_priority', zone_priority);
-    const [zone_priority_client, setZonePriorityClient] = useState(zone_priority);
-
-    useEffect(() => {
-        setZonePriorityClient(ZONE_PRIORITY);
-    }, [ZONE_PRIORITY]);
+    const zone_priority_client = hydrated ? ZONE_PRIORITY : zone_priority;
 
     const [ZONE_RATIOS, setZoneRatios] = useLocalStorage('zone_ratios', zone_ratios);
-    const [zone_ratios_client, setZoneRatiosClient] = useState(zone_ratios);
-
-    useEffect(() => {
-        setZoneRatiosClient(ZONE_RATIOS);
-    }, [ZONE_RATIOS]);
+    const zone_ratios_client = hydrated ? ZONE_RATIOS : zone_ratios;
 
     const pets_global = useMemo(() => {
         let map = {};
@@ -288,6 +280,8 @@ export default function Zones({
     let zone_leader = zone_stuff.zone_leader;
     //
 
+    // The mount run's target wave was always overwritten by Zones' load reset, so it is not applied.
+    const waveSyncedOnce = useRef(false);
     useEffect(() => {
 
         let hp_goal: DecimalSource = 1;
@@ -322,7 +316,7 @@ export default function Zones({
 
 
                 goal_wave = targetWave === -1 || !manualTargetWave ? zone_to_work.data.unlock : targetWave;
-                if (targetWave === -1 || !manualTargetWave ) {
+                if (waveSyncedOnce.current && (targetWave === -1 || !manualTargetWave)) {
                     setTargetWave(goal_wave)
                 }
             }
@@ -387,6 +381,7 @@ export default function Zones({
             zone_to_work.remaining_hp = mathHelper.createDecimal(0);
         }
         setZoneToClear(zone_to_work);
+        waveSyncedOnce.current = true;
 
     }, [
         setHasLocked, setSelectedZone, setTargetWave, setZoneToClear, manualTargetWave, setManualTargetWave,

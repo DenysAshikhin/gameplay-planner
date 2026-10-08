@@ -2,6 +2,7 @@
 
 import { isMobile } from 'mobile-device-detect';
 import { useState, useEffect, useMemo, } from 'react';
+import { useHydrated } from '@util/useHydrated';
 import ReactGA from "react-ga4";
 ReactGA.initialize([{
     trackingId: "G-GGLPK02VH8",
@@ -268,9 +269,9 @@ const TimeToClear = function ({
  */
 export default function Zones() {
 
-    const [mobileMode, setMobileMode] = useState(false);
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
     useEffect(() => {
-        setMobileMode(isMobile);
         if (isMobile) {
             setTimeout(() => {
                 const viewport = document.querySelector('meta[name="viewport"]');
@@ -283,12 +284,7 @@ export default function Zones() {
     }, []);
 
     const [clientData, setData] = useLocalStorage('userData', DefaultSave);
-    const [data, setRunTimeData] = useState(DefaultSave);
-    useEffect(() => {
-        setTargetWave(-1); //reset value to default before loading the actual save file
-        setRunTimeData(clientData);
-    }, [clientData]);
-
+    const data = hydrated ? clientData : DefaultSave;
 
     const [zoneToClear, setZoneToClear] = useState(null);
     const [hasLocked, setHasLocked] = useState(false);
@@ -296,6 +292,12 @@ export default function Zones() {
     const [cardZones, setCardZones] = useState([]);
     const [outerUnlockedIDs, setOuterUnlockedIDs] = useState({});
     const [targetWave, setTargetWave] = useState(-1);
+    //reset value to default before loading the actual save file
+    const [loadedData, setLoadedData] = useState(data);
+    if (loadedData !== data) {
+        setLoadedData(data);
+        setTargetWave(-1);
+    }
     const [manualTargetWave, setManualTargetWave] = useState(false);
     const [selectedZone, setSelectedZone] = useState(-1);
     const [teamToRun, setTeamToRun] = useState(1);

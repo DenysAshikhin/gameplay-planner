@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, } from 'react';
+import { useHydrated } from '@util/useHydrated';
 import MouseOverPopover from "../util/Tooltip";
 import DefaultSave from '../util/tempSave.json';
 import useLocalStorage from "use-local-storage";
@@ -42,6 +43,37 @@ import {
     MININGPWR,
     cardMapImg, cardLabelImg, defaultWeights, CARD_DISPLAY_IDS, permPowerBonusFormula, tempPowerBonusFormula, powerFormula, cardIDMap, maxKey
 } from '../util/cardMapping';
+
+// Stable fallback for stored objects before hydration.
+const emptyObject = {};
+
+/**
+ * zonesFromSave collects the zones currently run in the save and the recommended zones by card priority.
+ *
+ * @returns {*} Current (copied), pinned and recommended zone maps.
+ */
+function zonesFromSave(save) {
+    let temp_zones = {};
+    save.ExpeditionTeam.forEach((cur_team) => {
+        if (cur_team.InExpedition === 1) {
+            temp_zones[cur_team.WhichExpedition] = save.ExpeditionsCollection.find((a) => a.ID === cur_team.WhichExpedition)
+        }
+    });
+
+    let recom_temp = {};
+    card_priority.forEach((exp_id) => {
+        let found = save.ExpeditionsCollection.find((cur_exped) => cur_exped.ID === exp_id && cur_exped.Locked === 1);
+        if (found && (Object.values(recom_temp).length < save.ExpeditionLimit)) {
+            recom_temp[exp_id] = found;
+        }
+    })
+
+    return {
+        current_zones: JSON.parse(JSON.stringify(temp_zones)),
+        pinned_zones: temp_zones,
+        recommended_zones: recom_temp,
+    };
+}
 
 const CardCard = ({
     data, card, i, bonus_map,
@@ -279,48 +311,30 @@ export default function CardFocus({
 }) {
 
 
+    // Server snapshot keeps the hydration render on defaults; stored values apply right after.
+    const hydrated = useHydrated();
     const [hoveredCard, setHoveredCard] = useState(-1);
     const [showLockedZones, setShowLockedZones] = useState(true);
     const [pinnedZones, setPinnedZones] = useState({});
 
-    const [current_zones, setCurrentZones] = useState({});
-    const [recommended_zones, setRecommendedZones] = useState({});
-
     const [clientData, setData] = useLocalStorage('userData', DefaultSave);
-    const [data, setRunTimeData] = useState(DefaultSave);
-    useEffect(() => {
-        setRunTimeData(clientData);
-        let temp_zones = {};
-        clientData.ExpeditionTeam.forEach((cur_team) => {
-            if (cur_team.InExpedition === 1) {
-                temp_zones[cur_team.WhichExpedition] = clientData.ExpeditionsCollection.find((a) => a.ID === cur_team.WhichExpedition)
-            }
-            setCurrentZones(JSON.parse(JSON.stringify(temp_zones)));
-            setPinnedZones(temp_zones);
-        });
+    const data = hydrated ? clientData : DefaultSave;
+    const save_zones = useMemo(() => hydrated ? zonesFromSave(clientData) : null, [hydrated, clientData]);
+    const current_zones = save_zones ? save_zones.current_zones : emptyObject;
+    const recommended_zones = save_zones ? save_zones.recommended_zones : emptyObject;
 
-        let recom_temp = {};
-        card_priority.forEach((exp_id) => {
-            let found = clientData.ExpeditionsCollection.find((cur_exped) => cur_exped.ID === exp_id && cur_exped.Locked === 1);
-            if (found && (Object.values(recom_temp).length < clientData.ExpeditionLimit)) {
-                recom_temp[exp_id] = found;
-            }
-        })
-        setRecommendedZones(recom_temp);
-
-    }, [clientData]);
+    // Pins reset to the save's running zones whenever the save changes.
+    const [pinned_source, setPinnedSource] = useState(save_zones);
+    if (pinned_source !== save_zones) {
+        setPinnedSource(save_zones);
+        setPinnedZones(save_zones ? save_zones.pinned_zones : emptyObject);
+    }
 
     const [clientPresets, setPresets] = useLocalStorage('client_card_presets', {});
-    const [presets, setRunTimePresets] = useState({});
-    useEffect(() => {
-        setRunTimePresets(clientPresets);
-    }, [clientPresets]);
+    const presets = hydrated ? clientPresets : emptyObject;
 
     const [showA14HintClient, setShowA14Hint] = useLocalStorage('client_showA14Hint', true);
-    const [showA14Hint, setShowA14HintRuntime] = useState(true);
-    useEffect(() => {
-        setShowA14HintRuntime(showA14HintClient);
-    }, [showA14HintClient]);
+    const showA14Hint = hydrated ? showA14HintClient : true;
 
     const [currentSaveName, setCurrentSaveName] = useState('');
     const [importPreset, setImportPreset] = useState('');
