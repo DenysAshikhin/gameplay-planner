@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Playwright snapshots/fixtures are compared byte-for-byte; keep LF on every platform
+e2e/__snapshots__/** text eol=lf
+e2e/fixtures/** text eol=lf
