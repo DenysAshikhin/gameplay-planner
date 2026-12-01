@@ -13,6 +13,8 @@ ExecStart=/usr/bin/node server.js
 Restart=on-failure
 RestartSec=3
 TimeoutStopSec=15
+# Next exits with 143 on SIGTERM.
+SuccessExitStatus=143
 
 # Optimized images: /var/cache/gameplay-planner (each release's .next/cache links here).
 CacheDirectory=gameplay-planner
