@@ -96,6 +96,7 @@ jobs:
       - name: Pack the site
         if: ${{ !inputs.record_snapshots }}
         run: |
+          rm -rf dist/.next/cache    # written by the E2E run; the VPS keeps its own
           tar -czf gameplay-planner.tar.gz -C dist .
           sha256sum gameplay-planner.tar.gz > gameplay-planner.tar.gz.sha256
 

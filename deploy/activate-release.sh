@@ -45,8 +45,15 @@ if ! healthy; then
 fi
 echo "$tag is live"
 
-# Prune: keep the newest $KEEP release folders (current is always among them) and failure markers of the last 10.
-ls -1dt "$REL"/build-*/ 2>/dev/null | tail -n +$((KEEP + 1)) | while read -r old; do
-    [[ ${old%/} == "$REL/$tag" ]] || rm -rf --one-file-system "${old%/}"
-done
-ls -1t "$REL"/build-*.failed 2>/dev/null | tail -n +11 | xargs -r rm -f
+# Prune: keep the newest $KEEP release folders (current is always among them) and the last 10 failure markers.
+shopt -s nullglob
+releases=("$REL"/build-*/)
+failed=("$REL"/build-*.failed)
+if (( ${#releases[@]} > KEEP )); then
+    ls -1dt "${releases[@]}" | tail -n +$((KEEP + 1)) | while read -r old; do
+        [[ ${old%/} == "$REL/$tag" ]] || rm -rf --one-file-system "${old%/}"
+    done
+fi
+if (( ${#failed[@]} > 10 )); then
+    ls -1t "${failed[@]}" | tail -n +11 | xargs -r rm -f
+fi

@@ -33,7 +33,8 @@ if [[ ! -d $REL/$tag ]]; then
     tar -xzf "$tmp/site.tar.gz" -C "$tmp/site" --no-same-owner --no-same-permissions
     [[ -f $tmp/site/server.js && -d $tmp/site/.next/static ]] || { echo "$tag is not a site build"; exit 1; }
     # Optimized images are kept across deploys in the service's cache directory.
-    ln -sfn /var/cache/gameplay-planner "$tmp/site/.next/cache"
+    rm -rf "$tmp/site/.next/cache"
+    ln -s /var/cache/gameplay-planner "$tmp/site/.next/cache"
     chmod -R go-w,a+rX "$tmp/site"
     mv -T "$tmp/site" "$REL/$tag"
 fi
