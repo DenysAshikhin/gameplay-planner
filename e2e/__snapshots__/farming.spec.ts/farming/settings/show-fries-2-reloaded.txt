@@ -699,16 +699,6 @@ body
   span "1.41e+90647"
 --- graph text ---
 00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:01m
 00h:01m
 1.41e+90647
 Total HP Made

@@ -15,6 +15,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     ...devices["Desktop Chrome"],
+    // Snapshots show local times of the fixed test clock; pin the zone so they match on every machine.
+    timezoneId: "America/Toronto",
   },
   // Tests run against the packaged site (dist/), the same files the VPS runs.
   // CI builds and packages in earlier steps; locally the test run does it.

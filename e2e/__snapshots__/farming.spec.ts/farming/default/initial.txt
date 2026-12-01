@@ -592,26 +592,8 @@ body
   span "5.95e+22"
 --- graph text ---
 00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
-00h:0s
 00h:01m
-00h:01m
-1.59e+230
-1.59e+230
-1.59e+230
-1.59e+230
 1.59e+230
 Total HP Made
-5.95e+22
-5.95e+22
-5.95e+22
-5.95e+22
 5.95e+22
 Total Fries Made

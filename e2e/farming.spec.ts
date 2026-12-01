@@ -1,14 +1,19 @@
 import type { Page } from "@playwright/test";
-import { test, expect, openSettled, domSnapshot, PLATFORM } from "./support";
+import { test, expect, openSettled, domSnapshot } from "./support";
 
 const ROUTE = "/farming";
 
 // DOM snapshot plus recharts SVG text (axis ticks/labels), which domSnapshot skips; ticks expose expDiff/graph data.
+// Repeated identical ticks (a flat axis) are kept once: how many recharts draws depends on font metrics.
 async function snap(page: Page): Promise<string> {
   await page.mouse.move(0, 0);
   const dom = await domSnapshot(page);
-  const graph = await page.locator("svg text").allTextContents();
+  const graph = dedupeRuns(await page.locator("svg text").allTextContents());
   return `${dom}\n--- graph text ---\n${graph.join("\n")}`;
+}
+
+function dedupeRuns(lines: string[]): string[] {
+  return lines.filter((line, i) => i === 0 || line !== lines[i - 1]);
 }
 
 async function open(page: Page): Promise<string> {
@@ -273,7 +278,7 @@ test.describe("farming", () => {
     await topPlantInput(page).fill("2");
     await page.getByRole("button", { name: "Calculate AFK" }).click();
     await expect(lastRunDone(page)).toBeVisible({ timeout: 240_000 });
-    expect(await snap(page)).toMatchSnapshot(["farming", "afk", PLATFORM, "01-result.txt"]);
+    expect(await snap(page)).toMatchSnapshot(["farming", "afk", "01-result.txt"]);
     await hoursToCalc(page).fill("0.05");
     expect(await snap(page)).toMatchSnapshot(["farming", "afk", "02-hours-changed.txt"]);
     await page.getByLabel("Specify if fries should be displayed on the graph").click();

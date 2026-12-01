@@ -823,8 +823,4 @@ body
 1.41e+90647
 Total HP Made
 1.39e+2526
-1.39e+2526
-1.39e+2526
-1.39e+2526
-1.39e+2526
 Total Fries Made
