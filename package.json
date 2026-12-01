@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "test:e2e": "playwright test",
     "test:e2e:dev": "playwright test -c playwright.dev.config.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
