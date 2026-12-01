@@ -25,7 +25,7 @@ How the site gets from `main` to the VPS, and how to set the VPS up or fix it.
 |---|---|
 | `fetch-release.sh`, `activate-release.sh` | `/usr/local/lib/gameplay-planner/` (root:root 755) |
 | `systemd/*` | `/etc/systemd/system/` |
-| `nginx/gameplayplanner.conf` | `/etc/nginx/sites-available/` (linked from `sites-enabled/`) |
+| `nginx/gameplayplanner.conf` | `/etc/nginx/conf.d/` (nginx.org package; its `default.conf` removed) |
 | `nginx/gameplayplanner-tls.conf`, `nginx/gameplayplanner-headers.conf` | `/etc/nginx/snippets/` |
 
 Changing a file here doesn't change the VPS: copy it there and reload (`systemctl daemon-reload`, or
@@ -70,6 +70,7 @@ As root on Ubuntu 22.04+:
 ```bash
 # Node 24 (NodeSource) and nginx (nginx.org stable; needs 1.25.1+ for 'http2 on')
 # -> see https://github.com/nodesource/distributions and https://nginx.org/en/linux_packages.html
+mkdir -p /etc/nginx/snippets && rm -f /etc/nginx/conf.d/default.conf
 
 useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin gameplay
 useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin gp-deploy
