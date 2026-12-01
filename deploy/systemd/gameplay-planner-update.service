@@ -1,0 +1,34 @@
+# Deploys the newest GitHub release of the site. The download and unpacking run as the unprivileged 'gp-deploy'
+# user; only activate-release.sh (switch, restart, health check, rollback) runs as root ('+' prefix).
+[Unit]
+Description=Deploy the latest gameplayplanner.com release from GitHub
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=gp-deploy
+Group=gp-deploy
+ExecStart=/usr/local/lib/gameplay-planner/fetch-release.sh
+ExecStartPost=+/usr/local/lib/gameplay-planner/activate-release.sh
+TimeoutStartSec=15min
+UMask=0022
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ReadWritePaths=/srv/gameplay-planner/releases
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM

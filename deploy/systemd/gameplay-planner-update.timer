@@ -1,0 +1,11 @@
+# Checks GitHub for a new site release every 2 minutes.
+[Unit]
+Description=Check for a new gameplayplanner.com release
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=2min
+RandomizedDelaySec=15s
+
+[Install]
+WantedBy=timers.target

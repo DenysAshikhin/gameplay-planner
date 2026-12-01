@@ -1,0 +1,146 @@
+# Every push to main: lint, typecheck, build, run the E2E suite against the packaged site, then publish it as a
+# GitHub release. The VPS checks for new releases every few minutes and deploys them (see deploy/ in this repo).
+#
+# Run it by hand with "record snapshots" ticked to record Linux E2E snapshots that are missing (for example after
+# adding a test or a per-platform snapshot). Their files come back as the "linux-snapshots" artifact to commit; no
+# release is made.
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      record_snapshots:
+        description: Record missing Linux E2E snapshots (no release)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    # Fixed browser and fonts, so snapshots recorded here stay valid. Keep the tag equal to @playwright/test.
+    container: mcr.microsoft.com/playwright:v1.64.0-noble
+    timeout-minutes: 75
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      # Full history (without file contents) for the public/ file dates below.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check the container matches @playwright/test
+        run: |
+          want="$(node -p "require('@playwright/test/package.json').version")"
+          test "$want" = "1.64.0" || { echo "Update the container tag in release.yml to v$want-noble"; exit 1; }
+
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+      # A fresh checkout dates every file today. Date public/ files by their last commit instead, so their ETags
+      # only change when the file does and browsers keep using cached images across deploys.
+      - name: Date public/ files by last commit
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git -c core.quotePath=false log --format='@%ct' --name-only -- public |
+            awk '/^@/ { t = substr($0, 2); next } NF && !($0 in seen) { seen[$0] = 1; print t "\t" $0 }' |
+            while IFS=$'\t' read -r t f; do [ -f "$f" ] && touch -d "@$t" "$f"; done
+
+      - run: npm run package
+
+      - name: E2E tests
+        run: |
+          if [ "${{ inputs.record_snapshots }}" = "true" ]; then
+            npx playwright test --update-snapshots=missing
+          else
+            npx playwright test --update-snapshots=none
+          fi
+
+      - name: Upload recorded snapshots
+        if: always() && inputs.record_snapshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-snapshots
+          path: e2e/__snapshots__/
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: test-results/
+          retention-days: 7
+
+      - name: Pack the site
+        if: ${{ !inputs.record_snapshots }}
+        run: |
+          tar -czf gameplay-planner.tar.gz -C dist .
+          sha256sum gameplay-planner.tar.gz > gameplay-planner.tar.gz.sha256
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !inputs.record_snapshots }}
+        with:
+          name: site
+          path: gameplay-planner.tar.gz*
+          retention-days: 7
+
+  release:
+    needs: build
+    if: ${{ !inputs.record_snapshots }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      KEEP_RELEASES: "5"
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+
+      - name: Check the archive
+        run: sha256sum -c gameplay-planner.tar.gz.sha256
+
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: gameplay-planner.tar.gz
+
+      - name: Publish the release
+        run: |
+          tag="build-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::8}"
+          gh release create "$tag" gameplay-planner.tar.gz gameplay-planner.tar.gz.sha256 \
+            --target "$GITHUB_SHA" --latest \
+            --title "Site build ${GITHUB_SHA::8}" \
+            --notes "Automatic build of ${GITHUB_SHA} (run ${GITHUB_RUN_ID}). The VPS deploys the latest release."
+
+      - name: Delete old releases
+        run: |
+          gh release list --limit 100 --json tagName,createdAt \
+            --jq "map(select(.tagName | startswith(\"build-\"))) | sort_by(.createdAt) | reverse | .[${KEEP_RELEASES}:] | .[].tagName" |
+          while read -r old; do gh release delete "$old" --yes --cleanup-tag; done

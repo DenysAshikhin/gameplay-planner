@@ -1,0 +1,48 @@
+# gameplayplanner.com: the Next.js server on 127.0.0.1:3000 (HTTP). nginx terminates HTTPS in front of it.
+# Runs as the unprivileged 'gameplay' user, which can read the site but write only its image cache.
+[Unit]
+Description=gameplayplanner.com (Next.js behind nginx)
+After=network.target
+
+[Service]
+User=gameplay
+Group=gameplay
+WorkingDirectory=/srv/gameplay-planner/current
+Environment=NODE_ENV=production PORT=3000 HOSTNAME=127.0.0.1 NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+
+# Optimized images: /var/cache/gameplay-planner (each release's .next/cache links here).
+CacheDirectory=gameplay-planner
+UMask=0077
+
+# The VPS has under 1 GB of RAM.
+MemoryHigh=450M
+MemoryMax=600M
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
