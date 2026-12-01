@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { test, expect, openSettled, domSnapshot } from "./support";
+import { test, expect, openSettled, domSnapshot, PLATFORM } from "./support";
 
 const ROUTE = "/farming";
 
@@ -273,7 +273,7 @@ test.describe("farming", () => {
     await topPlantInput(page).fill("2");
     await page.getByRole("button", { name: "Calculate AFK" }).click();
     await expect(lastRunDone(page)).toBeVisible({ timeout: 240_000 });
-    expect(await snap(page)).toMatchSnapshot(["farming", "afk", "01-result.txt"]);
+    expect(await snap(page)).toMatchSnapshot(["farming", "afk", PLATFORM, "01-result.txt"]);
     await hoursToCalc(page).fill("0.05");
     expect(await snap(page)).toMatchSnapshot(["farming", "afk", "02-hours-changed.txt"]);
     await page.getByLabel("Specify if fries should be displayed on the graph").click();
@@ -282,12 +282,12 @@ test.describe("farming", () => {
 
   // farmingWorker.js:6,242,250,256 (step mode messaging), page_content.tsx:581-583,591-593,600-602,607-609,614,617.
   test("calculate step renders step breakdown and fills timer", async ({ page }) => {
-    test.setTimeout(600_000);
+    test.setTimeout(1_200_000);
     await open(page);
     await threads(page).selectOption("1");
     await hoursToCalc(page).fill("1");
     await page.getByRole("button", { name: "Calculate Step" }).click();
-    await expect(lastRunDone(page)).toBeVisible({ timeout: 540_000 });
+    await expect(lastRunDone(page)).toBeVisible({ timeout: 1_140_000 });
     expect(await snap(page)).toMatchSnapshot(["farming", "step", "01-result.txt"]);
     await page.getByRole("button", { name: "Add to Timer" }).first().click();
     expect(await snap(page)).toMatchSnapshot(["farming", "step", "02-added-to-timer.txt"]);

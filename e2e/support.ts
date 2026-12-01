@@ -6,6 +6,9 @@ import path from "node:path";
 export const LATEST_SAVE = readFileSync(path.join(__dirname, "fixtures", "latest-save.json"), "utf8");
 const FIXED_TIME = new Date("2026-10-01T12:00:00Z");
 
+// Font metrics differ between Windows and Linux, so layout-sensitive snapshots are kept per platform.
+export const PLATFORM = process.platform === "win32" ? "windows" : "linux";
+
 export type SaveMode = "default" | "latest";
 
 type Fixtures = {

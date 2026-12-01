@@ -16,8 +16,11 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     ...devices["Desktop Chrome"],
   },
+  // Tests run against the packaged site (dist/), the same files the VPS runs.
+  // CI builds and packages in earlier steps; locally the test run does it.
   webServer: {
-    command: `npm run build && node node_modules/next/dist/bin/next start -p ${PORT}`,
+    command: process.env.CI ? "node dist/server.js" : "npm run build && npm run package && node dist/server.js",
+    env: { PORT: String(PORT), HOSTNAME: "127.0.0.1" },
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 600_000,

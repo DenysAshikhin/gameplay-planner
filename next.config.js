@@ -8,7 +8,8 @@ const nextConfig = {
     minimumCacheTTL: 360,
   },
 
-  distDir: 'new_build/.next',
+  // Self-contained server (node server.js) for the VPS; see scripts/package-standalone.mjs.
+  output: 'standalone',
   turbopack: {
     root: __dirname,
   },

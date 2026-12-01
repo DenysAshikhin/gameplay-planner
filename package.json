@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev -p 3002",
     "build": "next build",
-    "start": "next start",
+    "package": "node scripts/package-standalone.mjs",
+    "start": "node dist/server.js",
     "lint": "eslint .",
     "test:e2e": "playwright test",
     "test:e2e:dev": "playwright test -c playwright.dev.config.ts",

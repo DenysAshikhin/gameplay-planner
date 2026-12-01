@@ -47,8 +47,8 @@
     "**/*.ts",
     "**/*.js",
     "**/*.tsx",
-    "new_build/.next/types/**/*.ts",
-    "new_build/.next/dev/types/**/*.ts"
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
   "types": [
     "webpack-env"
