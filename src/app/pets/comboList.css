@@ -22,3 +22,7 @@
 .MuiSvgIcon-root {
     filter: invert(56%) sepia(0%) saturate(1112%) hue-rotate(144deg) brightness(90%) contrast(88%);
 }
+/* MUI 6+ renders the summary as a <button>, which doesn't inherit the page font. */
+.MuiAccordionSummary-root {
+    font: inherit;
+}
