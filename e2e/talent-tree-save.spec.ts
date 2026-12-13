@@ -31,7 +31,7 @@ function levelsOf(order: number[]) {
 
 async function openPlanner(page: Page) {
   await page.goto("/talent_tree");
-  await page.locator(".tt-talent-card").first().waitFor();
+  await page.locator('.tt-page[data-settings="saved"]').waitFor();
 }
 
 test("without an imported save, My save is unavailable", async ({ page }) => {
@@ -68,7 +68,7 @@ test("My save starts from the player's tree and plans what comes next", async ({
   await page.locator("#pointsInput").blur();
   await expect(page.locator("#currentStepValue")).toHaveText("17 / 17");
   await page.reload();
-  await page.locator(".tt-talent-card").first().waitFor();
+  await page.locator('.tt-page[data-settings="saved"]').waitFor();
   await expect(page.locator('[data-start-from="save"]')).toHaveClass(/active/);
 
   // Back to an empty tree.
@@ -94,4 +94,18 @@ test("a talent order that does not match the save's levels is not used", async (
   await page.locator('[data-start-from="save"]').click();
   await expect(page.locator("#saveNote")).toHaveText("Couldn't read your Farmer talents from this save, so this starts from an empty tree.");
   await expect(page.locator("#currentStepValue")).toHaveText("0 / 12");
+});
+
+// Search crawlers read the HTML the server sends: it must hold the planner (with the default settings), not a
+// loading message.
+test("the server sends the planner itself, not a loading message", async ({ request }) => {
+  const html = await (await request.get("/talent_tree")).text();
+  expect(html).not.toContain("Loading the Talent Tree Planner");
+  expect(html).toContain('data-settings="default"');
+  expect(html).toMatch(/<h1[^>]*>Talent Tree Planner<\/h1>/);
+  expect(html).toContain("913887524gsd");
+  for (const label of ["Farmer", "Smasher", "Hoer", "Harvester", "Rancher", "Freeloader", "Next 10 Talents", "Priority"]) {
+    expect(html).toContain(label);
+  }
+  expect(html.match(/class="tt-talent-card /g)).toHaveLength(16);
 });

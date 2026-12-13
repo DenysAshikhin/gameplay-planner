@@ -161,7 +161,8 @@ async function randomAction(page: Page, random: () => number): Promise<Action> {
     label: "reload",
     run: async (p, ours) => {
       await p.reload();
-      await p.locator(ours ? ".tt-talent-card" : ".talent-card").first().waitFor();
+      // Ours: wait until the planner runs on the stored settings (the server draws a first visit's planner).
+      await p.locator(ours ? '.tt-page[data-settings="saved"]' : ".talent-card").first().waitFor();
     },
   };
 }
@@ -176,7 +177,7 @@ for (const seed of Array.from({ length: RUNS }, (_, i) => 11 + i)) {
     test.setTimeout(600_000);
     const theirs = await openUpstream(page);
     await page.goto("/talent_tree");
-    await page.locator(".tt-talent-card").first().waitFor();
+    await page.locator('.tt-page[data-settings="saved"]').waitFor();
     expect(await plannerState(page, true)).toEqual(await plannerState(theirs, false));
 
     const random = rng(seed);

@@ -1,6 +1,6 @@
 # Farmer Against Potatoes Idle Planner (Gameplay Planner)
 
-Gameplay Planner is a community gameplay planner for **Farmer Against Potatoes Idle (FAPI)**. It helps players make better decisions using calculators, checklists, and guides for core systems like expeditions, pets, zones, farming, cards, protein assembly, residue, outposts, and more.
+Gameplay Planner is a community gameplay planner for **Farmer Against Potatoes Idle (FAPI)**. It helps players make better decisions using calculators, checklists, and guides for core systems like expeditions, pets, zones, farming, cards, protein assembly, residue, outposts, talent trees, and more.
 
 Status: Unofficial community tool for Farmer Against Potatoes Idle (FAPI). The game's creator is aware of and approves this tool.
 
@@ -15,6 +15,7 @@ Status: Unofficial community tool for Farmer Against Potatoes Idle (FAPI). The g
 - /contagion: Contagion/grasshopper planning helper.
 - /outposts: Outposts trades and mining duration planning.
 - /infinity_corner: Infinity Corner upgrades and bonuses planning.
+- /talent_tree: Talent Tree Planner by 913887524gsd: the best order to spend talent points for each class, from scratch or continuing from your save.
 - /guides: Guides and tutorials for multiple systems.
 
 ## How to understand this site quickly

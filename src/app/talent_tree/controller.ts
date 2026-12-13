@@ -62,7 +62,7 @@ type Plan = {
   priorities: Record<PriorityMode, PriorityConfig>;
   currentStep: number;
 };
-type StoredSettings = {
+export type StoredSettings = {
   localeChoice: LocaleChoice;
   selectedClass: ClassId;
   plans: Partial<Record<ClassId, Plan>>;
@@ -134,14 +134,23 @@ function parsePlan(classId: ClassId, raw: unknown): Plan {
   return plan;
 }
 
-/** The planner's settings in localStorage (upstream's format plus startFrom), or the defaults. */
-function readStoredSettings(): StoredSettings {
+/** The planner's settings in localStorage (upstream's format plus startFrom), or the defaults. Browser only. */
+export function readStoredSettings(): StoredSettings {
   let raw: unknown = null;
   try {
     raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
   } catch {
     raw = null;
   }
+  return parseSettings(raw);
+}
+
+/** The settings of a first visit: what the server draws, and what the browser uses until it reads localStorage. */
+export function defaultSettings(): StoredSettings {
+  return parseSettings(null);
+}
+
+function parseSettings(raw: unknown): StoredSettings {
   const saved = isRecord(raw) ? raw : {};
   const storedPlans = isRecord(saved.plans) ? saved.plans : {};
   const plans: Partial<Record<ClassId, Plan>> = {};
@@ -154,6 +163,7 @@ function readStoredSettings(): StoredSettings {
   };
 }
 
+/** The browser's language, for the "Auto" language choice. Browser only. */
 export function detectLocale(): Locale {
   return navigator.language && navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
 }
@@ -181,13 +191,20 @@ export class PlannerController {
   private lastClickTime = 0;
 
   private readonly save: PlayerSave | null;
+  /** The language "Auto" stands for. */
+  private readonly autoLocale: Locale;
 
-  constructor(save: PlayerSave | null, onChange: () => void) {
+  /**
+   * `settings` (readStoredSettings, or defaultSettings on the server), `autoLocale` (detectLocale, or "en" on the
+   * server) and `save` (readPlayerSave, or null) are passed in, so the planner can be drawn on the server too.
+   */
+  constructor(settings: StoredSettings, autoLocale: Locale, save: PlayerSave | null, onChange: () => void) {
     this.save = save;
+    this.autoLocale = autoLocale;
     // Upstream start-up: loadInitialState(); bindControls(); installPublicApi(); renderAll(); emitConfigChange("init").
     // loadInitialState's applyPlanState replaces this placeholder at once.
     this.talentMeta = new TalentMeta(this.selectedClass, []);
-    this.loadInitialState();
+    this.loadInitialState(settings);
     this.emitConfigChange();
     this.onChange = onChange;
   }
@@ -260,11 +277,10 @@ export class PlannerController {
     this.writeStorage();
   }
 
-  private loadInitialState() {
-    // Invalid or missing values fall back like upstream's loadInitialState (see readStoredSettings).
-    const saved = readStoredSettings();
+  private loadInitialState(saved: StoredSettings) {
+    // Invalid or missing values already fell back like upstream's loadInitialState (see parseSettings).
     this.localeChoice = saved.localeChoice;
-    this.locale = this.localeChoice === "auto" ? detectLocale() : this.localeChoice;
+    this.locale = this.localeChoice === "auto" ? this.autoLocale : this.localeChoice;
     this.selectedClass = saved.selectedClass;
     this.plans = saved.plans;
     // gameplayplanner.com addition: "My save" only while the site has an imported save.
@@ -308,7 +324,7 @@ export class PlannerController {
 
   setLocaleChoice(choice: LocaleChoice) {
     this.localeChoice = choice;
-    this.locale = choice === "auto" ? detectLocale() : choice;
+    this.locale = choice === "auto" ? this.autoLocale : choice;
     this.writeStorage();
     this.render(true);
   }

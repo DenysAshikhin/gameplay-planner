@@ -5,7 +5,7 @@ import { useHydrated } from "@util/useHydrated";
 import ReactGA from "react-ga4";
 import "./talent_tree.css";
 import { BRANCH_INDEXES, CLASS_IDS, MAX_TALENT_POINTS, NEXT_TALENTS_SHOWN, TALENT_TREE_DATA, STRICT, type TalentNode } from "./engine";
-import { PlannerController, isLocaleChoice } from "./controller";
+import { PlannerController, defaultSettings, detectLocale, isLocaleChoice, readStoredSettings } from "./controller";
 import { readPlayerSave } from "./save";
 import { TALENT_TREE_CREATOR, TALENT_TREE_ORIGINAL_URL, TALENT_TREE_SOURCE_URL } from "./credit";
 
@@ -96,9 +96,16 @@ function TreeConnectors({ boardRef }: { boardRef: RefObject<HTMLDivElement | nul
  */
 export default function TalentTreePlanner() {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
-  // Settings and the imported save live in localStorage, so the planner starts once hydration is done.
+  // The server (and the browser's first render, which must match it) draws a first visit's planner, so search
+  // engines see the full page. Once hydrated, the planner restarts from the settings and save in localStorage.
   const hydrated = useHydrated();
-  const c = useMemo(() => (hydrated ? new PlannerController(readPlayerSave(), rerender) : null), [hydrated]);
+  const c = useMemo(
+    () =>
+      hydrated
+        ? new PlannerController(readStoredSettings(), detectLocale(), readPlayerSave(), rerender)
+        : new PlannerController(defaultSettings(), "en", null, rerender),
+    [hydrated],
+  );
   // Drag state lives outside React state, like upstream's draggedIndex/dragPreviewIndex: drag events must see each
   // other's changes at once, not after a re-render.
   const dragRef = useRef<{ draggedIndex: number | null; dragPreviewIndex: number | null }>({ draggedIndex: null, dragPreviewIndex: null });
@@ -111,15 +118,13 @@ export default function TalentTreePlanner() {
 
   // Upstream's renderTalentStatus writes the inputs' values; typing only takes effect on their change event.
   useLayoutEffect(() => {
-    if (!c) return;
     if (pointsInputRef.current) pointsInputRef.current.value = String(c.points);
     if (stepInputRef.current) stepInputRef.current.value = String(c.currentStep);
     if (stepRangeRef.current) stepRangeRef.current.value = String(c.currentStep);
-  }, [c, c?.statusVersion]);
+  }, [c, c.statusVersion]);
 
   // Native "change" events (on Enter, blur or the spinner), exactly like the original inputs.
   useEffect(() => {
-    if (!c) return;
     const points = pointsInputRef.current;
     const step = stepInputRef.current;
     if (!points || !step) return;
@@ -132,16 +137,6 @@ export default function TalentTreePlanner() {
       step.removeEventListener("change", onStep);
     };
   }, [c]);
-
-  if (!c) {
-    return (
-      <div className="tt-page">
-        <div className="tt-shell">
-          <div className="tt-panel">Loading the Talent Tree Planner…</div>
-        </div>
-      </div>
-    );
-  }
 
   const t = (key: string) => c.t(key);
   const priorityConfig = c.activePriorityConfig();
@@ -277,7 +272,8 @@ export default function TalentTreePlanner() {
   const largeId = tree.large[0];
 
   return (
-    <div className="tt-page">
+    // data-settings: "default" as drawn by the server, "saved" once the planner runs on the browser's own settings.
+    <div className="tt-page" data-settings={hydrated ? "saved" : "default"}>
       <div className="tt-shell" lang={c.locale}>
         {/* classes, in a column on the left */}
         <aside className="tt-panel tt-class-panel">
