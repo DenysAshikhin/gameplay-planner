@@ -1,0 +1,495 @@
+body
+  div
+    div
+      div
+        div
+        div
+          img [alt="in game font spelling \"Farmer\"" file=farmer2.png]
+        div "Against"
+        div
+          img [alt="in game font spelling \"Potatoes\"" file=potatoes.png]
+        div "Idle gameplay planner"
+        div
+          a [href="https://www.gameplayplanner.com/privacy_policy.html"]
+            div "Privacy"
+    div
+      div
+        a [aria-label="Upload / Home" title="navigation to home (file/save uploade) page" href="/"]
+          div
+            span "Upload / Home"
+            div
+              img [alt="file uploade icon page navigation to cards page" file=file_upload.svg]
+        a [aria-label="Expeditions" title="navigation to expeditions page" href="/expeditions"]
+          div
+            span "Expeditions"
+            div
+              img [alt="signpost icon page navigation to expeditions page" file=signpost.svg]
+        a [aria-label="Zones" title="navigation to zones (expedition) page" href="/zones"]
+          div
+            span "Zones"
+            div
+              img [alt="shield through a sword icon page navigation to expeditions 2 page" file=sword_shield.svg]
+        a [aria-label="Pets / Team Builder" title="navigation to pets (combos and team builder) page" href="/pets"]
+          div
+            span "Pets / Team Builder"
+            div
+              img [alt="dog paw icon page navigation to pet page" file=paw_plus.svg]
+        a [aria-label="Cards / Charges" title="navigation to cards page" href="/cards"]
+          div
+            span "Cards / Charges"
+            div
+              img [alt="personal badge icon page navigation to cards page" file=badge.svg]
+        a [aria-label="Farming" title="navigation to farming page" href="/farming"]
+          div
+            span "Farming"
+            div
+              img [alt="farming icon page navigation to farming" file=farming.svg]
+        a [aria-label="Contagion" title="navigation to contagion (grasshopper) page" href="/contagion"]
+          div
+            span "Contagion"
+            div
+              img [alt="navigation to contagion (grasshopper) page" file=contagion.svg]
+        a [aria-label="Protein / Assembly" title="navigation to protein (assemblies) page" href="/protein"]
+          div
+            span "Protein / Assembly"
+            div
+              img [alt="mechanical gear icon page navigation to protein page" file=gear_lightgray.svg]
+        a [aria-label="Residue / Milk" title="navigation to residue (milk) page" href="/residue"]
+          div
+            span "Residue / Milk"
+            div
+              img [alt="milk carton navigation to residue page" file=milk.svg]
+        a [aria-label="Infinity Corner" title="navigation to infinity corner page" href="/infinity_corner"]
+          div
+            span "Infinity Corner"
+            div
+              img [alt="star shape navigation to infinity corner page" file=star.svg]
+        a [aria-label="Outposts" title="navigation to outposts page" href="/outposts"]
+          div
+            span "Outposts"
+            div
+              img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Talent Tree" title="navigation to talent tree planner (by 913887524gsd)" href="/talent_tree"]
+          div
+            span "Talent Tree"
+            div
+              img [alt="talent tree icon page navigation to talent tree planner" file=talent_tree.svg]
+        a [aria-label="Guides" title="navigation to guides page" href="/guides"]
+          div
+            span "Guides"
+            div
+              img [alt="vertical paper scroll navigation to guides page" file=paper_scroll.svg]
+        a [aria-label="Gratitude / Support" title="navigation to donate" href="/gratitude"]
+          div
+            span "Gratitude / Support"
+            div
+              img [alt="light gray heart icon navigation to gratiuity and discord link" file=heart.svg]
+      div
+        div
+          div
+            aside
+              div
+                h2 "Class"
+              div
+                button [type="button"]
+                  img [alt="Farmer" file=farmer.png]
+                  span "Farmer"
+                button [type="button"]
+                  img [alt="Smasher" file=smasher.png]
+                  span "Smasher"
+                button [type="button"]
+                  img [alt="Hoer" file=hoer.png]
+                  span "Hoer"
+                button [type="button"]
+                  img [alt="Harvester" file=harvester.png]
+                  span "Harvester"
+                button [type="button"]
+                  img [alt="Rancher" file=rancher.png]
+                  span "Rancher"
+                button [type="button"]
+                  img [alt="Freeloader" file=freeloader.png]
+                  span "Freeloader"
+            div
+              header
+                div
+                  h1 "Talent Tree Planner"
+                  span "by"
+                    a [href="https://github.com/913887524gsd/fapi-talent-tree-planner"] "913887524gsd"
+                    span "·"
+                    a [href="https://913887524gsd.github.io/fapi-talent-tree-planner/"] "original site"
+                    span "·"
+                    a [href="https://github.com/913887524gsd/fapi-talent-tree-planner"] "source"
+                label
+                  span "Language"
+                  select [value="auto"]
+              section
+                div
+                  h2 "Talent Tree · Farmer"
+                  span "Start from"
+                  div
+                    button [type="button"] "Empty tree"
+                    button [type="button"] "My save"
+                  p "Import your save on the Upload page to start from your own tree."
+                div
+                  label
+                    span "Talent Points"
+                    input [type="number" value="12"]
+                  div
+                    span "Step"
+                    strong "0 / 12"
+                  div
+                    div
+                      button [type="button"] "Reset"
+                      button [type="button"] "Previous"
+                      button [type="button"] "Next"
+                      button [type="button"] "Next 10"
+                    input [aria-label="Jump to Step" type="range" value="0"]
+                    label
+                      span "Jump to Step"
+                      input [type="number" value="0"]
+                section
+                  strong "Next 10 Talents"
+                  div
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=fry.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "1"
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=hpt.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "2"
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=cexp.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "3"
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=pexp.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "4"
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=sexp.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "5"
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=atk.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "6"
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=fry.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "7"
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=conicon.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "8"
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=lck.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "9"
+                    div
+                      span
+                        img [file=base.png]
+                        img [file=swp.png]
+                        img [file=green.png]
+                        img [file=red.png]
+                      span "10"
+                div
+                  div
+                    div
+                      section
+                        div
+                          div
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="atk" file=atk.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="conicon" file=conicon.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="lck" file=lck.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                        div
+                          div
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="con+" file=con+.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="swp" file=swp.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                      section
+                        div
+                          div
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="milk" file=milk.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="cal" file=cal.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/0"
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="fry" file=fry.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/2"
+                        div
+                          div
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="pro" file=pro.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/0"
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="seed" file=seed.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/0"
+                      section
+                        div
+                          div
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="cexp" file=cexp.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="hpt" file=hpt.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="pexp" file=pexp.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                        div
+                          div
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="reinc" file=reinc.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/0"
+                            div
+                              span
+                                img [file=base.png]
+                                img [alt="sexp" file=sexp.png]
+                                img [file=green.png]
+                                img [file=red.png]
+                              span "0/1"
+                    div
+                      div
+                        div
+                          span
+                            img [file=base.png]
+                            img [alt="uniq" file=uniq.png]
+                            img [file=green.png]
+                            img [file=red.png]
+                          span "0/0"
+            aside
+              div
+                h2 "Priority"
+                div
+                  div
+                    button [type="button"] "Strict"
+                    button [type="button"] "Adaptive"
+                  p "Auto-fill small talents"
+              div
+                button [aria-label="uniq 1" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=uniq.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "1"
+                button [aria-label="swp 2" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=swp.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "2"
+                button [aria-label="sexp 3" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=sexp.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "3"
+                button [aria-label="fry 4" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=fry.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "4"
+                button [aria-label="hpt 5" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=hpt.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "5"
+                button [aria-label="con+ 6 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=con+.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "6"
+                  span "OFF"
+                button [aria-label="pro 7 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=pro.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "7"
+                  span "OFF"
+                button [aria-label="seed 8 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=seed.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "8"
+                  span "OFF"
+                button [aria-label="reinc 9 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=reinc.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "9"
+                  span "OFF"
+                button [aria-label="atk 10 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=atk.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "10"
+                  span "OFF"
+                button [aria-label="conicon 11 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=conicon.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "11"
+                  span "OFF"
+                button [aria-label="lck 12 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=lck.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "12"
+                  span "OFF"
+                button [aria-label="milk 13 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=milk.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "13"
+                  span "OFF"
+                button [aria-label="cal 14 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=cal.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "14"
+                  span "OFF"
+                button [aria-label="cexp 15 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=cexp.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "15"
+                  span "OFF"
+                button [aria-label="pexp 16 off" type="button"]
+                  span
+                    img [file=base.png]
+                    img [file=pexp.png]
+                    img [file=green.png]
+                    img [file=red.png]
+                  span "16"
+                  span "OFF"
+              div
+                div
+                  p "Drag icons to sort"
+                  p "Double click to enable/disable"
+                button [type="button"] "Disable"
+                button [type="button"] "Move Up"
+                button [type="button"] "Move Down"
+                button [type="button"] "Reset"
+  next-route-announcer

@@ -69,6 +69,11 @@ body
             span "Outposts"
             div
               img [alt="star shape navigation to outposts page" file=pickaxe.svg]
+        a [aria-label="Talent Tree" title="navigation to talent tree planner (by 913887524gsd)" href="/talent_tree"]
+          div
+            span "Talent Tree"
+            div
+              img [alt="talent tree icon page navigation to talent tree planner" file=talent_tree.svg]
         a [aria-label="Guides" title="navigation to guides page" href="/guides"]
           div
             span "Guides"

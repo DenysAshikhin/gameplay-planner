@@ -15,6 +15,7 @@ const APP_PATHS = [
   "/residue",
   "/infinity_corner",
   "/outposts",
+  "/talent_tree",
   "/guides",
   "/guides/expedition_pets_guide",
   "/guides/expedition_pets_explanation",

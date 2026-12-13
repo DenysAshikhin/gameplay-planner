@@ -97,6 +97,7 @@ export default function PageSelection() {
                 <div className='row'>
                     <PageCard page='infinity_corner' />
                     <PageCard page='outposts' />
+                    <PageCard page='talent_tree' />
                     <PageCard page='guides' />
                     <PageCard page='gratitude' />
                 </div>

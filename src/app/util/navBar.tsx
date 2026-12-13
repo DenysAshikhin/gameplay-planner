@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import PlannerLink from "./PlannerLink";
 
 import file_upload from "@images/icons/file_upload.svg";
 import signpost from "@images/icons/signpost.svg";
@@ -15,6 +15,8 @@ import heart from "@images/icons/heart.svg";
 import milk from "@images/icons/milk.svg";
 import sword_shield from "@images/icons/sword_shield.svg";
 import hand_book from "@images/icons/handbook.svg";
+import talent_tree from "@images/icons/talent_tree.svg";
+import { TALENT_TREE_CREATOR } from "../talent_tree/credit";
 
 /**
  * Renders the global navigation bar for the gameplay planner, linking to each
@@ -36,7 +38,7 @@ const NavBar = ({ }) => {
       }}
     >
       {/* Landing/Upload Page */}
-      <Link href="/" title="navigation to home (file/save uploade) page" aria-label="Upload / Home">
+      <PlannerLink href="/" title="navigation to home (file/save uploade) page" aria-label="Upload / Home">
         <div
           className="navItem"
           style={{
@@ -56,10 +58,10 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
       {/* Expedition Page */}
-      <Link href="/expeditions" title="navigation to expeditions page" aria-label="Expeditions">
+      <PlannerLink href="/expeditions" title="navigation to expeditions page" aria-label="Expeditions">
         <div
           className="navItem"
           style={{
@@ -85,10 +87,10 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
       {/* Zones */}
-      <Link href="/zones" title="navigation to zones (expedition) page" aria-label="Zones">
+      <PlannerLink href="/zones" title="navigation to zones (expedition) page" aria-label="Zones">
         <div
           className="navItem"
           style={{
@@ -114,10 +116,10 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
       {/* Pets Page */}
-      <Link
+      <PlannerLink
         href="/pets"
         title="navigation to pets (combos and team builder) page"
         aria-label="Pets / Team Builder"
@@ -147,11 +149,11 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
 
       {/* Cards Page */}
-      <Link href="/cards" title="navigation to cards page" aria-label="Cards / Charges">
+      <PlannerLink href="/cards" title="navigation to cards page" aria-label="Cards / Charges">
         <div
           className="navItem"
           style={{
@@ -178,11 +180,11 @@ const NavBar = ({ }) => {
 
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
 
       {/* Farming Page */}
-      <Link href="/farming" title="navigation to farming page" aria-label="Farming">
+      <PlannerLink href="/farming" title="navigation to farming page" aria-label="Farming">
         <div
           className="navItem"
           style={{
@@ -208,10 +210,10 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
       {/* Contagion Page */}
-      <Link href="/contagion" title="navigation to contagion (grasshopper) page" aria-label="Contagion">
+      <PlannerLink href="/contagion" title="navigation to contagion (grasshopper) page" aria-label="Contagion">
         <div
           className="navItem"
           style={{
@@ -237,10 +239,10 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
       {/* Protein/assembly Page */}
-      <Link href="/protein" title="navigation to protein (assemblies) page" aria-label="Protein / Assembly">
+      <PlannerLink href="/protein" title="navigation to protein (assemblies) page" aria-label="Protein / Assembly">
         <div
           className="navItem"
           style={{
@@ -266,11 +268,11 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
 
       {/* Residue Page */}
-      <Link href="/residue" title="navigation to residue (milk) page" aria-label="Residue / Milk">
+      <PlannerLink href="/residue" title="navigation to residue (milk) page" aria-label="Residue / Milk">
         <div
           className="navItem inverseX"
           style={{
@@ -296,10 +298,10 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
       {/* Infinity Corner Page */}
-      <Link href="/infinity_corner" title="navigation to infinity corner page" aria-label="Infinity Corner">
+      <PlannerLink href="/infinity_corner" title="navigation to infinity corner page" aria-label="Infinity Corner">
         <div
           className="navItem"
           style={{
@@ -325,10 +327,10 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
       {/* Outposts Page */}
-      <Link href="/outposts" title="navigation to outposts page" aria-label="Outposts">
+      <PlannerLink href="/outposts" title="navigation to outposts page" aria-label="Outposts">
         <div
           className="navItem"
           style={{
@@ -354,10 +356,38 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
+
+      {/* Talent Tree Page */}
+      <PlannerLink href="/talent_tree" title={`navigation to talent tree planner (by ${TALENT_TREE_CREATOR})`} aria-label="Talent Tree">
+        <div
+          className="navItem"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <span className="sr-only">Talent Tree</span>
+          <div
+            style={{
+              width: "42px",
+              height: "42px",
+              position: "relative",
+            }}
+          >
+            <Image
+              alt="talent tree icon page navigation to talent tree planner"
+              fill
+              sizes="42px"
+              src={talent_tree}
+            />
+          </div>
+        </div>
+      </PlannerLink>
 
       {/* Guides Page */}
-      <Link href="/guides" title="navigation to guides page" aria-label="Guides">
+      <PlannerLink href="/guides" title="navigation to guides page" aria-label="Guides">
         <div
           className="navItem"
           style={{
@@ -383,10 +413,10 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
 
       {/* Donation Redirect */}
-      <Link href="/gratitude" title="navigation to donate" aria-label="Gratitude / Support">
+      <PlannerLink href="/gratitude" title="navigation to donate" aria-label="Gratitude / Support">
         <div
           className="navItem"
           style={{
@@ -412,7 +442,7 @@ const NavBar = ({ }) => {
             />
           </div>
         </div>
-      </Link>
+      </PlannerLink>
     </div>
   );
 };

@@ -39,6 +39,14 @@
   border-radius: 0 0 12px 12px; /* To make sure there's no overflow when highlight is used */
 }
 
+.card__credit {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.1;
+  opacity: 0.75;
+}
+
 /* Fancy highlight for Text Guide card */
 @property --rainbow-angle {
   syntax: '<angle>';

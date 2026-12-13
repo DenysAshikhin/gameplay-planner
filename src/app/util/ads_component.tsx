@@ -75,6 +75,7 @@ const create_in_content_flex = function () {
 
 
 import helper from '../util/helper';
+import { AD_SCRIPT_SRC } from './ads';
 import { useRef, useEffect } from 'react';
 /**
  * Mounts advertisement placeholders on the page and injects supporting scripts
@@ -104,7 +105,7 @@ export default function Ad_Comp({ responsiveViewport = false }: { responsiveView
         if (setup_started.current) return;
 
         let holder_div = document.getElementsByTagName('head')[0];
-        const script_holder = '<script async type="text/javascript" src="//monu.delivery/site/a/5/892ed4-6227-41b8-95d2-9c7cb4ffe471.js" data-cfasync="false"></script>';
+        const script_holder = `<script async type="text/javascript" src="${AD_SCRIPT_SRC}" data-cfasync="false"></script>`;
         const fragment = document.createRange().createContextualFragment(script_holder);
         holder_div.appendChild(fragment);
 

@@ -26,5 +26,6 @@ export const ROUTES = [
   "/private_pets",
   "/protein",
   "/residue",
+  "/talent_tree",
   "/zones",
 ] as const;

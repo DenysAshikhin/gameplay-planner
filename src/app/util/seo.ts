@@ -35,6 +35,7 @@ export const DEFAULT_KEYWORDS = [
   "contagion",
   "outposts",
   "infinity corner",
+  "talent tree",
   "guide",
   "calculator",
 ];

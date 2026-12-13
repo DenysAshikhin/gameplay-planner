@@ -1,6 +1,7 @@
-import Link from "next/link";
+import PlannerLink from "../util/PlannerLink";
 import Image from "next/image";
 import './page.css';
+import { TALENT_TREE_CREATOR } from "../talent_tree/credit";
 
 /**
  * Renders a navigation card for the planner selection screen with icon and
@@ -13,6 +14,7 @@ const PageCard = ({ page, highlightClass }: { page: string, highlightClass?: str
   let imgString = "";
   let nameString = "";
   let url = "";
+  let credit = "";
   let imgSrc;
 
   switch (page) {
@@ -87,6 +89,12 @@ const PageCard = ({ page, highlightClass }: { page: string, highlightClass?: str
       nameString = "Contagion";
       url = '/contagion';
       break;
+    case 'talent_tree':
+      imgString = 'talent_tree';
+      nameString = "Talent Tree";
+      url = '/talent_tree';
+      credit = TALENT_TREE_CREATOR;
+      break;
     case 'zones':
       imgString = 'sword_shield';
       nameString = "Zones";
@@ -99,7 +107,7 @@ const PageCard = ({ page, highlightClass }: { page: string, highlightClass?: str
   }
   const disabled = false;
   return (
-    <Link
+    <PlannerLink
       href={url}
       target={page === 'text_guide' ? '_blank' : undefined}
       className={['card', disabled && 'disabled', highlightClass].filter(Boolean).join(' ')}
@@ -118,8 +126,9 @@ const PageCard = ({ page, highlightClass }: { page: string, highlightClass?: str
 
       <div className="card__title importantText">
         {nameString}
+        {credit && <span className="card__credit">by {credit}</span>}
       </div>
-    </Link>
+    </PlannerLink>
   );
 };
 

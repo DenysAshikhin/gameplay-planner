@@ -1,0 +1,853 @@
+/* Talent Tree Planner, in the site's look (black page, translucent panels with white borders, plain controls).
+   Tree geometry (connector lines, node sizes, breakpoints) follows the original planner's styles.css. */
+
+.tt-page {
+  flex: 1;
+  min-width: 0;
+  background-color: black;
+  overflow-y: auto;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.tt-shell {
+  width: min(1880px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr) 250px;
+  align-items: start;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.tt-main {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tt-shell *,
+.tt-shell *::before,
+.tt-shell *::after {
+  box-sizing: border-box;
+}
+
+.tt-panel {
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.tt-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tt-heading h2 {
+  margin: 0;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+/* ---- title ---- */
+
+.tt-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 18px;
+}
+
+.tt-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.tt-title h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.tt-credit {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tt-credit a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.tt-credit .tt-credit-name {
+  font-weight: bold;
+  color: white;
+}
+
+.tt-credit-sep {
+  margin: 0 6px;
+  opacity: 0.6;
+}
+
+.tt-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tt-select,
+.tt-input {
+  background-color: #171717;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  font-size: 16px;
+  padding: 4px 8px;
+}
+
+.tt-input {
+  width: 88px;
+}
+
+/* ---- buttons ---- */
+
+.tt-btn {
+  background-color: #171717;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  font-size: 16px;
+  min-height: 38px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.tt-btn:hover,
+.tt-btn:focus-visible {
+  background-color: #2b2b2b;
+  border-color: white;
+}
+
+.tt-btn.primary {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: white;
+}
+
+.tt-btn.primary:hover,
+.tt-btn.primary:focus-visible {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.tt-btn.danger {
+  background-color: rgba(150, 30, 30, 0.55);
+  border-color: rgba(255, 120, 120, 0.85);
+}
+
+.tt-btn.warning {
+  background-color: rgba(150, 100, 20, 0.55);
+  border-color: rgba(255, 200, 100, 0.85);
+}
+
+.tt-toggle {
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tt-toggle button {
+  background-color: #171717;
+  color: rgba(255, 255, 255, 0.65);
+  border: 0;
+  font-size: 16px;
+  min-height: 34px;
+  min-width: 92px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.tt-toggle button + button {
+  border-left: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.tt-toggle button.active {
+  background-color: rgba(255, 255, 255, 0.85);
+  color: black;
+  font-weight: bold;
+}
+
+.tt-toggle button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.tt-hint-pill {
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+/* ---- classes ---- */
+
+/* Classes: a column on the left (sticks while the page scrolls); a row on small screens. */
+.tt-class-panel {
+  position: sticky;
+  top: 0;
+  padding: 14px 12px;
+}
+
+.tt-class-selector {
+  display: grid;
+  gap: 8px;
+}
+
+.tt-class-option {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background-color: #171717;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.tt-class-option:hover,
+.tt-class-option:focus-visible {
+  border-color: white;
+}
+
+.tt-class-option.active {
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 2px solid white;
+  font-weight: bold;
+}
+
+.tt-class-option span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tt-class-option img {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ---- talent icons (priority list, next talents, tree) ---- */
+
+.tt-icon {
+  position: relative;
+  overflow: hidden;
+}
+
+.tt-icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tt-icon .tt-base,
+.tt-icon .tt-overlay {
+  object-fit: cover;
+}
+
+.tt-icon .tt-talent {
+  object-fit: contain;
+}
+
+.tt-overlay {
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.tt-order-badge {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background-color: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: white;
+  font-size: 13px;
+}
+
+/* ---- priority: a column on the right, icons numbered 1-8 down the left and 9-16 down the right ---- */
+
+.tt-priority-panel {
+  position: sticky;
+  top: 0;
+  padding: 14px;
+}
+
+.tt-priority-head h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.tt-priority-mode {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tt-priority-mode .tt-toggle {
+  width: 100%;
+}
+
+.tt-priority-mode .tt-toggle button {
+  flex: 1;
+  min-width: 0;
+}
+
+.tt-priority-list {
+  display: grid;
+  grid-template-rows: repeat(8, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 64px;
+  justify-content: center;
+  column-gap: 26px;
+  row-gap: 6px;
+  padding: 4px;
+}
+
+.tt-priority-row {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: border-color 160ms ease, opacity 160ms ease;
+}
+
+.tt-priority-row:hover,
+.tt-priority-row:focus-visible {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.tt-priority-row .tt-icon {
+  width: 52px;
+  height: 52px;
+}
+
+.tt-priority-row.dragging {
+  opacity: 0.38;
+}
+
+.tt-priority-row.disabled {
+  opacity: 0.52;
+}
+
+.tt-priority-row.disabled .tt-talent {
+  filter: grayscale(1);
+}
+
+.tt-priority-row.selected {
+  border: 2px solid rgba(120, 230, 150, 0.9);
+}
+
+.tt-priority-row.selected.disabled {
+  border-color: rgba(255, 110, 110, 0.9);
+}
+
+.tt-priority-row.selected .tt-overlay.green {
+  opacity: 1;
+}
+
+.tt-priority-row .tt-order-badge {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+
+.tt-disabled-badge {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  padding: 3px 5px 2px;
+  border-radius: 999px;
+  background-color: rgba(120, 15, 20, 0.95);
+  border: 1px solid rgba(255, 110, 110, 0.8);
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.tt-priority-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.tt-priority-controls .tt-btn {
+  min-height: 34px;
+  padding: 0 6px;
+  font-size: 14px;
+}
+
+.tt-priority-hints {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tt-priority-hints p {
+  margin: 0;
+}
+
+/* ---- simulation ---- */
+
+.tt-start-from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+
+.tt-start-from h2 {
+  margin: 0 12px 0 0;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.tt-save-note {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.tt-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.tt-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+.tt-stage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.tt-control-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tt-step-range {
+  width: 200px;
+  accent-color: white;
+}
+
+.tt-next-talents {
+  display: grid;
+  grid-template-columns: minmax(max-content, 14rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 84px;
+  margin-bottom: 10px;
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.35);
+  overflow-x: auto;
+}
+
+.tt-next-talents > strong {
+  justify-self: end;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.tt-next-talents-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tt-next-talent {
+  flex: 0 0 auto;
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tt-next-talent .tt-icon {
+  width: 56px;
+  height: 56px;
+}
+
+/* ---- tree (geometry from the original) ---- */
+
+.tt-tree-board {
+  /* Connector geometry, shared with TreeConnectors (page_content.tsx), which reads these to draw the root lines. */
+  --tt-line: rgba(255, 255, 255, 0.7);
+  --tt-line-width: 6px;
+  --tt-line-radius: 12px;
+  --tt-line-space: 60px; /* room under each node row for its bracket and stem */
+  --tt-bracket-height: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, 0.35);
+  padding: 18px 22px 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tt-tree-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.tt-tree-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 60px;
+  align-items: start;
+}
+
+.tt-branch {
+  display: grid;
+  gap: 8px;
+}
+
+.tt-node-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.tt-node-row.medium {
+  width: 62%;
+  margin: 0 auto;
+}
+
+.tt-branch-section {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.tt-branch-section.small {
+  padding-bottom: var(--tt-line-space);
+}
+
+.tt-node-row.small::after {
+  content: "";
+  position: absolute;
+  left: 0%;
+  right: 0%;
+  bottom: calc(var(--tt-line-space) - var(--tt-bracket-height));
+  height: var(--tt-bracket-height);
+  border: var(--tt-line-width) solid var(--tt-line);
+  border-top: 0;
+  border-radius: 0 0 var(--tt-line-radius) var(--tt-line-radius);
+}
+
+/* Stem from the small row's bracket down into the bracket above the medium row. */
+.tt-branch-section.small::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--tt-bracket-height) - var(--tt-line-width));
+  width: var(--tt-line-width);
+  height: calc(var(--tt-line-space) - 2 * var(--tt-bracket-height) + 2 * var(--tt-line-width));
+  transform: translateX(-50%);
+  background: var(--tt-line);
+}
+
+.tt-branch-section.small::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 0;
+  height: var(--tt-bracket-height);
+  border: var(--tt-line-width) solid var(--tt-line);
+  border-bottom: 0;
+  border-radius: var(--tt-line-radius) var(--tt-line-radius) 0 0;
+}
+
+.tt-branch-section.medium {
+  padding-bottom: var(--tt-line-space);
+}
+
+.tt-node-row.medium::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: calc(var(--tt-line-space) - var(--tt-bracket-height));
+  height: var(--tt-bracket-height);
+  border: var(--tt-line-width) solid var(--tt-line);
+  border-top: 0;
+  border-radius: 0 0 var(--tt-line-radius) var(--tt-line-radius);
+}
+
+/* Lines from the three medium brackets to the root talent, drawn from measured positions (TreeConnectors). */
+.tt-tree-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tt-tree-connectors path {
+  fill: none;
+  stroke: var(--tt-line);
+  stroke-width: var(--tt-line-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tt-root-wrap {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.tt-root-lane {
+  position: relative;
+}
+
+.tt-talent-card {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.tt-talent-card .tt-icon {
+  width: 90px;
+  height: 90px;
+}
+
+.tt-talent-card.state-active .tt-overlay.green,
+.tt-talent-card.state-cooling .tt-overlay.red {
+  opacity: 1;
+}
+
+.tt-talent-card.state-locked {
+  opacity: 0.6;
+}
+
+.tt-talent-count {
+  min-width: 60px;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1;
+  color: white;
+}
+
+/* ---- notice ---- */
+
+.tt-msgbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.tt-msgbox {
+  width: min(420px, 100%);
+  padding: 20px;
+  border: 1px solid white;
+  border-radius: 12px;
+  background-color: #1F1B24;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.tt-msgbox h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.tt-msgbox p {
+  margin: 0;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.tt-msgbox-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+/* ---- small screens (same breakpoints as the original) ---- */
+
+@media (max-width: 900px) {
+  .tt-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tt-class-panel {
+    position: static;
+  }
+
+  .tt-class-selector {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .tt-class-option {
+    width: auto;
+  }
+
+  .tt-stage-controls {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+
+  .tt-tree-branches {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .tt-branch-section.small,
+  .tt-branch-section.medium,
+  .tt-root-wrap {
+    padding-top: 0;
+    margin-top: 0;
+  }
+
+  .tt-branch-section.small::before,
+  .tt-branch-section.small::after,
+  .tt-branch-section.medium::after,
+  .tt-tree-connectors {
+    display: none;
+  }
+
+  .tt-branch {
+    gap: 32px;
+  }
+
+}
+
+@media (max-width: 720px) {
+  .tt-page {
+    padding: 8px;
+  }
+
+  .tt-stage-controls {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .tt-next-talents {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .tt-next-talents > strong {
+    justify-self: center;
+  }
+
+  .tt-step-range {
+    width: 100%;
+  }
+
+  .tt-node-row,
+  .tt-node-row.medium {
+    width: 100%;
+    gap: 10px;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .tt-stat {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tt-node-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  .tt-talent-card .tt-icon {
+    width: 96px;
+    height: 96px;
+  }
+
+  .tt-control-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tt-control-actions .tt-btn:last-child {
+    grid-column: 1 / -1;
+  }
+}

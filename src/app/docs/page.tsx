@@ -1,4 +1,5 @@
 import { buildMetadata } from "../util/seo";
+import { TALENT_TREE_CREATOR } from "../talent_tree/credit";
 
 export const metadata = buildMetadata({
   title: "Docs",
@@ -69,6 +70,11 @@ export default function DocsPage() {
           <li>
             <strong>Infinity Corner</strong> (<code>/infinity_corner</code>):
             upgrades and bonus planning.
+          </li>
+          <li>
+            <strong>Talent Tree</strong> (<code>/talent_tree</code>): talent
+            point order per class, by {TALENT_TREE_CREATOR} (shared with their
+            permission).
           </li>
           <li>
             <strong>Guides</strong> (<code>/guides</code>): tutorials and
