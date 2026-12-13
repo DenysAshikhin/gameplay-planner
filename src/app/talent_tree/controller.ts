@@ -21,7 +21,7 @@ import {
   type PriorityConfig,
   type PriorityMode,
 } from "./engine";
-import type { PlayerSave } from "./save";
+import { readPlayerSave, type PlayerSave } from "./save";
 
 // gameplayplanner.com additions: texts for the Start from switch and the vertical priority list (upstream's own
 // texts are I18N in engine.ts).
@@ -36,6 +36,7 @@ const SITE_I18N: Record<Locale, Record<string, string>> = {
     saveNote: "Your {class} tree from your save: {n} points spent. Step {n} is where you are now; the talents after it are what to get next.",
     saveEmptyNote: "Your save has no {class} talents yet, so this starts from an empty tree.",
     saveUnreadableNote: "Couldn't read your {class} talents from this save, so this starts from an empty tree.",
+    planStuckNote: "Strict can't plan past step {n}: at some point every enabled talent is cooling down. Enable more talents or switch to Adaptive.",
   },
   zh: {
     moveUp: "上移",
@@ -47,6 +48,7 @@ const SITE_I18N: Record<Locale, Record<string, string>> = {
     saveNote: "已从存档读取{class}天赋树：已投入 {n} 点。第 {n} 步是你当前的进度，之后的天赋就是接下来该点的。",
     saveEmptyNote: "存档中还没有{class}的天赋，因此从空白天赋树开始。",
     saveUnreadableNote: "无法从此存档读取{class}的天赋，因此从空白天赋树开始。",
+    planStuckNote: "精确分配无法规划第 {n} 步之后的天赋：某一时刻所有已启用的天赋都在冷却中。请启用更多天赋，或切换到自动补全。",
   },
 };
 
@@ -56,6 +58,8 @@ const DOUBLE_CLICK_THRESHOLD = 350;
 export const LOCALE_CHOICES = ["auto", "en", "zh"] as const;
 export type LocaleChoice = (typeof LOCALE_CHOICES)[number];
 export type StartFrom = "scratch" | "save";
+/** "default": a first visit's planner, as the server draws it. "saved": the browser's stored settings and save. */
+export type SettingsSource = "default" | "saved";
 type Plan = {
   points: number;
   priorityMode: PriorityMode;
@@ -135,7 +139,7 @@ function parsePlan(classId: ClassId, raw: unknown): Plan {
 }
 
 /** The planner's settings in localStorage (upstream's format plus startFrom), or the defaults. Browser only. */
-export function readStoredSettings(): StoredSettings {
+function readStoredSettings(): StoredSettings {
   let raw: unknown = null;
   try {
     raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
@@ -143,11 +147,6 @@ export function readStoredSettings(): StoredSettings {
     raw = null;
   }
   return parseSettings(raw);
-}
-
-/** The settings of a first visit: what the server draws, and what the browser uses until it reads localStorage. */
-export function defaultSettings(): StoredSettings {
-  return parseSettings(null);
 }
 
 function parseSettings(raw: unknown): StoredSettings {
@@ -164,7 +163,7 @@ function parseSettings(raw: unknown): StoredSettings {
 }
 
 /** The browser's language, for the "Auto" language choice. Browser only. */
-export function detectLocale(): Locale {
+function detectLocale(): Locale {
   return navigator.language && navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
 }
 
@@ -193,12 +192,29 @@ export class PlannerController {
   private readonly save: PlayerSave | null;
   /** The language "Auto" stands for. */
   private readonly autoLocale: Locale;
+  readonly settingsSource: SettingsSource;
 
   /**
-   * `settings` (readStoredSettings, or defaultSettings on the server), `autoLocale` (detectLocale, or "en" on the
-   * server) and `save` (readPlayerSave, or null) are passed in, so the planner can be drawn on the server too.
+   * A first visit's planner: default settings, English, no save. The server draws it (so search engines see the
+   * whole planner), and so does the browser's first render, which must match the server's HTML.
    */
-  constructor(settings: StoredSettings, autoLocale: Locale, save: PlayerSave | null, onChange: () => void) {
+  static firstVisit(onChange: () => void) {
+    return new PlannerController("default", parseSettings(null), "en", null, onChange);
+  }
+
+  /** The planner on the browser's stored settings, language and imported save. Browser only. */
+  static fromBrowser(onChange: () => void) {
+    return new PlannerController("saved", readStoredSettings(), detectLocale(), readPlayerSave(), onChange);
+  }
+
+  private constructor(
+    settingsSource: SettingsSource,
+    settings: StoredSettings,
+    autoLocale: Locale,
+    save: PlayerSave | null,
+    onChange: () => void,
+  ) {
+    this.settingsSource = settingsSource;
     this.save = save;
     this.autoLocale = autoLocale;
     // Upstream start-up: loadInitialState(); bindControls(); installPublicApi(); renderAll(); emitConfigChange("init").
@@ -527,6 +543,16 @@ export class PlannerController {
     this.savePlan();
     this.render(true);
     this.emitConfigChange();
+  }
+
+  /**
+   * gameplayplanner.com addition: why the plan ends before the talent points do, or "". Strict's checks assume an
+   * empty tree, so from a save every enabled talent can be cooling down at once; the planner then keeps only the
+   * talents already spent (as upstream does when it gets stuck), and Next 10 would otherwise just be empty.
+   */
+  planWarning() {
+    const planned = this.talentMeta.order.length;
+    return planned < this.points ? this.t("planStuckNote").replaceAll("{n}", String(planned)) : "";
   }
 
   /** The note next to the Start from switch. */

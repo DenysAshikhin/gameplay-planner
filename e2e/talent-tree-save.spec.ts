@@ -1,4 +1,4 @@
-import { test, expect } from "./support";
+import { test, expect, openTalentTree, TALENT_TREE_READY } from "./support";
 import type { Page } from "@playwright/test";
 import { TALENT_TREE_DATA, planOrder, defaultPriorityConfig } from "../src/app/talent_tree/engine";
 
@@ -29,20 +29,15 @@ function levelsOf(order: number[]) {
   return levels;
 }
 
-async function openPlanner(page: Page) {
-  await page.goto("/talent_tree");
-  await page.locator('.tt-page[data-settings="saved"]').waitFor();
-}
-
 test("without an imported save, My save is unavailable", async ({ page }) => {
-  await openPlanner(page);
+  await openTalentTree(page);
   await expect(page.locator('[data-start-from="save"]')).toBeDisabled();
   await expect(page.locator("#saveNote")).toHaveText("Import your save on the Upload page to start from your own tree.");
 });
 
 test("My save starts from the player's tree and plans what comes next", async ({ page }) => {
   await importSave(page, FARMER_ORDER, levelsOf(FARMER_ORDER));
-  await openPlanner(page);
+  await openTalentTree(page);
   await page.locator('[data-class-id="smasher"]').click();
   await page.locator('[data-start-from="save"]').click();
 
@@ -68,7 +63,7 @@ test("My save starts from the player's tree and plans what comes next", async ({
   await page.locator("#pointsInput").blur();
   await expect(page.locator("#currentStepValue")).toHaveText("17 / 17");
   await page.reload();
-  await page.locator('.tt-page[data-settings="saved"]').waitFor();
+  await page.locator(TALENT_TREE_READY).waitFor();
   await expect(page.locator('[data-start-from="save"]')).toHaveClass(/active/);
 
   // Back to an empty tree.
@@ -79,7 +74,7 @@ test("My save starts from the player's tree and plans what comes next", async ({
 
 test("a class without talents in the save starts from an empty tree", async ({ page }) => {
   await importSave(page, FARMER_ORDER, levelsOf(FARMER_ORDER));
-  await openPlanner(page);
+  await openTalentTree(page);
   await page.locator('[data-start-from="save"]').click();
   await page.locator('[data-class-id="rancher"]').click();
   await expect(page.locator("#saveNote")).toHaveText("Your save has no Rancher talents yet, so this starts from an empty tree.");
@@ -90,7 +85,7 @@ test("a talent order that does not match the save's levels is not used", async (
   const levels = levelsOf(FARMER_ORDER);
   levels[0]++;
   await importSave(page, FARMER_ORDER, levels);
-  await openPlanner(page);
+  await openTalentTree(page);
   await page.locator('[data-start-from="save"]').click();
   await expect(page.locator("#saveNote")).toHaveText("Couldn't read your Farmer talents from this save, so this starts from an empty tree.");
   await expect(page.locator("#currentStepValue")).toHaveText("0 / 12");
@@ -108,4 +103,26 @@ test("the server sends the planner itself, not a loading message", async ({ requ
     expect(html).toContain(label);
   }
   expect(html.match(/class="tt-talent-card /g)).toHaveLength(16);
+});
+
+// Reported by 913887524gsd: Strict can't always continue from a save. Its checks assume an empty tree, so a save's
+// cooldowns can leave every enabled talent cooling down at once; the planner then discards the plan (as the original
+// does) and Next 10 stays empty. The page says why instead of showing nothing.
+const STRICT_STUCK_ORDER = [2, 0, 1, 7, 5, 3, 10, 4, 8, 0, 1, 5, 2, 6, 9, 7, 11, 0, 2, 4, 5, 13, 14, 12];
+
+test("Strict that can't continue from the save explains why", async ({ page }) => {
+  await importSave(page, STRICT_STUCK_ORDER, levelsOf(STRICT_STUCK_ORDER));
+  await openTalentTree(page);
+  await page.locator('[data-start-from="save"]').click();
+  await expect(page.locator("#nextTalentsList [data-talent-id]")).toHaveCount(10);
+  await expect(page.locator("#planWarning")).toHaveCount(0);
+
+  await page.locator('[data-priority-mode="strict"]').click();
+  await expect(page.locator("#nextTalentsList [data-talent-id]")).toHaveCount(0);
+  await expect(page.locator("#planWarning")).toHaveText(
+    `Strict can't plan past step ${STRICT_STUCK_ORDER.length}: at some point every enabled talent is cooling down. Enable more talents or switch to Adaptive.`,
+  );
+
+  await page.locator('[data-priority-mode="adaptive"]').click();
+  await expect(page.locator("#planWarning")).toHaveCount(0);
 });

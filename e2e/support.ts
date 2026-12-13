@@ -125,6 +125,14 @@ export async function domSnapshot(page: Page): Promise<string> {
   });
 }
 
+/** The talent tree once it runs on the browser's stored settings (the server first draws a first visit's planner). */
+export const TALENT_TREE_READY = '.tt-page[data-settings="saved"]';
+
+export async function openTalentTree(page: Page): Promise<void> {
+  await page.goto("/talent_tree");
+  await page.locator(TALENT_TREE_READY).waitFor();
+}
+
 export async function openSettled(page: Page, route: string): Promise<string> {
   await page.goto(route, { waitUntil: "networkidle" });
   return domSnapshot(page);

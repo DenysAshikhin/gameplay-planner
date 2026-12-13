@@ -5,8 +5,7 @@ import { useHydrated } from "@util/useHydrated";
 import ReactGA from "react-ga4";
 import "./talent_tree.css";
 import { BRANCH_INDEXES, CLASS_IDS, MAX_TALENT_POINTS, NEXT_TALENTS_SHOWN, TALENT_TREE_DATA, STRICT, type TalentNode } from "./engine";
-import { PlannerController, defaultSettings, detectLocale, isLocaleChoice, readStoredSettings } from "./controller";
-import { readPlayerSave } from "./save";
+import { PlannerController, isLocaleChoice } from "./controller";
 import { TALENT_TREE_CREATOR, TALENT_TREE_ORIGINAL_URL, TALENT_TREE_SOURCE_URL } from "./credit";
 
 // Analytics like the other planners; no ads on this page.
@@ -99,13 +98,7 @@ export default function TalentTreePlanner() {
   // The server (and the browser's first render, which must match it) draws a first visit's planner, so search
   // engines see the full page. Once hydrated, the planner restarts from the settings and save in localStorage.
   const hydrated = useHydrated();
-  const c = useMemo(
-    () =>
-      hydrated
-        ? new PlannerController(readStoredSettings(), detectLocale(), readPlayerSave(), rerender)
-        : new PlannerController(defaultSettings(), "en", null, rerender),
-    [hydrated],
-  );
+  const c = useMemo(() => (hydrated ? PlannerController.fromBrowser(rerender) : PlannerController.firstVisit(rerender)), [hydrated]);
   // Drag state lives outside React state, like upstream's draggedIndex/dragPreviewIndex: drag events must see each
   // other's changes at once, not after a re-render.
   const dragRef = useRef<{ draggedIndex: number | null; dragPreviewIndex: number | null }>({ draggedIndex: null, dragPreviewIndex: null });
@@ -145,6 +138,7 @@ export default function TalentTreePlanner() {
   const selectedId = c.selectedPriorityId ?? priorityOrder[0];
   const meta = c.talentMeta;
   const tree = TALENT_TREE_DATA[c.selectedClass];
+  const planWarning = c.planWarning();
 
   // ---- drag to sort (upstream's priority drag handlers, acting on the rendered rows the same way) ----
 
@@ -272,8 +266,7 @@ export default function TalentTreePlanner() {
   const largeId = tree.large[0];
 
   return (
-    // data-settings: "default" as drawn by the server, "saved" once the planner runs on the browser's own settings.
-    <div className="tt-page" data-settings={hydrated ? "saved" : "default"}>
+    <div className="tt-page" data-settings={c.settingsSource}>
       <div className="tt-shell" lang={c.locale}>
         {/* classes, in a column on the left */}
         <aside className="tt-panel tt-class-panel">
@@ -422,6 +415,7 @@ export default function TalentTreePlanner() {
                   <span className="tt-order-badge">{index + 1}</span>
                 </div>
               ))}
+              {planWarning && <p className="tt-plan-warning" id="planWarning" role="status">{planWarning}</p>}
             </div>
           </section>
 

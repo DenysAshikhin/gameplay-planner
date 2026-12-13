@@ -1,4 +1,4 @@
-import { test, expect } from "./support";
+import { test, expect, openTalentTree, TALENT_TREE_READY } from "./support";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
@@ -161,8 +161,7 @@ async function randomAction(page: Page, random: () => number): Promise<Action> {
     label: "reload",
     run: async (p, ours) => {
       await p.reload();
-      // Ours: wait until the planner runs on the stored settings (the server draws a first visit's planner).
-      await p.locator(ours ? '.tt-page[data-settings="saved"]' : ".talent-card").first().waitFor();
+      await p.locator(ours ? TALENT_TREE_READY : ".talent-card").first().waitFor();
     },
   };
 }
@@ -176,8 +175,7 @@ for (const seed of Array.from({ length: RUNS }, (_, i) => 11 + i)) {
   test(`talent tree behaves like the original (run ${seed})`, async ({ page }) => {
     test.setTimeout(600_000);
     const theirs = await openUpstream(page);
-    await page.goto("/talent_tree");
-    await page.locator('.tt-page[data-settings="saved"]').waitFor();
+    await openTalentTree(page);
     expect(await plannerState(page, true)).toEqual(await plannerState(theirs, false));
 
     const random = rng(seed);
